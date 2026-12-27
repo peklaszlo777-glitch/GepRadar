@@ -33,15 +33,21 @@ def build():
     catalog = json.loads((ROOT / "data" / "catalog.json").read_text(encoding="utf-8"))
     coupons = json.loads((ROOT / "data" / "coupons.json").read_text(encoding="utf-8"))
     template = (ROOT / "template.html").read_text(encoding="utf-8")
+    matcher_js = (ROOT / "matcher.js").read_text(encoding="utf-8").replace("</script>", "<\\/script>")
+
+    meta = dict(catalog.get("meta", {}))
+    if not meta.get("lastUpdated"):
+        meta["lastUpdated"] = meta.get("collectedAt", "")
+    catalog["meta"] = meta
 
     bundle = {
-        "meta": catalog["meta"],
+        "meta": meta,
         "stores": catalog["stores"],
         "coupons": coupons,
         "products": catalog["products"],
     }
     payload = json.dumps(bundle, ensure_ascii=False, separators=(",", ":")).replace("</script>", "<\\/script>")
-    base_html = template.replace("__GEPRADAR_DATA_JSON__", payload)
+    base_html = template.replace("__GEPRADAR_MATCHER_JS__", matcher_js).replace("__GEPRADAR_DATA_JSON__", payload)
 
     # 1. Self-contained GitHub Pages Web PWA build (zero external CDN dependencies)
     pages_html = base_html.replace(REMOTE_TW, LOCAL_TW)
@@ -52,7 +58,23 @@ def build():
     DOCS_INDEX.write_text(pages_html, encoding="utf-8")
     DOCS_404.write_text(pages_html, encoding="utf-8")
     (DOCS_DIR / ".nojekyll").write_text("", encoding="utf-8")
+
+    # Sync static JSON for GitHub Pages runtime hydration
+    docs_data_dir = DOCS_DIR / "data"
+    docs_data_dir.mkdir(parents=True, exist_ok=True)
+    static_catalog_path = docs_data_dir / "catalog.json"
+    static_catalog_payload = {
+        "lastUpdated": meta.get("lastUpdated", ""),
+        "meta": meta,
+        "stores": catalog["stores"],
+        "products": catalog["products"],
+    }
+    static_catalog_path.write_text(
+        json.dumps(static_catalog_payload, ensure_ascii=False, separators=(",", ":")),
+        encoding="utf-8",
+    )
     print(f"Built {DOCS_INDEX} ({DOCS_INDEX.stat().st_size / 1024:.1f} KB)")
+    print(f"Synced {static_catalog_path} ({static_catalog_path.stat().st_size / 1024:.1f} KB)")
 
     # 2. Optional standalone single-file preview artifact (only when running in workspace with artifact dir)
     if DEFAULT_ARTIFACT.parent.exists():
@@ -62,8 +84,9 @@ def build():
 
     print(
         f"Products: {len(catalog['products'])} | "
-        f"Multi-store: {catalog['meta']['multiStoreProducts']} | "
-        f"Cross-border HU+SK: {catalog['meta']['crossBorderHuSkProducts']}"
+        f"Multi-store: {meta.get('multiStoreProducts', 0)} | "
+        f"Cross-border HU+SK: {meta.get('crossBorderHuSkProducts', 0)} | "
+        f"lastUpdated: {meta.get('lastUpdated', '')}"
     )
 
 

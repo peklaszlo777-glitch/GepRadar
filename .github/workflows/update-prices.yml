@@ -1,0 +1,81 @@
+name: Update GépRadar Prices
+
+on:
+  schedule:
+    # Twice daily: 05:00 & 17:00 UTC (06:00/07:00 & 18:00/19:00 CET/CEST)
+    - cron: "0 5,17 * * *"
+  workflow_dispatch:
+    inputs:
+      extra_feed_url:
+        description: "Opcionális egyszeri XML/JSON feed URL"
+        required: false
+        default: ""
+        type: string
+      extra_feed_store_id:
+        description: "Üzlet azonosító az opcionális feedhez (pl. andreashop_sk vagy euronics_hu)"
+        required: false
+        default: ""
+        type: string
+      skip_ecb:
+        description: "EKB EUR/HUF árfolyam frissítés kihagyása"
+        required: false
+        default: false
+        type: boolean
+
+permissions:
+  contents: write
+
+concurrency:
+  group: update-prices
+  cancel-in-progress: false
+
+jobs:
+  update:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+        with:
+          fetch-depth: 1
+
+      - name: Setup Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Fetch feeds, run EAN/model matching, and rebuild static catalog
+        env:
+          GEPRADAR_FEEDS_JSON: ${{ secrets.GEPRADAR_FEEDS_JSON || vars.GEPRADAR_FEEDS_JSON }}
+        run: |
+          ARGS=()
+          if [ "${{ inputs.skip_ecb }}" = "true" ]; then
+            ARGS+=(--no-ecb)
+          fi
+          if [ -n "${{ inputs.extra_feed_url }}" ]; then
+            if [ -n "${{ inputs.extra_feed_store_id }}" ]; then
+              ARGS+=(--feed "${{ inputs.extra_feed_store_id }}=${{ inputs.extra_feed_url }}")
+            else
+              ARGS+=(--feed "${{ inputs.extra_feed_url }}")
+            fi
+          fi
+          python3 scripts/update_prices.py "${ARGS[@]}"
+
+      - name: Verify generated static data and bundle
+        run: |
+          test -s data/catalog.json
+          test -s docs/data/catalog.json
+          test -s docs/index.html
+          python3 -c "import json; d=json.load(open('docs/data/catalog.json')); assert d.get('lastUpdated'); assert len(d['products']) > 0; print('Verified lastUpdated:', d['lastUpdated'], 'products:', len(d['products']))"
+
+      - name: Commit and push updated prices if changed
+        run: |
+          if [ -n "$(git status --porcelain data/catalog.json docs/data/catalog.json docs/index.html docs/404.html)" ]; then
+            git config user.name "github-actions[bot]"
+            git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+            git add data/catalog.json docs/data/catalog.json docs/index.html docs/404.html
+            TS=$(python3 -c "import json; print(json.load(open('data/catalog.json'))['meta']['lastUpdated'])")
+            git commit -m "chore(prices): automated HU·SK catalog & FX update (${TS})"
+            git push
+          else
+            echo "No catalog changes detected — skipping commit."
+          fi

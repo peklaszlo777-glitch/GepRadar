@@ -1,0 +1,35 @@
+{
+  "ecbFxUrl": "https://www.ecb.europa.eu/stats/eurofxref/eurofxref-daily.xml",
+  "feeds": [
+    {
+      "id": "hu_arukereso_sample",
+      "storeId": "euronics_hu",
+      "format": "xml",
+      "country": "HU",
+      "currency": "HUF",
+      "url": "",
+      "enabled": false,
+      "notes": "Árukereső.hu / Google Shopping XML feed URL (állítsd enabled: true-ra és add meg az url-t)"
+    },
+    {
+      "id": "sk_heureka_sample",
+      "storeId": "andreashop_sk",
+      "format": "xml",
+      "country": "SK",
+      "currency": "EUR",
+      "url": "",
+      "enabled": false,
+      "notes": "Heureka.sk <SHOPITEM> XML feed URL (állítsd enabled: true-ra és add meg az url-t)"
+    },
+    {
+      "id": "custom_json_sample",
+      "storeId": "espotrebice_sk",
+      "format": "json",
+      "country": "SK",
+      "currency": "EUR",
+      "url": "",
+      "enabled": false,
+      "notes": "Egyedi JSON feed URL (products / items / offers tömb, EAN és modellszám mezőkkel)"
+    }
+  ]
+}
