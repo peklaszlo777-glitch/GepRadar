@@ -1,0 +1,1783 @@
+<!DOCTYPE html>
+<html lang="hu">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="theme-color" content="#EEF9F1" />
+  <meta name="mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="default" />
+  <title>GépRadar HU·SK — Magyar &amp; Szlovák Háztartási Gép Ár-Érték Figyelő</title>
+  <link rel="manifest" href="./manifest.json" />
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='9' fill='%2386EFAC'/%3E%3Ccircle cx='16' cy='16' r='8.2' fill='none' stroke='%23111312' stroke-width='2.2'/%3E%3Ccircle cx='16' cy='16' r='2.6' fill='%23111312'/%3E%3C/svg%3E" />
+  <meta name="description" content="Letisztult, Apple-stílusú magyar és szlovák háztartási gép ár-érték, szállítás, garancia és kupon összehasonlító 13 élő HU és SK forrásból." />
+  <script src="https://www.gstatic.com/antigravity/web/dev/tailwindcss.min.js"></script>
+  <style>
+    :root {
+      --canvas: #EEF9F1;
+      --surface: #FFFFFF;
+      --mint-50: #F2FDF5;
+      --mint-100: #DCFCE7;
+      --mint-200: #BBF7D0;
+      --mint-300: #86EFAC;
+      --mint-400: #4ADE80;
+      --mint-ink: #14532D;
+      --ink: #111312;
+      --muted: #55665C;
+      --hairline: rgba(22, 101, 52, 0.11);
+    }
+
+    html, body {
+      margin: 0;
+      padding: 0;
+      background-color: var(--canvas);
+      color: var(--ink);
+      font-family: -apple-system, BlinkMacSystemFont, "SF Pro Display", "SF Pro Text", "Inter", "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+      -webkit-font-smoothing: antialiased;
+      -moz-osx-font-smoothing: grayscale;
+    }
+
+    .apple-bg {
+      background:
+        radial-gradient(ellipse 85% 42% at 50% -6%, rgba(134, 239, 172, 0.42) 0%, rgba(220, 252, 231, 0.35) 38%, rgba(238, 249, 241, 0) 75%),
+        var(--canvas);
+    }
+
+    .tnum { font-variant-numeric: tabular-nums; }
+    .scroll-hide::-webkit-scrollbar { display: none; }
+    .scroll-hide { -ms-overflow-style: none; scrollbar-width: none; }
+
+    /* Apple Frosted Glass Navigation */
+    .apple-nav {
+      background: rgba(238, 249, 241, 0.80);
+      backdrop-filter: saturate(180%) blur(22px);
+      -webkit-backdrop-filter: saturate(180%) blur(22px);
+      border-bottom: 1px solid rgba(22, 101, 52, 0.08);
+    }
+
+    /* Apple Floating White Card */
+    .apple-card {
+      background: #FFFFFF;
+      border: 1px solid rgba(22, 101, 52, 0.09);
+      box-shadow: 0 1px 2px rgba(17, 19, 18, 0.03), 0 8px 24px rgba(20, 83, 45, 0.045);
+      transition: transform 180ms cubic-bezier(0.22, 1, 0.36, 1), box-shadow 180ms ease, border-color 180ms ease;
+    }
+    .apple-card-hover:hover {
+      border-color: rgba(74, 222, 128, 0.72);
+      box-shadow: 0 2px 6px rgba(17, 19, 18, 0.04), 0 14px 32px rgba(22, 163, 74, 0.10);
+      transform: translateY(-1px);
+    }
+
+    /* Signature Luminous Light-Green Hero / Winner Card */
+    .apple-mint-card {
+      background: linear-gradient(145deg, #D5FCE2 0%, #EBFDF1 58%, #FFFFFF 100%);
+      border: 1px solid rgba(74, 222, 128, 0.55);
+      box-shadow: 0 2px 6px rgba(17, 19, 18, 0.03), 0 14px 36px rgba(34, 197, 94, 0.11);
+    }
+
+    /* Apple Segmented Control Track */
+    .apple-seg {
+      background: rgba(187, 247, 208, 0.62);
+      padding: 3px;
+      border-radius: 9999px;
+      display: inline-flex;
+      align-items: center;
+      gap: 2px;
+    }
+    .apple-seg-item {
+      border-radius: 9999px;
+      transition: background-color 160ms ease, color 160ms ease, box-shadow 160ms ease;
+    }
+    .apple-seg-active {
+      background: #FFFFFF;
+      color: #111312;
+      font-weight: 600;
+      box-shadow: 0 1px 3px rgba(17, 19, 18, 0.10), 0 1px 1px rgba(17, 19, 18, 0.04);
+    }
+
+    /* Apple Pill Buttons */
+    .btn-apple-ink {
+      background: #111312;
+      color: #FFFFFF;
+      border-radius: 9999px;
+      transition: background-color 150ms ease, transform 120ms ease;
+    }
+    .btn-apple-ink:hover { background: #262B28; }
+    .btn-apple-ink:active { transform: scale(0.98); }
+
+    .btn-apple-mint {
+      background: #86EFAC;
+      color: #111312;
+      border-radius: 9999px;
+      transition: background-color 150ms ease, transform 120ms ease;
+    }
+    .btn-apple-mint:hover { background: #6EE7A0; }
+    .btn-apple-mint:active { transform: scale(0.98); }
+
+    .btn-apple-soft {
+      background: #DCFCE7;
+      color: #14532D;
+      border-radius: 9999px;
+      transition: background-color 150ms ease;
+    }
+    .btn-apple-soft:hover { background: #BBF7D0; }
+
+    .btn-apple-white {
+      background: #FFFFFF;
+      color: #111312;
+      border: 1px solid rgba(22, 101, 52, 0.14);
+      border-radius: 9999px;
+      transition: border-color 150ms ease, background-color 150ms ease;
+    }
+    .btn-apple-white:hover {
+      background: #F4FDF7;
+      border-color: rgba(22, 163, 74, 0.45);
+    }
+
+    /* Authentic iOS Light-Green Switch */
+    .ios-switch {
+      position: relative;
+      width: 46px;
+      height: 28px;
+      border-radius: 9999px;
+      background: #D5E5DA;
+      transition: background-color 200ms ease;
+      flex-shrink: 0;
+      cursor: pointer;
+    }
+    .ios-switch[aria-checked="true"] {
+      background: #4ADE80;
+    }
+    .ios-switch::after {
+      content: "";
+      position: absolute;
+      top: 3px;
+      left: 3px;
+      width: 22px;
+      height: 22px;
+      border-radius: 9999px;
+      background: #FFFFFF;
+      box-shadow: 0 2px 5px rgba(17, 19, 18, 0.18);
+      transition: transform 200ms cubic-bezier(0.22, 1, 0.36, 1);
+    }
+    .ios-switch[aria-checked="true"]::after {
+      transform: translateX(18px);
+    }
+
+    /* Apple Range Slider */
+    input[type="range"].apple-range {
+      -webkit-appearance: none;
+      appearance: none;
+      height: 6px;
+      border-radius: 9999px;
+      background: #DCFCE7;
+      outline: none;
+    }
+    input[type="range"].apple-range::-webkit-slider-thumb {
+      -webkit-appearance: none;
+      appearance: none;
+      width: 22px;
+      height: 22px;
+      border-radius: 9999px;
+      background: #FFFFFF;
+      border: 2px solid #4ADE80;
+      box-shadow: 0 2px 6px rgba(17, 19, 18, 0.16);
+      cursor: pointer;
+    }
+
+    @keyframes sheetIn {
+      from { opacity: 0; transform: translateY(10px) scale(0.985); }
+      to { opacity: 1; transform: translateY(0) scale(1); }
+    }
+    .apple-sheet { animation: sheetIn 200ms cubic-bezier(0.22, 1, 0.36, 1); }
+
+    @keyframes toastIn {
+      from { opacity: 0; transform: translateY(8px) scale(0.96); }
+      to { opacity: 1; transform: translateY(0) scale(1); }
+    }
+    .apple-toast { animation: toastIn 180ms cubic-bezier(0.22, 1, 0.36, 1); }
+  </style>
+</head>
+<body class="apple-bg">
+  <div id="app" class="min-h-screen flex flex-col overflow-x-hidden">
+
+    <!-- ================================================================== -->
+    <!-- APPLE FROSTED GLASS TOP BAR                                        -->
+    <!-- ================================================================== -->
+    <header class="apple-nav sticky top-0 z-30">
+      <div class="max-w-[980px] mx-auto px-4 sm:px-6 h-16 flex items-center justify-between gap-3">
+        <!-- Brand App Icon + Title -->
+        <button type="button" onclick="goHome()" class="flex items-center gap-2.5 shrink-0 group">
+          <span class="w-9 h-9 rounded-[11px] bg-gradient-to-br from-[#86EFAC] to-[#4ADE80] shadow-sm flex items-center justify-center shrink-0 transition group-hover:scale-[1.03]">
+            <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none">
+              <circle cx="12" cy="12" r="7.5" stroke="#111312" stroke-width="2" stroke-dasharray="4.5 2.5"/>
+              <circle cx="12" cy="12" r="2.2" fill="#111312"/>
+              <path d="M12 12L17.2 6.8" stroke="#111312" stroke-width="2" stroke-linecap="round"/>
+            </svg>
+          </span>
+          <span class="flex items-center gap-1.5">
+            <span class="text-[17px] font-bold tracking-[-0.02em] text-[#111312]">GépRadar</span>
+            <span class="px-2 py-0.5 text-[11px] font-semibold rounded-full bg-[#DCFCE7] text-[#14532D]">HU·SK</span>
+          </span>
+        </button>
+
+        <!-- Center Apple Segmented Navigation (Desktop) -->
+        <nav class="hidden md:inline-flex apple-seg text-[13px]" aria-label="Fő navigáció">
+          <button id="nav-catalog" type="button" onclick="setView('catalog')" class="apple-seg-item px-4 py-1.5">Felfedezés</button>
+          <button id="nav-coupons" type="button" onclick="setView('coupons')" class="apple-seg-item px-4 py-1.5 inline-flex items-center gap-1.5">
+            <span>Kuponok</span>
+            <span id="nav-coupon-badge" class="px-1.5 py-0.2 rounded-full text-[11px] bg-[#DCFCE7] text-[#14532D] font-bold tnum">0</span>
+          </button>
+          <button id="nav-compare" type="button" onclick="setView('compare')" class="apple-seg-item px-4 py-1.5 inline-flex items-center gap-1.5">
+            <span>Összevetés</span>
+            <span id="nav-compare-badge" class="px-1.5 py-0.2 rounded-full text-[11px] bg-[#E7F5EC] text-[#111312] font-bold tnum">0</span>
+          </button>
+        </nav>
+
+        <!-- Right Controls: Stores & Currency -->
+        <div class="flex items-center gap-2 shrink-0">
+          <button id="nav-stores" type="button" onclick="setView('stores')"
+            class="hidden sm:inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-full text-[13px] font-medium transition">
+            <span>Boltok</span>
+            <span id="nav-store-badge" class="text-[11px] opacity-70 tnum">13</span>
+          </button>
+
+          <div class="apple-seg text-xs" role="group" aria-label="Pénznem">
+            <button id="btn-huf" type="button" onclick="setCurrency('HUF')" class="apple-seg-item px-2.5 py-1">Ft</button>
+            <button id="btn-eur" type="button" onclick="setCurrency('EUR')" class="apple-seg-item px-2.5 py-1">€</button>
+          </div>
+        </div>
+      </div>
+
+      <!-- Clean Mobile Segmented Strip -->
+      <div class="md:hidden px-4 pb-2.5">
+        <div class="apple-seg w-full grid grid-cols-4 text-xs text-center">
+          <button id="mnav-catalog" type="button" onclick="setView('catalog')" class="apple-seg-item py-1.5">Felfedezés</button>
+          <button id="mnav-coupons" type="button" onclick="setView('coupons')" class="apple-seg-item py-1.5">Kuponok</button>
+          <button id="mnav-compare" type="button" onclick="setView('compare')" class="apple-seg-item py-1.5">Összevetés</button>
+          <button id="mnav-stores" type="button" onclick="setView('stores')" class="apple-seg-item py-1.5">Boltok</button>
+        </div>
+      </div>
+    </header>
+
+    <!-- ================================================================== -->
+    <!-- MAIN AIRY SINGLE-COLUMN WORKSPACE                                  -->
+    <!-- ================================================================== -->
+    <main class="flex-1 max-w-[980px] w-full mx-auto px-4 sm:px-6 pt-6 sm:pt-9 pb-14">
+
+      <!-- ================================================================ -->
+      <!-- VIEW 1: DISCOVER / CATALOG (SPACIOUS APPLE FEED)                 -->
+      <!-- ================================================================ -->
+      <section id="view-catalog" class="space-y-6">
+        <!-- Apple Large Title Header -->
+        <div class="space-y-2">
+          <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-[#DCFCE7] text-[#14532D] text-xs font-semibold">
+            <span class="w-2 h-2 rounded-full bg-[#22C55E]"></span>
+            <span>Magyar &amp; szlovák árak egy helyen · 13 élő forrás</span>
+          </div>
+          <h1 id="catalog-heading" class="text-3xl sm:text-[40px] font-bold tracking-[-0.03em] text-[#111312] leading-[1.1]">Háztartási gépek</h1>
+          <p id="catalog-sub" class="text-sm text-[#55665C] tnum">—</p>
+        </div>
+
+        <!-- Apple Spotlight Pill Search + Filter Sheet Trigger -->
+        <div class="apple-card rounded-full px-4 sm:px-5 h-14 flex items-center gap-3 focus-within:border-[#4ADE80] focus-within:ring-4 focus-within:ring-[#86EFAC]/30">
+          <svg class="w-5 h-5 text-[#55665C] shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5" stroke-linecap="round"/>
+          </svg>
+          <input id="search-input" type="search"
+            placeholder="Keress márka vagy típusszám alapján (pl. EOF3H50BK, Bosch, No Frost)…"
+            oninput="handleSearch(this.value)"
+            class="flex-1 min-w-0 bg-transparent text-[15px] text-[#111312] placeholder-[#7B8D82] focus:outline-none" />
+          <button type="button" onclick="openFilterSheet()" id="btn-open-filters"
+            class="btn-apple-soft px-3.5 py-2 text-xs sm:text-[13px] font-semibold inline-flex items-center gap-1.5 shrink-0">
+            <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <path d="M4 7h16M7 12h10M10 17h4" stroke-linecap="round"/>
+            </svg>
+            <span>Szűrők</span>
+            <span id="filter-count-dot" class="hidden w-5 h-5 rounded-full bg-[#111312] text-[#86EFAC] text-[11px] font-bold inline-flex items-center justify-center tnum">0</span>
+          </button>
+        </div>
+
+        <!-- Horizontal Apple Category Pills -->
+        <div id="category-strip" class="flex items-center gap-2 overflow-x-auto scroll-hide py-0.5 -mx-1 pl-1 pr-8"
+          style="mask-image:linear-gradient(to right,#000 0%,#000 92%,transparent 100%);-webkit-mask-image:linear-gradient(to right,#000 0%,#000 92%,transparent 100%);"></div>
+
+        <!-- Minimal Control Row: Scope Segmented Control + Sort -->
+        <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+          <div class="apple-seg text-xs sm:text-[13px] self-start overflow-x-auto max-w-full scroll-hide">
+            <button type="button" onclick="setScope('ALL')" data-scope="ALL" class="scope-pill apple-seg-item px-3.5 py-1.5 whitespace-nowrap"></button>
+            <button type="button" onclick="setScope('CROSS')" data-scope="CROSS" class="scope-pill apple-seg-item px-3.5 py-1.5 whitespace-nowrap"></button>
+            <button type="button" onclick="setScope('MULTI')" data-scope="MULTI" class="scope-pill apple-seg-item px-3.5 py-1.5 whitespace-nowrap"></button>
+          </div>
+
+          <div class="relative self-end sm:self-auto">
+            <select id="sort-select" onchange="state.sort=this.value; state.page=1; renderCatalog();" aria-label="Rendezés"
+              class="btn-apple-white appearance-none pl-4 pr-9 py-2 text-xs sm:text-[13px] font-medium focus:outline-none focus:border-[#4ADE80] cursor-pointer">
+              <option value="value">Legjobb ár-érték</option>
+              <option value="crossSavings">Legnagyobb HU–SK megtakarítás</option>
+              <option value="multi">Legtöbb üzletben</option>
+              <option value="priceAsc">Legalacsonyabb ár</option>
+              <option value="priceDesc">Legmagasabb ár</option>
+            </select>
+            <svg class="w-3.5 h-3.5 text-[#55665C] pointer-events-none absolute right-3.5 top-1/2 -translate-y-1/2" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+              <path d="m6 9 6 6 6-6"/>
+            </svg>
+          </div>
+        </div>
+
+        <!-- Active Filter Chips (Only visible when user enabled non-default filters) -->
+        <div id="active-filter-chips" class="hidden flex items-center gap-2 flex-wrap text-xs"></div>
+
+        <!-- Airy Apple Product Card Stack -->
+        <div id="catalog-list" class="space-y-3"></div>
+
+        <!-- Clean Pagination -->
+        <div id="catalog-pager" class="pt-4 flex items-center justify-between gap-3 text-xs sm:text-[13px]"></div>
+      </section>
+
+      <!-- ================================================================ -->
+      <!-- VIEW 2: SERENE APPLE DETAIL VIEW (HU vs. SK HEAD-TO-HEAD)        -->
+      <!-- ================================================================ -->
+      <section id="view-detail" class="hidden max-w-[860px] mx-auto space-y-5"></section>
+
+      <!-- ================================================================ -->
+      <!-- VIEW 3: COUPONS (APPLE SETTINGS GROUPED LIST + iOS SWITCHES)     -->
+      <!-- ================================================================ -->
+      <section id="view-coupons" class="hidden max-w-[820px] mx-auto space-y-6">
+        <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-4">
+          <div class="space-y-1">
+            <h1 class="text-3xl font-bold tracking-[-0.03em] text-[#111312]">Kuponok</h1>
+            <p class="text-sm text-[#55665C]">Kapcsold be az elérhető kedvezményeket — minden HU és SK ár azonnal frissül.</p>
+          </div>
+          <button type="button" onclick="openCouponModal()" class="btn-apple-ink px-5 py-2.5 text-[13px] font-semibold shrink-0 self-start sm:self-auto">+ Saját kupon</button>
+        </div>
+
+        <div class="flex items-center justify-between flex-wrap gap-3">
+          <div class="apple-seg text-xs sm:text-[13px]">
+            <button type="button" onclick="state.couponFilter='ALL'; renderCoupons();" data-cf="ALL" class="cf-pill apple-seg-item px-4 py-1.5">Összes</button>
+            <button type="button" onclick="state.couponFilter='HU'; renderCoupons();" data-cf="HU" class="cf-pill apple-seg-item px-4 py-1.5">Magyarország</button>
+            <button type="button" onclick="state.couponFilter='SK'; renderCoupons();" data-cf="SK" class="cf-pill apple-seg-item px-4 py-1.5">Szlovákia</button>
+          </div>
+          <div class="flex items-center gap-3 text-xs font-semibold">
+            <button type="button" onclick="setAllCoupons(true)" class="text-[#15803D] hover:underline">Összes be</button>
+            <button type="button" onclick="setAllCoupons(false)" class="text-[#55665C] hover:text-[#111312] hover:underline">Összes ki</button>
+          </div>
+        </div>
+
+        <div id="coupons-list" class="apple-card rounded-[24px] divide-y divide-[#EAF5EE] overflow-hidden"></div>
+      </section>
+
+      <!-- ================================================================ -->
+      <!-- VIEW 4: SIDE-BY-SIDE COMPARE                                     -->
+      <!-- ================================================================ -->
+      <section id="view-compare" class="hidden max-w-[920px] mx-auto space-y-6">
+        <div class="flex items-end justify-between gap-3">
+          <div class="space-y-1">
+            <h1 class="text-3xl font-bold tracking-[-0.03em] text-[#111312]">Összevetés</h1>
+            <p class="text-sm text-[#55665C]">Maximum 4 készülék egymás mellett. A legjobb értékeket világoszölddel jelöljük.</p>
+          </div>
+          <button type="button" onclick="clearCompare()" class="btn-apple-white px-4 py-2 text-xs font-semibold">Ürítés</button>
+        </div>
+        <div id="compare-body"></div>
+      </section>
+
+      <!-- ================================================================ -->
+      <!-- VIEW 5: STORES, AGGREGATORS & XML FEED (APPLE SETTINGS STYLE)    -->
+      <!-- ================================================================ -->
+      <section id="view-stores" class="hidden max-w-[820px] mx-auto space-y-6">
+        <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-4">
+          <div class="space-y-1">
+            <h1 class="text-3xl font-bold tracking-[-0.03em] text-[#111312]">Boltok &amp; Források</h1>
+            <p class="text-sm text-[#55665C]">11 közvetlen HU és SK webáruház + Pricemania.sk és Olcsóbbat.hu élő adatok.</p>
+          </div>
+          <label class="apple-card rounded-full px-4 py-2 inline-flex items-center gap-2 text-xs font-medium self-start sm:self-auto">
+            <span class="text-[#55665C]">1 € =</span>
+            <input id="fx-stores-input" type="number" step="0.1" min="250" max="550" oninput="setFxCustom(this.value)"
+              class="w-16 text-right font-bold text-[#111312] bg-transparent focus:outline-none tnum" />
+            <span class="text-[#55665C]">Ft</span>
+          </label>
+        </div>
+
+        <div id="stores-list" class="apple-card rounded-[24px] divide-y divide-[#EAF5EE] overflow-hidden"></div>
+
+        <!-- Calm Ecosystem & XML Feed Card -->
+        <div class="apple-mint-card rounded-[26px] p-6 space-y-4">
+          <div class="space-y-1">
+            <h2 class="text-base font-bold text-[#111312]">Közös HU + SK árösszehasonlító ökoszisztéma</h2>
+            <p class="text-xs sm:text-[13px] text-[#3B4E42] leading-relaxed">
+              Az Árukereső.hu és a Heureka.sk ugyanannak a cégcsoportnak a része, még sincs közös HU+SK felületük. A GépRadar egyesíti a megbízható magyar és szlovák webshopok, a Pricemania.sk és az Olcsóbbat.hu árait, beleszámolva az árfolyamot, a szállítást és a jótállást is.
+            </p>
+          </div>
+          <div class="flex flex-wrap gap-2 text-xs">
+            <a href="https://www.arukereso.hu/" target="_blank" rel="noopener noreferrer" class="btn-apple-white px-3.5 py-2 font-medium">HU · Árukereső.hu ↗</a>
+            <a href="https://www.argep.hu/" target="_blank" rel="noopener noreferrer" class="btn-apple-white px-3.5 py-2 font-medium">HU · ÁrGép.hu ↗</a>
+            <a href="https://www.heureka.sk/" target="_blank" rel="noopener noreferrer" class="btn-apple-white px-3.5 py-2 font-medium">SK · Heureka.sk ↗</a>
+            <a href="https://www.pricemania.sk/" target="_blank" rel="noopener noreferrer" class="btn-apple-white px-3.5 py-2 font-medium">SK · Pricemania.sk ↗</a>
+            <button type="button" onclick="toggleFeedPanel()" class="btn-apple-ink px-4 py-2 font-semibold">XML Feed import</button>
+          </div>
+          <div id="feed-panel" class="hidden pt-2 space-y-3">
+            <textarea id="feed-xml-input" rows="4" placeholder="Illessz be hivatalos Heureka.sk <SHOPITEM> vagy Árukereső.hu <product> XML feedet..."
+              class="w-full p-3.5 rounded-2xl bg-white border border-[#BBEFD0] font-mono text-xs focus:border-[#4ADE80] focus:outline-none"></textarea>
+            <button type="button" onclick="importXmlFeed()" class="btn-apple-ink px-5 py-2 text-xs font-semibold">Feed feldolgozása</button>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <!-- QUIET APPLE FOOTER -->
+    <footer class="max-w-[980px] w-full mx-auto px-4 sm:px-6 py-6 text-center text-xs text-[#6B7E72]">
+      <div id="footer-meta">—</div>
+    </footer>
+
+    <!-- ================================================================== -->
+    <!-- APPLE FILTER SHEET MODAL (CLEAN, ON-DEMAND — NO PERMANENT SIDEBAR) -->
+    <!-- ================================================================== -->
+    <div id="filter-sheet" role="dialog" aria-modal="true" aria-label="Szűrők és beállítások"
+      class="hidden fixed inset-0 z-50 bg-[#111312]/30 backdrop-blur-sm flex items-end sm:items-center justify-center sm:p-4"
+      onclick="if(event.target===this) closeFilterSheet()">
+      <div class="apple-sheet w-full sm:max-w-[460px] max-h-[88vh] bg-[#F3FBF6] rounded-t-[28px] sm:rounded-[28px] shadow-2xl border border-[#C6F6D5] flex flex-col overflow-hidden">
+        <div class="px-6 py-4 bg-white/80 backdrop-blur border-b border-[#E5F3EA] flex items-center justify-between">
+          <h2 class="text-base font-bold text-[#111312]">Szűrők &amp; árbeállítások</h2>
+          <button type="button" onclick="closeFilterSheet()" class="w-8 h-8 rounded-full bg-[#DCFCE7] text-[#14532D] flex items-center justify-center font-bold hover:bg-[#BBF7D0]" aria-label="Bezárás">✕</button>
+        </div>
+
+        <div id="filter-sheet-body" class="flex-1 overflow-y-auto p-5 space-y-4 text-sm"></div>
+
+        <div class="px-6 py-4 bg-white/90 border-t border-[#E5F3EA] flex items-center justify-between gap-3">
+          <button type="button" onclick="resetFilters()" class="text-xs font-semibold text-[#55665C] hover:text-[#111312]">Alaphelyzet</button>
+          <button type="button" onclick="closeFilterSheet()" id="btn-apply-filters" class="btn-apple-ink px-6 py-2.5 text-xs sm:text-sm font-semibold">Kész</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- ================================================================== -->
+    <!-- ADD COUPON APPLE MODAL                                             -->
+    <!-- ================================================================== -->
+    <div id="coupon-modal" role="dialog" aria-modal="true" aria-label="Saját kupon hozzáadása"
+      class="hidden fixed inset-0 z-50 bg-[#111312]/30 backdrop-blur-sm flex items-center justify-center p-4"
+      onclick="if(event.target===this) closeCouponModal()">
+      <div class="apple-sheet w-full max-w-md bg-white rounded-[28px] border border-[#C6F6D5] p-6 space-y-5 shadow-2xl">
+        <div class="flex items-center justify-between">
+          <h2 class="text-lg font-bold text-[#111312]">Új kupon</h2>
+          <button type="button" onclick="closeCouponModal()" class="w-8 h-8 rounded-full bg-[#DCFCE7] text-[#14532D] flex items-center justify-center font-bold" aria-label="Bezárás">✕</button>
+        </div>
+        <form onsubmit="submitCoupon(event)" class="space-y-3.5 text-xs">
+          <div class="grid grid-cols-2 gap-3">
+            <label class="block">
+              <span class="font-semibold text-[#55665C]">Üzlet</span>
+              <select id="nc-store" class="mt-1.5 w-full px-3 py-2.5 rounded-2xl bg-[#F3FBF6] border border-[#D4F0DE] text-sm focus:outline-none focus:border-[#4ADE80]"></select>
+            </label>
+            <label class="block">
+              <span class="font-semibold text-[#55665C]">Kuponkód</span>
+              <input id="nc-code" required type="text" placeholder="EXTRA10" class="mt-1.5 w-full px-3.5 py-2.5 rounded-2xl bg-[#F3FBF6] border border-[#D4F0DE] font-mono uppercase text-sm focus:outline-none focus:border-[#4ADE80]" />
+            </label>
+          </div>
+          <label class="block">
+            <span class="font-semibold text-[#55665C]">Leírás</span>
+            <input id="nc-title" required type="text" placeholder="pl. 10% kedvezmény háztartási gépekre" class="mt-1.5 w-full px-3.5 py-2.5 rounded-2xl bg-[#F3FBF6] border border-[#D4F0DE] text-sm focus:outline-none focus:border-[#4ADE80]" />
+          </label>
+          <div class="grid grid-cols-3 gap-2.5">
+            <label class="block">
+              <span class="font-semibold text-[#55665C]">Típus</span>
+              <select id="nc-type" class="mt-1.5 w-full px-2.5 py-2.5 rounded-2xl bg-[#F3FBF6] border border-[#D4F0DE] text-sm">
+                <option value="percent">%</option>
+                <option value="fixed">Fix</option>
+                <option value="shipping">Szállítás</option>
+              </select>
+            </label>
+            <label class="block">
+              <span class="font-semibold text-[#55665C]">Érték</span>
+              <input id="nc-value" required type="number" min="0" step="any" value="10" class="mt-1.5 w-full px-3 py-2.5 rounded-2xl bg-[#F3FBF6] border border-[#D4F0DE] text-sm tnum" />
+            </label>
+            <label class="block">
+              <span class="font-semibold text-[#55665C]">Min. ár</span>
+              <input id="nc-min" type="number" min="0" step="any" value="0" class="mt-1.5 w-full px-3 py-2.5 rounded-2xl bg-[#F3FBF6] border border-[#D4F0DE] text-sm tnum" />
+            </label>
+          </div>
+          <label class="flex items-center gap-2.5 pt-1 cursor-pointer">
+            <input id="nc-stackable" type="checkbox" class="accent-[#22C55E] w-4 h-4 rounded" />
+            <span class="text-[#3A4D41] font-medium">Összevonható más kedvezménnyel</span>
+          </label>
+          <button type="submit" class="btn-apple-ink w-full py-3 text-sm font-semibold">Mentés és aktiválás</button>
+        </form>
+      </div>
+    </div>
+
+    <!-- APPLE PILL TOAST -->
+    <div id="toast-box" class="fixed bottom-5 left-1/2 -translate-x-1/2 z-50 flex flex-col items-center gap-2 pointer-events-none"></div>
+  </div>
+
+  <script>
+    // =========================================================================
+    // EMBEDDED REAL LIVE DATASET (11 HU/SK RETAILERS + PRICEMANIA + OLCSOBBAT)
+    // =========================================================================
+    const BUNDLE = __GEPRADAR_DATA_JSON__;
+
+    const CATEGORY_META = [
+      { id: 'ALL', label: 'Mind', full: 'Háztartási gépek' },
+      { id: 'mosogep', label: 'Mosógép', full: 'Mosógépek' },
+      { id: 'szaritogep', label: 'Szárítógép', full: 'Szárítógépek' },
+      { id: 'huto', label: 'Hűtő', full: 'Hűtőszekrények' },
+      { id: 'fagyaszto', label: 'Fagyasztó', full: 'Fagyasztók' },
+      { id: 'mosogatogep', label: 'Mosogatógép', full: 'Mosogatógépek' },
+      { id: 'suto', label: 'Sütő', full: 'Beépíthető sütők' },
+      { id: 'fozolap', label: 'Főzőlap', full: 'Főzőlapok' },
+      { id: 'tuzhely', label: 'Tűzhely', full: 'Tűzhelyek' },
+      { id: 'paraelszivo', label: 'Elszívó', full: 'Páraelszívók' },
+      { id: 'mikro', label: 'Mikró', full: 'Mikrohullámú sütők' },
+      { id: 'robotporszivo', label: 'Robotporszívó', full: 'Robotporszívók' },
+      { id: 'porszivo', label: 'Porszívó', full: 'Porszívók' },
+      { id: 'kavefozo', label: 'Kávéfőző', full: 'Kávéfőzők' },
+      { id: 'airfryer', label: 'Air Fryer', full: 'Air Fryer / Sütők' }
+    ];
+    const CAT_LABEL = Object.fromEntries(CATEGORY_META.map(c => [c.id, c.full]));
+    const CAT_SHORT = Object.fromEntries(CATEGORY_META.map(c => [c.id, c.label]));
+    const SMALL_CATS = new Set(['mikro', 'robotporszivo', 'porszivo', 'kavefozo', 'airfryer']);
+
+    // Crisp SF-Symbols-inspired minimal stroke SVG icons per category
+    function catIconSvg(cat) {
+      const s = 'class="w-5 h-5 text-[#14532D]" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"';
+      switch (cat) {
+        case 'mosogep':
+        case 'szaritogep':
+          return `<svg ${s}><rect x="4" y="3" width="16" height="18" rx="3"/><circle cx="12" cy="13.5" r="4.2"/><path d="M8 6.5h1M12 6.5h4"/></svg>`;
+        case 'huto':
+        case 'fagyaszto':
+          return `<svg ${s}><rect x="5" y="3" width="14" height="18" rx="3"/><path d="M5 10h14M8.5 6.5v1.2M8.5 13v2.5"/></svg>`;
+        case 'mosogatogep':
+          return `<svg ${s}><rect x="4" y="3" width="16" height="18" rx="3"/><path d="M4 8h16M8.5 5.5h7M9 13h6M10 16h4"/></svg>`;
+        case 'suto':
+        case 'tuzhely':
+        case 'mikro':
+          return `<svg ${s}><rect x="3.5" y="4.5" width="17" height="15" rx="3"/><rect x="7" y="9.5" width="10" height="6.5" rx="1.5"/><path d="M8 7h1.5M14.5 7H16"/></svg>`;
+        case 'fozolap':
+          return `<svg ${s}><rect x="3.5" y="4.5" width="17" height="15" rx="3"/><circle cx="9" cy="9.5" r="2"/><circle cx="15.5" cy="9.5" r="1.6"/><circle cx="9" cy="15" r="1.6"/><circle cx="15.5" cy="15" r="2"/></svg>`;
+        case 'paraelszivo':
+          return `<svg ${s}><path d="M9 4h6v5l5 5v2H4v-2l5-5V4z"/><path d="M8 19v1.5M12 19v2M16 19v1.5"/></svg>`;
+        case 'robotporszivo':
+          return `<svg ${s}><circle cx="12" cy="12" r="8"/><circle cx="12" cy="12" r="2.2"/><path d="M9 8.5a4.5 4.5 0 0 1 6 0"/></svg>`;
+        case 'porszivo':
+          return `<svg ${s}><path d="M16 4l-6 14"/><circle cx="8" cy="18" r="2.5"/><path d="M12.5 19.5h7"/></svg>`;
+        case 'kavefozo':
+          return `<svg ${s}><path d="M5 9h10v6a4 4 0 0 1-4 4H9a4 4 0 0 1-4-4V9z"/><path d="M15 10.5h2a2 2 0 0 1 0 4h-2"/><path d="M8 5.5c0-1 1-1.5 1-2.5M12 5.5c0-1 1-1.5 1-2.5"/></svg>`;
+        case 'airfryer':
+          return `<svg ${s}><rect x="5" y="4" width="14" height="16" rx="4"/><path d="M5 12h14M10 15.5h4"/></svg>`;
+        default:
+          return `<svg ${s}><rect x="4" y="4" width="16" height="16" rx="4"/><circle cx="12" cy="12" r="3"/></svg>`;
+      }
+    }
+
+    const EU_SERVICE_BRANDS = new Set(['Bosch', 'Siemens', 'AEG', 'Electrolux', 'LG', 'Samsung', 'Miele', 'Liebherr', "De'Longhi", 'Philips', 'Dyson', 'Whirlpool', 'Gorenje', 'Beko', 'Krups', 'Tefal', 'Rowenta', 'Jura', 'Braun', 'Kärcher']);
+
+    const BASE_ECB_FX = BUNDLE.meta.fxEurHuf || 365.58;
+    const FX_MODES = {
+      ecb:     { label: 'EKB közép', short: 'EKB', rate: BASE_ECB_FX },
+      revolut: { label: 'Revolut / Wise', short: 'Revolut', rate: Number((BASE_ECB_FX * 1.003).toFixed(2)) },
+      bank:    { label: 'HU bankkártya', short: 'Kártya', rate: Number((BASE_ECB_FX * 1.022).toFixed(2)) },
+      custom:  { label: 'Egyéni', short: 'Egyéni', rate: BASE_ECB_FX }
+    };
+
+    const DELIVERY_MODES = {
+      courier:   { label: 'Normál szállítás', short: 'Normál', instrumental: 'normál szállítással', desc: 'Minden bolt saját országon belüli futárdíjával számolva.' },
+      pickup:    { label: 'Határ menti átvétel', short: 'Határ menti', instrumental: 'határ menti átvétellel', desc: '0 Ft/€ bolti átvétel (pl. Dunaszerdahely, Komárno, Kassa, magyar üzletek) + opcionális útiköltség.' },
+      crossShip: { label: 'SK→HU futárral', short: 'SK→HU futár', instrumental: 'SK→HU futárral', desc: 'Szlovák rendelés magyar címre (+3 900 Ft kisgép / +14 900 Ft nagygép becsült díj).' }
+    };
+
+    const AGGREGATOR_LINKS = [
+      { name: 'Árukereső.hu', country: 'HU', sub: 'Árelőzmény & vélemények', url: q => `https://www.arukereso.hu/CategorySearch.php?st=${encodeURIComponent(q)}` },
+      { name: 'ÁrGép.hu', country: 'HU', sub: 'HU árösszehasonlító', url: q => `https://www.argep.hu/main.php?suche=${encodeURIComponent(q)}` },
+      { name: 'Heureka.sk', country: 'SK', sub: 'Overené & grafikon', url: q => `https://www.heureka.sk/?h%5Bfraze%5D=${encodeURIComponent(q)}` },
+      { name: 'Pricemania.sk', country: 'SK', sub: 'SK árösszehasonlító', url: q => `https://www.pricemania.sk/vyhladavanie/?q=${encodeURIComponent(q)}` }
+    ];
+
+    const EXTRA_CHAIN_LINKS = [
+      { name: 'Alza.hu', country: 'HU', url: q => `https://www.alza.hu/search.htm?exps=${encodeURIComponent(q)}` },
+      { name: 'MediaMarkt.hu', country: 'HU', url: q => `https://www.mediamarkt.hu/hu/search.html?query=${encodeURIComponent(q)}` },
+      { name: 'Alza.sk', country: 'SK', url: q => `https://www.alza.sk/search.htm?exps=${encodeURIComponent(q)}` },
+      { name: 'NAY.sk', country: 'SK', url: q => `https://www.nay.sk/vyhladavanie?q=${encodeURIComponent(q)}` },
+      { name: 'Planeo.sk', country: 'SK', url: q => `https://www.planeo.sk/vyhladavanie?q=${encodeURIComponent(q)}` }
+    ];
+
+    const ENERGY_POINTS = { 'A+++': 98, 'A++': 92, 'A+': 86, 'A': 95, 'B': 85, 'C': 76, 'D': 68, 'E': 60, 'F': 52, 'G': 45 };
+
+    // State
+    const STORAGE_KEY = 'gepradar_v4_prefs';
+    const savedPrefs = (() => { try { return JSON.parse(localStorage.getItem(STORAGE_KEY) || '{}'); } catch { return {}; } })();
+
+    const state = {
+      view: 'catalog',
+      selectedId: null,
+      currency: savedPrefs.currency || 'HUF',
+      fxMode: savedPrefs.fxMode || 'revolut',
+      fxRate: savedPrefs.fxRate || FX_MODES.revolut.rate,
+      deliveryMode: savedPrefs.deliveryMode || 'courier',
+      tripCostHuf: savedPrefs.tripCostHuf || 0,
+      applyCoupons: savedPrefs.applyCoupons !== false,
+      includeAggregators: savedPrefs.includeAggregators !== false,
+      search: '',
+      category: 'ALL',
+      brand: 'ALL',
+      country: 'ALL',
+      energy: 'ALL',
+      scope: 'ALL',
+      maxPriceHuf: 0,
+      sort: 'value',
+      page: 1,
+      pageSize: 24,
+      couponFilter: 'ALL',
+      stores: BUNDLE.stores.map(s => ({ ...s, enabled: savedPrefs.disabledStores ? !savedPrefs.disabledStores.includes(s.id) : true })),
+      coupons: savedPrefs.coupons || BUNDLE.coupons,
+      products: BUNDLE.products,
+      compareIds: savedPrefs.compareIds || []
+    };
+
+    for (const p of state.products) {
+      p._q = `${p.b} ${p.m} ${p.n} ${CAT_LABEL[p.c] || p.c} ${(p.sp || []).join(' ')}`.toLowerCase();
+    }
+
+    const storeMap = () => Object.fromEntries(state.stores.map(s => [s.id, s]));
+
+    function persistPrefs() {
+      try {
+        localStorage.setItem(STORAGE_KEY, JSON.stringify({
+          currency: state.currency,
+          fxMode: state.fxMode,
+          fxRate: state.fxRate,
+          deliveryMode: state.deliveryMode,
+          tripCostHuf: state.tripCostHuf,
+          applyCoupons: state.applyCoupons,
+          includeAggregators: state.includeAggregators,
+          disabledStores: state.stores.filter(s => !s.enabled).map(s => s.id),
+          coupons: state.coupons,
+          compareIds: state.compareIds
+        }));
+      } catch {}
+    }
+
+    // =========================================================================
+    // PRICING, COUPONS, WARRANTY & CROSS-BORDER ENGINE
+    // =========================================================================
+    let cachedMetrics = null;
+    let cachedById = new Map();
+
+    function invalidateMetrics() { cachedMetrics = null; }
+
+    function fmtInt(n) {
+      return String(Math.round(n)).replace(/\B(?=(\d{3})+(?!\d))/g, ' ');
+    }
+
+    function fmtMoney(huf) {
+      if (!isFinite(huf)) return '—';
+      if (state.currency === 'EUR') return fmtInt(huf / state.fxRate) + ' €';
+      return fmtInt(huf) + ' Ft';
+    }
+
+    function fmtNative(val, curr) {
+      if (curr === 'EUR') {
+        const parts = Number(val).toFixed(val % 1 === 0 ? 0 : 2).replace(/\.00$/, '').split('.');
+        const intStr = parts[0].replace(/\B(?=(\d{3})+(?!\d))/g, ' ');
+        return (parts[1] ? `${intStr},${parts[1]}` : intStr) + ' €';
+      }
+      return fmtInt(val) + ' Ft';
+    }
+
+    function shortStoreName(name) {
+      return name.replace(' (HU piac min.)', '').replace(' (SK piac min.)', '');
+    }
+
+    function huStatutoryWarranty(hufPrice) {
+      if (hufPrice >= 250000) return { years: 3, label: '3 év kötelező HU jótállás (250e Ft felett)' };
+      if (hufPrice >= 10000) return { years: 2, label: '2 év kötelező HU jótállás (10–250e Ft)' };
+      return { years: 1, label: '1–2 év kellékszavatosság' };
+    }
+
+    function skWarrantyInfo(brand, storeId) {
+      const hasEuService = EU_SERVICE_BRANDS.has(brand);
+      const isHuFriendly = storeId === 'andreashop_sk';
+      return {
+        years: 2,
+        label: '2 év törvényes SK/EU jótállás (24 hó)',
+        serviceNote: isHuFriendly
+          ? 'Magyar ügyfélszolgálat (AndreaShop.sk) · EU garancia'
+          : (hasEuService ? `${brand} hivatalos EU szervizhálózat` : 'Garancia a szlovák eladón keresztül (EU 24 hó)')
+      };
+    }
+
+    function evalOffer(p, o, sMap, activeCoupons) {
+      const store = sMap[o.s];
+      if (!store || !store.enabled) return null;
+      if (!state.includeAggregators && store.isAggregator) return null;
+
+      const baseNative = o.p;
+      const mult = store.currency === 'EUR' ? state.fxRate : 1;
+      const isSmall = SMALL_CATS.has(p.c);
+
+      let shipNative = o.sh || 0;
+      let extraCrossHuf = 0;
+      if (state.deliveryMode === 'pickup') {
+        shipNative = store.pickupFree ? 0 : shipNative;
+        if (store.country === 'SK' && state.tripCostHuf > 0) extraCrossHuf = state.tripCostHuf;
+      } else if (state.deliveryMode === 'crossShip' && store.country === 'SK') {
+        shipNative = 0;
+        extraCrossHuf = isSmall ? 3900 : 14900;
+      }
+
+      let priceDiscNative = 0;
+      let shipDiscNative = 0;
+      const applied = [];
+
+      if (state.applyCoupons && !store.isAggregator) {
+        let bestPrimary = null;
+        let bestPrimaryDisc = 0;
+        const stackables = [];
+
+        for (const c of activeCoupons) {
+          const storeOk = c.storeId === o.s || (c.storeId === 'ALL_HU' && store.country === 'HU') || (c.storeId === 'ALL_SK' && store.country === 'SK');
+          if (!storeOk) continue;
+          if (c.minOrder && baseNative < c.minOrder) continue;
+          if (c.categories && c.categories.length && !c.categories.includes('ALL') && !c.categories.includes(p.c)) continue;
+          if (c.brands && c.brands.length) {
+            const bLow = p.b.toLowerCase();
+            if (!c.brands.some(b => b.toLowerCase() === bLow)) continue;
+          }
+          if (c.stackable) {
+            stackables.push(c);
+          } else {
+            let d = 0;
+            if (c.type === 'percent') d = baseNative * (c.value / 100);
+            else if (c.type === 'fixed') d = Math.min(baseNative, c.value);
+            else if (c.type === 'shipping') d = shipNative * (c.value / 100);
+            if (d > bestPrimaryDisc) { bestPrimaryDisc = d; bestPrimary = c; }
+          }
+        }
+
+        if (bestPrimary && bestPrimaryDisc > 0) {
+          applied.push(bestPrimary);
+          if (bestPrimary.type === 'shipping') shipDiscNative += bestPrimaryDisc;
+          else priceDiscNative += bestPrimaryDisc;
+        }
+
+        for (const c of stackables) {
+          if (c.type === 'shipping') {
+            const sd = Math.min(shipNative - shipDiscNative, shipNative * (c.value / 100));
+            if (sd > 0) { shipDiscNative += sd; applied.push(c); }
+          } else if (c.type === 'percent') {
+            const pd = baseNative * (c.value / 100);
+            if (pd > 0) { priceDiscNative += pd; applied.push(c); }
+          } else if (c.type === 'fixed') {
+            const pd = Math.min(baseNative - priceDiscNative, c.value);
+            if (pd > 0) { priceDiscNative += pd; applied.push(c); }
+          }
+        }
+      }
+
+      const finalShipNative = Math.max(0, shipNative - shipDiscNative);
+      const totalDiscNative = priceDiscNative + shipDiscNative;
+      const finalNativeNoExtra = Math.max(0, baseNative - priceDiscNative) + finalShipNative;
+      const finalHuf = finalNativeNoExtra * mult + extraCrossHuf;
+      const totalShipHuf = finalShipNative * mult + extraCrossHuf;
+
+      return {
+        ...o,
+        store,
+        baseNative,
+        baseHuf: baseNative * mult,
+        oldHuf: o.op ? o.op * mult : null,
+        shipNative: finalShipNative,
+        shipHuf: totalShipHuf,
+        extraCrossHuf,
+        discNative: totalDiscNative,
+        discHuf: totalDiscNative * mult,
+        finalNative: finalNativeNoExtra,
+        finalHuf,
+        applied
+      };
+    }
+
+    function getMetrics() {
+      if (cachedMetrics) return cachedMetrics;
+      const sMap = storeMap();
+      const activeCoupons = state.coupons.filter(c => c.active);
+
+      const prelim = [];
+      const catPriceSums = {};
+      const catCounts = {};
+
+      for (const p of state.products) {
+        const evals = [];
+        for (const o of p.o) {
+          const ev = evalOffer(p, o, sMap, activeCoupons);
+          if (ev) evals.push(ev);
+        }
+        if (!evals.length) continue;
+        evals.sort((a, b) => a.finalHuf - b.finalHuf);
+
+        const best = evals[0];
+        const bestHu = evals.find(e => e.store.country === 'HU') || null;
+        const bestSk = evals.find(e => e.store.country === 'SK') || null;
+        const isCross = Boolean(bestHu && bestSk);
+        const crossDiffHuf = isCross ? (bestHu.finalHuf - bestSk.finalHuf) : 0;
+        const rrpHuf = Math.max(0, ...evals.map(e => e.oldHuf || 0));
+        const rrpDropPct = rrpHuf > best.finalHuf ? Math.round((1 - best.finalHuf / rrpHuf) * 100) : 0;
+
+        catPriceSums[p.c] = (catPriceSums[p.c] || 0) + best.finalHuf;
+        catCounts[p.c] = (catCounts[p.c] || 0) + 1;
+
+        prelim.push({
+          p, offers: evals, best, bestHu, bestSk, isCross, crossDiffHuf, rrpHuf, rrpDropPct
+        });
+      }
+
+      const catAvg = {};
+      for (const c in catPriceSums) catAvg[c] = catPriceSums[c] / catCounts[c];
+
+      cachedById = new Map();
+      for (const m of prelim) {
+        const avg = catAvg[m.p.c] || m.best.finalHuf;
+        const ratio = avg / m.best.finalHuf;
+        const priceScore = Math.max(48, Math.min(99, Math.round(76 * Math.pow(ratio, 0.55))));
+        const energyScore = ENERGY_POINTS[m.p.e] || 74;
+        const trustScore = Math.min(99, m.best.store.trust);
+        const dealBonus = Math.min(99, Math.round(
+          68 +
+          (m.best.discHuf > 0 ? Math.min(16, (m.best.discHuf / m.best.baseHuf) * 110) : 0) +
+          (m.offers.length >= 2 ? Math.min(10, m.offers.length * 2.2) : 0) +
+          (m.isCross && Math.abs(m.crossDiffHuf) > 5000 ? 6 : 0)
+        ));
+        m.valueScore = Math.max(45, Math.min(99, Math.round(
+          priceScore * 0.42 + energyScore * 0.22 + trustScore * 0.16 + dealBonus * 0.20
+        )));
+        cachedById.set(m.p.id, m);
+      }
+
+      cachedMetrics = prelim;
+      return cachedMetrics;
+    }
+
+    // =========================================================================
+    // RENDERING: APPLE HEADER, DISCOVER, FILTER SHEET, DETAIL, COUPONS, STORES
+    // =========================================================================
+    function renderAll() {
+      syncHeader();
+      const metrics = getMetrics();
+      const activeStores = state.stores.filter(s => s.enabled && (state.includeAggregators || !s.isAggregator)).length;
+      document.getElementById('footer-meta').textContent =
+        `GépRadar HU·SK · ${fmtInt(metrics.length)} valós készülék · ${activeStores} aktív forrás · Frissítve: ${(BUNDLE.meta.collectedAt || '').slice(0, 10)} · 1 € = ${state.fxRate} Ft`;
+
+      if (state.view === 'catalog') {
+        renderCategoryStrip(metrics);
+        renderCatalog(metrics);
+        if (!document.getElementById('filter-sheet').classList.contains('hidden')) {
+          renderFilterSheet(metrics);
+        }
+      } else if (state.view === 'detail') {
+        renderDetail();
+      } else if (state.view === 'coupons') {
+        renderCoupons();
+      } else if (state.view === 'compare') {
+        renderCompare();
+      } else if (state.view === 'stores') {
+        renderStores();
+      }
+    }
+
+    function syncHeader() {
+      ['catalog', 'detail', 'coupons', 'compare', 'stores'].forEach(v =>
+        document.getElementById('view-' + v).classList.toggle('hidden', state.view !== v)
+      );
+
+      const activeTab = state.view === 'detail' ? 'catalog' : state.view;
+      ['catalog', 'coupons', 'compare'].forEach(t => {
+        const d = document.getElementById('nav-' + t);
+        if (d) d.className = 'apple-seg-item px-4 py-1.5 inline-flex items-center gap-1.5 ' +
+          (activeTab === t ? 'apple-seg-active' : 'text-[#314438] hover:text-[#111312] font-medium');
+      });
+
+      const ns = document.getElementById('nav-stores');
+      if (ns) ns.className = 'hidden sm:inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-full text-[13px] transition ' +
+        (activeTab === 'stores' ? 'bg-[#86EFAC] text-[#111312] font-semibold' : 'bg-white/80 text-[#314438] hover:bg-white font-medium border border-[#D4F0DE]');
+
+      ['catalog', 'coupons', 'compare', 'stores'].forEach(t => {
+        const m = document.getElementById('mnav-' + t);
+        if (m) m.className = 'apple-seg-item py-1.5 ' + (activeTab === t ? 'apple-seg-active' : 'text-[#314438] font-medium');
+      });
+
+      const activeC = state.coupons.filter(c => c.active).length;
+      document.getElementById('nav-coupon-badge').textContent = activeC;
+      document.getElementById('nav-compare-badge').textContent = state.compareIds.length;
+      document.getElementById('nav-store-badge').textContent = state.stores.filter(s => s.enabled).length;
+
+      document.getElementById('btn-huf').className = 'apple-seg-item px-2.5 py-1 ' + (state.currency === 'HUF' ? 'apple-seg-active' : 'text-[#314438] font-medium');
+      document.getElementById('btn-eur').className = 'apple-seg-item px-2.5 py-1 ' + (state.currency === 'EUR' ? 'apple-seg-active' : 'text-[#314438] font-medium');
+    }
+
+    function renderCategoryStrip(metrics) {
+      const counts = { ALL: metrics.length };
+      for (const m of metrics) counts[m.p.c] = (counts[m.p.c] || 0) + 1;
+
+      document.getElementById('category-strip').innerHTML = CATEGORY_META
+        .filter(c => c.id === 'ALL' || (counts[c.id] || 0) > 0)
+        .map(c => {
+          const active = state.category === c.id;
+          return `
+            <button type="button" onclick="selectCategory('${c.id}')"
+              class="px-4 py-2 rounded-full text-[13px] whitespace-nowrap transition shrink-0 ${
+                active
+                  ? 'bg-[#86EFAC] text-[#111312] font-semibold shadow-sm'
+                  : 'bg-white/90 text-[#2E4035] border border-[#DCF2E3] hover:bg-white hover:border-[#86EFAC] font-medium'
+              }">
+              ${c.label}
+            </button>`;
+        }).join('');
+    }
+
+    function countActiveFilters() {
+      let n = 0;
+      if (state.country !== 'ALL') n++;
+      if (state.brand !== 'ALL') n++;
+      if (state.maxPriceHuf > 0) n++;
+      if (state.energy !== 'ALL') n++;
+      if (!state.applyCoupons) n++;
+      if (!state.includeAggregators) n++;
+      if (state.deliveryMode !== 'courier') n++;
+      return n;
+    }
+
+    function renderFilterSheet(metricsArg = null) {
+      const metrics = metricsArg || getMetrics();
+      const brandCounts = {};
+      for (const m of metrics) {
+        if (state.category === 'ALL' || m.p.c === state.category) {
+          brandCounts[m.p.b] = (brandCounts[m.p.b] || 0) + 1;
+        }
+      }
+      const topBrands = Object.entries(brandCounts).sort((a, b) => b[1] - a[1]);
+
+      document.getElementById('filter-sheet-body').innerHTML = `
+        <!-- Country -->
+        <div class="bg-white rounded-[20px] p-4 border border-[#E3F3E8] space-y-2.5">
+          <div class="text-xs font-semibold text-[#55665C]">Ország</div>
+          <div class="apple-seg w-full grid grid-cols-3 text-xs text-center">
+            ${[['ALL', 'HU + SK'], ['HU', 'Csak HU'], ['SK', 'Csak SK']].map(([val, lbl]) => `
+              <button type="button" onclick="state.country='${val}'; state.page=1; renderAll();"
+                class="apple-seg-item py-1.5 ${state.country === val ? 'apple-seg-active' : 'text-[#314438] font-medium'}">${lbl}</button>
+            `).join('')}
+          </div>
+        </div>
+
+        <!-- Brand & Max Price -->
+        <div class="bg-white rounded-[20px] p-4 border border-[#E3F3E8] space-y-4">
+          <div class="space-y-1.5">
+            <div class="text-xs font-semibold text-[#55665C]">Márka</div>
+            <select onchange="state.brand=this.value; state.page=1; renderAll();"
+              class="w-full px-3.5 py-2.5 rounded-2xl bg-[#F3FBF6] border border-[#D4F0DE] text-sm text-[#111312] focus:outline-none focus:border-[#4ADE80]">
+              <option value="ALL">Összes márka (${topBrands.length})</option>
+              ${topBrands.map(([b, cnt]) => `<option value="${b}" ${state.brand === b ? 'selected' : ''}>${b} (${cnt})</option>`).join('')}
+            </select>
+          </div>
+
+          <div class="space-y-2">
+            <div class="flex items-center justify-between text-xs">
+              <span class="font-semibold text-[#55665C]">Maximális ár</span>
+              <span class="font-bold text-[#14532D] tnum">${state.maxPriceHuf > 0 ? fmtMoney(state.maxPriceHuf) : 'Nincs korlát'}</span>
+            </div>
+            <input type="range" min="0" max="600000" step="20000" value="${state.maxPriceHuf}"
+              oninput="state.maxPriceHuf=parseInt(this.value,10); state.page=1; renderCatalog(); renderFilterSheet(getMetrics());"
+              class="apple-range w-full" />
+          </div>
+
+          <div class="space-y-2">
+            <div class="text-xs font-semibold text-[#55665C]">Energiaosztály</div>
+            <div class="flex flex-wrap gap-1.5 text-xs">
+              ${[['ALL', 'Mind'], ['A', 'A / A+++'], ['B', 'B'], ['C', 'C'], ['D', 'D–G']].map(([val, lbl]) => `
+                <button type="button" onclick="state.energy='${val}'; state.page=1; renderAll();"
+                  class="px-3.5 py-1.5 rounded-full transition ${state.energy === val ? 'bg-[#86EFAC] text-[#111312] font-semibold' : 'bg-[#F3FBF6] text-[#3B4E42] hover:bg-[#DCFCE7]'}">${lbl}</button>
+              `).join('')}
+            </div>
+          </div>
+        </div>
+
+        <!-- Cross-border Logistics & EUR FX -->
+        <div class="bg-white rounded-[20px] p-4 border border-[#E3F3E8] space-y-4">
+          <div class="space-y-2">
+            <div class="text-xs font-semibold text-[#55665C]">Átvétel / Szállítás</div>
+            <div class="apple-seg w-full grid grid-cols-3 text-xs text-center">
+              ${Object.entries(DELIVERY_MODES).map(([k, d]) => `
+                <button type="button" onclick="setDeliveryMode('${k}')"
+                  class="apple-seg-item py-1.5 ${state.deliveryMode === k ? 'apple-seg-active' : 'text-[#314438] font-medium'}">${d.short}</button>
+              `).join('')}
+            </div>
+          </div>
+
+          <div class="space-y-2">
+            <div class="text-xs font-semibold text-[#55665C]">EUR váltási árfolyam</div>
+            <div class="apple-seg w-full grid grid-cols-3 text-xs text-center">
+              ${[['ecb', 'EKB'], ['revolut', 'Revolut'], ['bank', 'Kártya']].map(([k, lbl]) => `
+                <button type="button" onclick="setFxMode('${k}')"
+                  class="apple-seg-item py-1.5 ${state.fxMode === k ? 'apple-seg-active' : 'text-[#314438] font-medium'}">${lbl}</button>
+              `).join('')}
+            </div>
+            <label class="flex items-center justify-between px-3.5 py-2 rounded-2xl bg-[#F3FBF6] text-xs">
+              <span class="text-[#55665C]">Pontos EUR árfolyam</span>
+              <span class="inline-flex items-center gap-1">
+                <input type="number" step="0.1" min="250" max="550" value="${state.fxRate}" onchange="setFxCustom(this.value)"
+                  class="w-16 text-right font-bold text-[#111312] bg-transparent focus:outline-none tnum" />
+                <span class="text-[#55665C]">Ft</span>
+              </span>
+            </label>
+          </div>
+        </div>
+
+        <!-- iOS Switches for Coupons & Aggregators -->
+        <div class="bg-white rounded-[20px] divide-y divide-[#EAF5EE] border border-[#E3F3E8]">
+          <div class="px-4 py-3.5 flex items-center justify-between gap-3">
+            <div>
+              <div class="text-sm font-medium text-[#111312]">Kuponok levonása</div>
+              <div class="text-xs text-[#55665C]">Aktív HU &amp; SK kuponok és cashbackek</div>
+            </div>
+            <button type="button" role="switch" aria-checked="${state.applyCoupons}" onclick="toggleCouponsOn()" class="ios-switch" aria-label="Kuponok levonása"></button>
+          </div>
+          <div class="px-4 py-3.5 flex items-center justify-between gap-3">
+            <div>
+              <div class="text-sm font-medium text-[#111312]">Pricemania &amp; Olcsóbbat</div>
+              <div class="text-xs text-[#55665C]">Árösszehasonlító portálok minimumárai is</div>
+            </div>
+            <button type="button" role="switch" aria-checked="${state.includeAggregators}" onclick="toggleAggregators()" class="ios-switch" aria-label="Pricemania és Olcsóbbat árak"></button>
+          </div>
+        </div>
+      `;
+    }
+
+    function filterMetrics(metrics) {
+      const q = state.search.trim().toLowerCase();
+      const terms = q ? q.split(/\s+/).filter(Boolean) : [];
+      return metrics.filter(m => {
+        if (state.category !== 'ALL' && m.p.c !== state.category) return false;
+        if (state.brand !== 'ALL' && m.p.b !== state.brand) return false;
+        if (state.country === 'HU' && !m.bestHu) return false;
+        if (state.country === 'SK' && !m.bestSk) return false;
+        if (state.scope === 'CROSS' && !m.isCross) return false;
+        if (state.scope === 'MULTI' && m.offers.length < 2) return false;
+        if (state.maxPriceHuf > 0 && m.best.finalHuf > state.maxPriceHuf) return false;
+        if (state.energy !== 'ALL') {
+          const e = m.p.e || '';
+          if (state.energy === 'A' && !e.startsWith('A')) return false;
+          if (state.energy === 'B' && e !== 'B') return false;
+          if (state.energy === 'C' && e !== 'C') return false;
+          if (state.energy === 'D' && !['D', 'E', 'F', 'G'].includes(e)) return false;
+        }
+        if (terms.length) {
+          for (const t of terms) if (!m.p._q.includes(t)) return false;
+        }
+        return true;
+      });
+    }
+
+    function renderCatalog(metricsArg = null) {
+      const allMetrics = metricsArg || getMetrics();
+      const filtered = filterMetrics(allMetrics);
+
+      const catBase = allMetrics.filter(m => state.category === 'ALL' || m.p.c === state.category);
+      const crossCount = catBase.filter(m => m.isCross).length;
+      const multiCount = catBase.filter(m => m.offers.length >= 2).length;
+
+      document.querySelectorAll('.scope-pill').forEach(btn => {
+        const sc = btn.dataset.scope;
+        const active = state.scope === sc;
+        if (sc === 'ALL') btn.textContent = `Összes (${fmtInt(catBase.length)})`;
+        if (sc === 'CROSS') btn.textContent = `HU + SK közös (${fmtInt(crossCount)})`;
+        if (sc === 'MULTI') btn.textContent = `Több boltban (${fmtInt(multiCount)})`;
+        btn.className = 'scope-pill apple-seg-item px-3.5 py-1.5 whitespace-nowrap ' +
+          (active ? 'apple-seg-active' : 'text-[#314438] hover:text-[#111312] font-medium');
+      });
+
+      // Filter button badge + subtle active filter chips
+      const fCount = countActiveFilters();
+      const dot = document.getElementById('filter-count-dot');
+      dot.textContent = fCount;
+      dot.classList.toggle('hidden', fCount === 0);
+
+      const chips = [];
+      if (state.country !== 'ALL') chips.push({ lbl: `Ország: ${state.country}`, fn: "state.country='ALL'; renderAll();" });
+      if (state.brand !== 'ALL') chips.push({ lbl: `Márka: ${state.brand}`, fn: "state.brand='ALL'; renderAll();" });
+      if (state.maxPriceHuf > 0) chips.push({ lbl: `Max: ${fmtMoney(state.maxPriceHuf)}`, fn: "state.maxPriceHuf=0; renderAll();" });
+      if (state.energy !== 'ALL') chips.push({ lbl: `Energia: ${state.energy}`, fn: "state.energy='ALL'; renderAll();" });
+      if (state.deliveryMode !== 'courier') chips.push({ lbl: DELIVERY_MODES[state.deliveryMode].label, fn: "setDeliveryMode('courier')" });
+      if (!state.applyCoupons) chips.push({ lbl: 'Kuponok kikapcsolva', fn: 'toggleCouponsOn()' });
+      if (!state.includeAggregators) chips.push({ lbl: 'Csak közvetlen boltok', fn: 'toggleAggregators()' });
+
+      const chipsEl = document.getElementById('active-filter-chips');
+      if (chips.length) {
+        chipsEl.classList.remove('hidden');
+        chipsEl.innerHTML = chips.map(c => `
+          <button type="button" onclick="${c.fn}" class="px-3 py-1 rounded-full bg-[#DCFCE7] text-[#14532D] font-medium inline-flex items-center gap-1.5 hover:bg-[#BBF7D0]">
+            <span>${c.lbl}</span><span class="opacity-60">✕</span>
+          </button>`).join('') +
+          `<button type="button" onclick="resetFilters()" class="text-[#55665C] hover:text-[#111312] px-2 font-medium">Összes törlése</button>`;
+      } else {
+        chipsEl.classList.add('hidden');
+        chipsEl.innerHTML = '';
+      }
+
+      filtered.sort((a, b) => {
+        const effA = state.country === 'HU' ? a.bestHu : (state.country === 'SK' ? a.bestSk : a.best);
+        const effB = state.country === 'HU' ? b.bestHu : (state.country === 'SK' ? b.bestSk : b.best);
+        if (state.sort === 'priceAsc') return effA.finalHuf - effB.finalHuf;
+        if (state.sort === 'priceDesc') return effB.finalHuf - effA.finalHuf;
+        if (state.sort === 'crossSavings') return Math.abs(b.crossDiffHuf) - Math.abs(a.crossDiffHuf);
+        if (state.sort === 'multi') return (b.isCross - a.isCross) || (b.offers.length - a.offers.length) || (b.valueScore - a.valueScore);
+        return (b.valueScore + (b.isCross ? 3 : 0)) - (a.valueScore + (a.isCross ? 3 : 0)) || (effA.finalHuf - effB.finalHuf);
+      });
+
+      document.getElementById('catalog-heading').textContent = CAT_LABEL[state.category] || 'Háztartási gépek';
+      document.getElementById('catalog-sub').textContent =
+        `${fmtInt(filtered.length)} valós gép · ${fmtInt(crossCount)} HU+SK egyezés · 1 € = ${state.fxRate} Ft`;
+
+      const applyBtn = document.getElementById('btn-apply-filters');
+      if (applyBtn) applyBtn.textContent = `${fmtInt(filtered.length)} gép mutatása`;
+
+      const listEl = document.getElementById('catalog-list');
+      const pagerEl = document.getElementById('catalog-pager');
+
+      if (!filtered.length) {
+        listEl.innerHTML = `
+          <div class="apple-card rounded-[26px] py-16 px-6 text-center space-y-3">
+            <div class="w-12 h-12 rounded-2xl bg-[#DCFCE7] mx-auto flex items-center justify-center text-[#14532D] text-lg">⌕</div>
+            <div class="text-base font-bold text-[#111312]">Nincs találat a szűrőkre</div>
+            <p class="text-sm text-[#55665C]">Próbálj más típusszámot vagy töröld a szűrőket.</p>
+            <button type="button" onclick="resetFilters()" class="btn-apple-ink px-5 py-2.5 text-xs font-semibold">Összes gép mutatása</button>
+          </div>`;
+        pagerEl.innerHTML = '';
+        return;
+      }
+
+      const totalPages = Math.ceil(filtered.length / state.pageSize);
+      if (state.page > totalPages) state.page = totalPages;
+      const start = (state.page - 1) * state.pageSize;
+      const slice = filtered.slice(start, start + state.pageSize);
+
+      listEl.innerHTML = slice.map(m => renderProductCard(m)).join('');
+
+      pagerEl.innerHTML = `
+        <span class="text-[#55665C] tnum">${fmtInt(start + 1)}–${fmtInt(Math.min(start + state.pageSize, filtered.length))} / ${fmtInt(filtered.length)}</span>
+        <div class="flex items-center gap-2">
+          <button type="button" onclick="goPage(${state.page - 1})" ${state.page <= 1 ? 'disabled' : ''}
+            class="btn-apple-white px-4 py-2 font-semibold disabled:opacity-35">‹ Előző</button>
+          <span class="font-semibold text-[#111312] tnum px-1.5">${state.page} / ${totalPages}</span>
+          <button type="button" onclick="goPage(${state.page + 1})" ${state.page >= totalPages ? 'disabled' : ''}
+            class="btn-apple-white px-4 py-2 font-semibold disabled:opacity-35">Következő ›</button>
+        </div>`;
+    }
+
+    // Ultra-clean 4-element Apple Product Card (Zero Badge Clutter!)
+    function renderProductCard(m) {
+      const p = m.p;
+      const eff = state.country === 'HU' ? m.bestHu : (state.country === 'SK' ? m.bestSk : m.best);
+      const storeClean = shortStoreName(eff.store.name);
+
+      // Single calm secondary subtitle line
+      const subParts = [];
+      if (p.e) subParts.push(`Energia ${p.e}`);
+      for (const sp of (p.sp || []).slice(0, 2)) subParts.push(sp);
+      subParts.push(`${m.offers.length} ajánlat`);
+
+      // Single light-green advantage pill OR quiet store caption
+      let subRight = `<span class="text-xs text-[#55665C] truncate">${storeClean}</span>`;
+      if (m.isCross && Math.abs(m.crossDiffHuf) >= 3000) {
+        const who = m.crossDiffHuf > 0 ? 'SK' : 'HU';
+        subRight = `<span class="inline-flex items-center px-2.5 py-0.5 rounded-full bg-[#DCFCE7] text-[#14532D] text-xs font-semibold tnum whitespace-nowrap">${who} -${fmtMoney(Math.abs(m.crossDiffHuf))}</span>`;
+      } else if (eff.discHuf >= 1500) {
+        subRight = `<span class="inline-flex items-center px-2.5 py-0.5 rounded-full bg-[#DCFCE7] text-[#14532D] text-xs font-semibold tnum whitespace-nowrap">-${fmtMoney(eff.discHuf)} kupon</span>`;
+      }
+
+      return `
+        <article onclick="openDetail('${p.id}')"
+          class="apple-card apple-card-hover rounded-[22px] px-4 py-4 sm:px-6 sm:py-5 flex items-center gap-4 cursor-pointer min-w-0">
+          <!-- 1. Soft Light-Green Category Icon Squircle -->
+          <div class="w-11 h-11 sm:w-12 sm:h-12 rounded-[15px] bg-[#DCFCE7] flex items-center justify-center shrink-0">
+            ${catIconSvg(p.c)}
+          </div>
+
+          <!-- 2. Clean Title & Single Calm Subtitle -->
+          <div class="min-w-0 flex-1 space-y-1">
+            <h2 class="text-[15px] sm:text-[16px] font-semibold text-[#111312] leading-snug truncate">${p.n}</h2>
+            <div class="text-xs text-[#55665C] flex items-center gap-1.5 flex-wrap">
+              <span class="truncate">${subParts.join(' · ')}</span>
+              ${m.isCross ? '<span class="px-1.5 py-0.2 rounded-full bg-[#DCFCE7] text-[#14532D] text-[10px] font-bold whitespace-nowrap">HU+SK</span>' : ''}
+            </div>
+          </div>
+
+          <!-- 3. Crisp Price + Single Mint Advantage Pill -->
+          <div class="text-right shrink-0 space-y-1">
+            <div class="text-base sm:text-[18px] font-bold text-[#111312] tracking-[-0.02em] tnum leading-none">${fmtMoney(eff.finalHuf)}</div>
+            <div class="flex justify-end">${subRight}</div>
+          </div>
+
+          <!-- 4. Apple Disclosure Chevron -->
+          <svg class="hidden sm:block w-4 h-4 text-[#8DA395] shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="m9 6 6 6-6 6"/>
+          </svg>
+        </article>`;
+    }
+
+    // =========================================================================
+    // SERENE APPLE DETAIL VIEW (HU vs. SK HEAD-TO-HEAD + INSET STORE LIST)
+    // =========================================================================
+    function renderDetail() {
+      const m = cachedById.get(state.selectedId);
+      const wrap = document.getElementById('view-detail');
+      if (!m) { setView('catalog'); return; }
+
+      const p = m.p;
+      const best = m.best;
+      const inCompare = state.compareIds.includes(p.id);
+      const queryStr = `${p.b} ${p.m}`;
+
+      const huWar = m.bestHu ? huStatutoryWarranty(m.bestHu.baseHuf) : huStatutoryWarranty(best.baseHuf);
+      const skWar = skWarrantyInfo(p.b, m.bestSk?.store.id || '');
+
+      let headlineVerdict = '';
+      if (m.isCross) {
+        const diff = Math.abs(m.crossDiffHuf);
+        const pct = Math.round((diff / Math.max(m.bestHu.finalHuf, m.bestSk.finalHuf)) * 100);
+        if (diff < 1500) {
+          headlineVerdict = `Magyar és szlovák ára szinte azonos (< 1 500 Ft) — a ${huWar.years} éves magyar jótállás miatt itthon kényelmesebb.`;
+        } else if (m.crossDiffHuf > 0) {
+          headlineVerdict = `Szlovákiából ${fmtMoney(diff)} (-${pct}%) olcsóbb ${FX_MODES[state.fxMode]?.label || ''} árfolyammal, ${DELIVERY_MODES[state.deliveryMode].instrumental}.`;
+        } else {
+          headlineVerdict = `Magyarországról ${fmtMoney(diff)} (-${pct}%) kedvezőbb, ${huWar.label.toLowerCase()} mellett.`;
+        }
+      } else {
+        headlineVerdict = `Jelenleg ${best.store.country === 'HU' ? 'magyar' : 'szlovák'} üzletekben érhető el (${shortStoreName(best.store.name)}). Lent 1 kattintással ellenőrizheted a másik országot is.`;
+      }
+
+      const specLine = [
+        CAT_LABEL[p.c] || p.c,
+        p.m,
+        p.e ? `Energia ${p.e}` : null,
+        ...(p.sp || []).slice(0, 3),
+        p.r ? `★ ${p.r}` : null
+      ].filter(Boolean).join(' · ');
+
+      const allHuf = m.offers.map(o => o.finalHuf);
+      const minP = Math.min(...allHuf);
+      const maxP = Math.max(...allHuf, m.rrpHuf || 0);
+      const span = Math.max(1, maxP - minP);
+      const posPct = v => Math.max(5, Math.min(95, Math.round(((v - minP) / span) * 100)));
+
+      wrap.innerHTML = `
+        <!-- Apple Top Back Row -->
+        <div class="flex items-center justify-between gap-3">
+          <button type="button" onclick="setView('catalog')" class="btn-apple-soft px-4 py-2 text-[13px] font-semibold inline-flex items-center gap-1">
+            <span>‹</span><span>Vissza</span>
+          </button>
+          <button type="button" onclick="toggleCompare('${p.id}')"
+            class="px-4 py-2 rounded-full text-[13px] font-semibold transition ${inCompare ? 'bg-[#86EFAC] text-[#111312]' : 'btn-apple-white'}">
+            ${inCompare ? 'Összevetésben ✓' : '+ Összevetés'}
+          </button>
+        </div>
+
+        <!-- 1. LUMINOUS LIGHT-GREEN APPLE HERO CARD (TITLE + VERDICT COMBINED) -->
+        <div class="apple-mint-card rounded-[28px] p-6 sm:p-8 space-y-6">
+          <div class="flex items-start gap-4">
+            <div class="w-13 h-13 sm:w-14 sm:h-14 rounded-[18px] bg-white/90 shadow-sm flex items-center justify-center shrink-0 p-3">
+              ${catIconSvg(p.c)}
+            </div>
+            <div class="min-w-0 flex-1 space-y-1.5">
+              <div class="flex items-center gap-2 flex-wrap">
+                <span class="px-2.5 py-0.5 rounded-full bg-white/90 text-[#14532D] text-xs font-bold tnum">Ár-érték ${m.valueScore}/100</span>
+                ${m.rrpDropPct >= 5 ? `<span class="px-2.5 py-0.5 rounded-full bg-[#86EFAC] text-[#111312] text-xs font-bold tnum">-${m.rrpDropPct}% a listaárból</span>` : ''}
+              </div>
+              <h1 class="text-2xl sm:text-[30px] font-bold tracking-[-0.025em] text-[#111312] leading-tight">${p.n}</h1>
+              <p class="text-xs sm:text-[13px] text-[#3B5243]">${specLine}</p>
+            </div>
+          </div>
+
+          <!-- Integrated Best Deal Verdict -->
+          <div class="pt-5 border-t border-[#4ADE80]/30 flex flex-col sm:flex-row sm:items-end justify-between gap-4">
+            <div class="space-y-1.5">
+              <div class="text-xs font-bold uppercase tracking-wider text-[#15803D]">Hol éri meg leginkább?</div>
+              <div class="text-3xl sm:text-[38px] font-bold tracking-[-0.03em] text-[#111312] tnum leading-none">${fmtMoney(best.finalHuf)}</div>
+              <p class="text-sm text-[#24372B] leading-snug max-w-xl">${headlineVerdict}</p>
+            </div>
+            <a href="${best.u}" target="_blank" rel="noopener noreferrer"
+              class="btn-apple-ink px-6 py-3 text-sm font-semibold inline-flex items-center justify-center gap-1.5 shrink-0">
+              <span>${shortStoreName(best.store.name)}</span><span>↗</span>
+            </a>
+          </div>
+        </div>
+
+        <!-- 2. COMPACT APPLE SEGMENTED CONTROLS (LOGISTICS + EUR FX) -->
+        <div class="apple-card rounded-[22px] p-3.5 sm:px-5 sm:py-4 flex flex-col lg:flex-row lg:items-center justify-between gap-3">
+          <div class="flex items-center gap-2 flex-wrap">
+            <div class="apple-seg text-xs">
+              ${Object.entries(DELIVERY_MODES).map(([k, d]) => `
+                <button type="button" onmousedown="event.preventDefault()" onclick="setDeliveryMode('${k}')"
+                  class="apple-seg-item px-3.5 py-1.5 ${state.deliveryMode === k ? 'apple-seg-active' : 'text-[#314438] font-medium'}">${d.short}</button>
+              `).join('')}
+            </div>
+            ${state.deliveryMode === 'pickup' ? `
+              <label class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full bg-[#F1FAF4] border border-[#C6F6D5] text-xs">
+                <span class="text-[#55665C]">SK út:</span>
+                <input type="number" min="0" max="50000" step="500" value="${state.tripCostHuf}" onchange="setTripCost(this.value)"
+                  class="w-14 text-right font-bold text-[#111312] bg-transparent focus:outline-none tnum" />
+                <span class="text-[#55665C]">Ft</span>
+              </label>` : ''}
+          </div>
+
+          <div class="apple-seg text-xs self-start lg:self-auto">
+            ${[['ecb', `EKB ${FX_MODES.ecb.rate}`], ['revolut', `Revolut ${FX_MODES.revolut.rate}`], ['bank', `Kártya ${FX_MODES.bank.rate}`]].map(([k, lbl]) => `
+              <button type="button" onmousedown="event.preventDefault()" onclick="setFxMode('${k}')"
+                class="apple-seg-item px-3 py-1.5 tnum ${state.fxMode === k ? 'apple-seg-active' : 'text-[#314438] font-medium'}">${lbl}</button>
+            `).join('')}
+          </div>
+        </div>
+
+        <!-- 3. HEAD-TO-HEAD HU vs. SK CARDS -->
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+          ${renderCountryCard('HU', m.bestHu, m.bestHu && best.store.country === 'HU', huWar.label, m.bestHu ? 'Magyar ügyfélszolgálat · 14 napos elállás' : '', queryStr)}
+          ${renderCountryCard('SK', m.bestSk, m.bestSk && best.store.country === 'SK', skWar.label, skWar.serviceNote, queryStr)}
+        </div>
+
+        <!-- 4. APPLE INSET GROUPED LIST OF ALL STORES (NO CRAMPED TABLE!) -->
+        <div class="apple-card rounded-[24px] overflow-hidden">
+          <div class="px-5 sm:px-6 py-4 border-b border-[#EAF5EE] flex items-center justify-between gap-2">
+            <div>
+              <h2 class="text-base font-bold text-[#111312]">Összes megbízható üzlet (${m.offers.length})</h2>
+              <p class="text-xs text-[#55665C] mt-0.5">${DELIVERY_MODES[state.deliveryMode].desc}</p>
+            </div>
+            <span class="text-xs font-medium text-[#55665C] tnum shrink-0">1 € = ${state.fxRate} Ft</span>
+          </div>
+
+          <div class="divide-y divide-[#EAF5EE]">
+            ${m.offers.map((o, idx) => {
+              const diff = o.finalHuf - best.finalHuf;
+              const badgeTxt = o.store.isAggregator
+                ? 'Árösszehasonlító'
+                : (o.store.country === 'HU' ? `Megbízható Bolt ${o.store.trust}%` : `Heureka Overené ${o.store.trust}%`);
+              const shipTxt = o.shipHuf === 0 ? 'Ingyenes szállítás' : `+${fmtMoney(o.shipHuf)} szállítás`;
+
+              return `
+                <div class="px-5 sm:px-6 py-4 flex flex-col sm:flex-row sm:items-center justify-between gap-3 ${idx === 0 ? 'bg-[#F2FDF5]' : 'hover:bg-[#FAFDFB]'} transition">
+                  <div class="min-w-0 space-y-1">
+                    <div class="flex items-center gap-2 flex-wrap">
+                      <span class="px-2 py-0.5 rounded-full text-[11px] font-bold ${o.store.country === 'SK' ? 'bg-[#86EFAC] text-[#111312]' : 'bg-[#DCFCE7] text-[#14532D]'}">${o.store.country}</span>
+                      <span class="text-[15px] font-semibold text-[#111312]">${o.store.name}</span>
+                      ${idx === 0 ? '<span class="px-2 py-0.5 rounded-full bg-[#111312] text-[#86EFAC] text-[10px] font-bold">LEGJOBB</span>' : ''}
+                    </div>
+                    <div class="text-xs text-[#55665C] flex items-center gap-1.5 flex-wrap">
+                      <span>${badgeTxt}</span>
+                      <span>·</span>
+                      <span class="${o.shipHuf === 0 ? 'text-[#15803D] font-medium' : ''}">${shipTxt}</span>
+                      ${o.applied.length ? `
+                        <span>·</span>
+                        ${o.applied.map(c => `<button type="button" onclick="copyText('${c.code}')" class="px-2 py-0.5 rounded-full bg-[#DCFCE7] text-[#14532D] font-mono font-bold hover:bg-[#BBF7D0]" title="Kód másolása">${c.code} (-${fmtMoney(o.discHuf)})</button>`).join('')}
+                      ` : ''}
+                    </div>
+                  </div>
+
+                  <div class="flex items-center justify-between sm:justify-end gap-4 shrink-0">
+                    <div class="text-left sm:text-right tnum">
+                      <div class="text-base font-bold text-[#111312]">${fmtMoney(o.finalHuf)}</div>
+                      <div class="text-xs ${idx === 0 ? 'text-[#15803D] font-semibold' : 'text-[#6B7E72]'}">
+                        ${diff >= 400 ? `+${fmtMoney(diff)}` : (idx === 0 ? 'Legkedvezőbb' : fmtNative(o.baseNative, o.store.currency))}
+                      </div>
+                    </div>
+                    <a href="${o.u}" target="_blank" rel="noopener noreferrer"
+                      class="${idx === 0 ? 'btn-apple-ink' : 'btn-apple-soft'} px-4 py-2 text-xs font-semibold inline-flex items-center gap-1 whitespace-nowrap">
+                      <span>Megnyitás</span><span>↗</span>
+                    </a>
+                  </div>
+                </div>`;
+            }).join('')}
+          </div>
+        </div>
+
+        <!-- 5. PRICE RANGE SNAPSHOT & 4 COMPARISON PORTALS -->
+        <div class="apple-card rounded-[24px] p-5 sm:p-6 space-y-5">
+          <div class="space-y-3">
+            <div class="flex items-center justify-between gap-2 flex-wrap">
+              <h3 class="text-sm font-bold text-[#111312]">Piaci ársáv &amp; árelőzmények</h3>
+              <span class="text-xs text-[#55665C] tnum">Min: <strong class="text-[#111312]">${fmtMoney(minP)}</strong> · Max: <strong class="text-[#111312]">${fmtMoney(maxP)}</strong></span>
+            </div>
+            <div class="relative h-2.5 rounded-full bg-[#E5F6EB] my-2">
+              <div class="absolute inset-y-0 left-0 rounded-full bg-gradient-to-r from-[#86EFAC] to-[#4ADE80]" style="width:${m.offers.length > 1 ? Math.max(14, posPct(Math.max(...allHuf))) : 100}%"></div>
+              ${m.bestSk ? `<div class="absolute top-1/2 -translate-y-1/2 -translate-x-1/2 w-4 h-4 rounded-full bg-[#111312] border-2 border-[#86EFAC] shadow" style="left:${posPct(m.bestSk.finalHuf)}%" title="Legjobb SK: ${fmtMoney(m.bestSk.finalHuf)}"></div>` : ''}
+              ${m.bestHu ? `<div class="absolute top-1/2 -translate-y-1/2 -translate-x-1/2 w-4 h-4 rounded-full bg-[#22C55E] border-2 border-white shadow" style="left:${posPct(m.bestHu.finalHuf)}%" title="Legjobb HU: ${fmtMoney(m.bestHu.finalHuf)}"></div>` : ''}
+            </div>
+            <div class="flex items-center gap-4 flex-wrap text-xs text-[#55665C]">
+              ${m.bestSk ? `<span class="inline-flex items-center gap-1.5"><span class="w-2.5 h-2.5 rounded-full bg-[#111312]"></span>SK: <strong class="text-[#111312] tnum">${fmtMoney(m.bestSk.finalHuf)}</strong></span>` : ''}
+              ${m.bestHu ? `<span class="inline-flex items-center gap-1.5"><span class="w-2.5 h-2.5 rounded-full bg-[#22C55E]"></span>HU: <strong class="text-[#111312] tnum">${fmtMoney(m.bestHu.finalHuf)}</strong></span>` : ''}
+              <span class="ml-auto text-[#7B8D82] tnum">Rögzítve: ${(BUNDLE.meta.collectedAt || '').slice(0, 10)}</span>
+            </div>
+          </div>
+
+          <div class="pt-4 border-t border-[#EAF5EE] space-y-3">
+            <div class="grid grid-cols-2 sm:grid-cols-4 gap-2">
+              ${AGGREGATOR_LINKS.map(a => `
+                <a href="${a.url(queryStr)}" target="_blank" rel="noopener noreferrer"
+                  class="rounded-2xl bg-[#F3FBF6] hover:bg-[#DCFCE7] px-3.5 py-2.5 transition flex items-center justify-between gap-2">
+                  <div class="min-w-0">
+                    <div class="text-xs font-bold text-[#111312] truncate">${a.name}</div>
+                    <div class="text-[11px] text-[#55665C] truncate">${a.sub}</div>
+                  </div>
+                  <span class="text-xs text-[#15803D] shrink-0">↗</span>
+                </a>
+              `).join('')}
+            </div>
+
+            <details class="text-xs text-[#55665C]">
+              <summary class="cursor-pointer font-medium hover:text-[#111312] select-none py-1">További 5 lánc ellenőrzése (Alza, MediaMarkt, NAY, Planeo)</summary>
+              <div class="flex flex-wrap gap-2 pt-2.5">
+                ${EXTRA_CHAIN_LINKS.map(es => `
+                  <a href="${es.url(queryStr)}" target="_blank" rel="noopener noreferrer"
+                    class="btn-apple-white px-3.5 py-1.5 font-medium inline-flex items-center gap-1.5">
+                    <span class="font-bold text-[#15803D]">${es.country}</span>
+                    <span>${es.name}</span><span>↗</span>
+                  </a>
+                `).join('')}
+              </div>
+            </details>
+          </div>
+        </div>
+      `;
+    }
+
+    function renderCountryCard(country, offer, isWinner, warrantyLabel, serviceNote, queryStr) {
+      const isSk = country === 'SK';
+      const title = isSk ? 'Szlovákia · 23% ÁFA' : 'Magyarország · 27% ÁFA';
+
+      if (!offer) {
+        const fallbackUrl = isSk
+          ? `https://www.heureka.sk/?h%5Bfraze%5D=${encodeURIComponent(queryStr)}`
+          : `https://www.arukereso.hu/CategorySearch.php?st=${encodeURIComponent(queryStr)}`;
+        const fallbackName = isSk ? 'Heureka.sk' : 'Árukereső.hu';
+        return `
+          <div class="apple-card rounded-[24px] p-6 flex flex-col justify-between gap-4">
+            <div class="space-y-1.5">
+              <div class="text-xs font-semibold text-[#55665C]">${title}</div>
+              <div class="text-sm text-[#55665C] pt-1">Ebben az országban a 13 élő forrásban nem szerepelt ez a típusszám.</div>
+            </div>
+            <a href="${fallbackUrl}" target="_blank" rel="noopener noreferrer" class="btn-apple-soft py-2.5 text-xs font-semibold text-center">Ellenőrzés: ${fallbackName} ↗</a>
+          </div>`;
+      }
+
+      return `
+        <div class="${isWinner ? 'apple-mint-card' : 'apple-card'} rounded-[24px] p-6 flex flex-col justify-between gap-4">
+          <div class="space-y-2.5">
+            <div class="flex items-center justify-between gap-2">
+              <span class="text-xs font-bold ${isWinner ? 'text-[#14532D]' : 'text-[#55665C]'}">${title}</span>
+              ${isWinner ? '<span class="px-2.5 py-0.5 rounded-full bg-[#86EFAC] text-[#111312] text-[11px] font-bold">Olcsóbb</span>' : ''}
+            </div>
+
+            <div class="flex items-baseline justify-between gap-2">
+              <div class="text-2xl sm:text-3xl font-bold tracking-[-0.025em] text-[#111312] tnum">${fmtMoney(offer.finalHuf)}</div>
+              ${isSk ? `<span class="text-xs font-semibold text-[#55665C] tnum">${fmtNative(offer.finalNative, 'EUR')}</span>` : ''}
+            </div>
+
+            <div class="text-xs text-[#314438] space-y-1">
+              <div class="font-semibold text-[#111312]">${offer.store.name} · ${offer.store.trust}%</div>
+              <div class="text-[#55665C] tnum">
+                Alapár: ${fmtNative(offer.baseNative, offer.store.currency)}
+                ${offer.discHuf > 0 ? ` · <span class="text-[#15803D] font-semibold">-${fmtMoney(offer.discHuf)}</span>` : ''}
+                · ${offer.shipHuf === 0 ? '<span class="text-[#15803D]">Szállítás: 0 Ft</span>' : (state.deliveryMode === 'pickup' && offer.extraCrossHuf > 0 ? `Útiköltség: +${fmtMoney(offer.shipHuf)}` : `Szállítás: +${fmtMoney(offer.shipHuf)}`)}
+              </div>
+            </div>
+
+            <div class="pt-3 border-t border-[#166534]/10 text-xs space-y-0.5">
+              <div class="font-semibold text-[#111312]">${warrantyLabel}</div>
+              ${serviceNote ? `<div class="text-[#55665C]">${serviceNote}</div>` : ''}
+            </div>
+          </div>
+
+          <div class="flex items-center gap-2">
+            ${offer.applied.length ? `<button type="button" onclick="copyText('${offer.applied[0].code}')" class="btn-apple-soft px-3.5 py-2.5 font-mono text-xs font-bold shrink-0">${offer.applied[0].code}</button>` : ''}
+            <a href="${offer.u}" target="_blank" rel="noopener noreferrer"
+              class="${isWinner ? 'btn-apple-ink' : 'btn-apple-white'} flex-1 py-2.5 text-xs font-semibold text-center">Üzlet megnyitása ↗</a>
+          </div>
+        </div>`;
+    }
+
+    function renderCoupons() {
+      document.querySelectorAll('.cf-pill').forEach(btn => {
+        const active = btn.dataset.cf === state.couponFilter;
+        btn.className = 'cf-pill apple-seg-item px-4 py-1.5 ' + (active ? 'apple-seg-active' : 'text-[#314438] font-medium');
+      });
+
+      const sMap = storeMap();
+      const list = state.coupons.filter(c => {
+        if (state.couponFilter === 'ALL') return true;
+        if (c.storeId === 'ALL_HU') return state.couponFilter === 'HU';
+        if (c.storeId === 'ALL_SK') return state.couponFilter === 'SK';
+        return sMap[c.storeId]?.country === state.couponFilter;
+      });
+
+      document.getElementById('coupons-list').innerHTML = list.map(c => {
+        const st = sMap[c.storeId];
+        const country = st ? st.country : (c.storeId === 'ALL_HU' ? 'HU' : 'SK');
+        const storeLabel = st ? st.name : (c.storeId === 'ALL_HU' ? 'Minden magyar bolt' : 'Minden szlovák bolt');
+        const curr = country === 'SK' ? 'EUR' : 'HUF';
+        const valText = c.type === 'percent' ? `-${c.value}%` : (c.type === 'shipping' ? 'Ingyen szállítás' : `-${fmtNative(c.value, curr)}`);
+
+        return `
+          <div class="px-5 sm:px-6 py-4 flex items-center justify-between gap-4 ${c.active ? '' : 'opacity-55'} transition">
+            <div class="min-w-0 space-y-1">
+              <div class="flex items-center gap-2 flex-wrap text-xs">
+                <span class="px-2 py-0.5 rounded-full font-bold ${country === 'SK' ? 'bg-[#86EFAC] text-[#111312]' : 'bg-[#DCFCE7] text-[#14532D]'}">${country}</span>
+                <span class="font-semibold text-[#111312]">${storeLabel}</span>
+                <span class="font-bold text-[#15803D] tnum">${valText}</span>
+              </div>
+              <div class="text-sm font-medium text-[#111312]">${c.title}</div>
+              <div class="flex items-center gap-2 flex-wrap text-xs text-[#55665C]">
+                <button type="button" onclick="copyText('${c.code}')" class="px-2.5 py-0.5 rounded-full bg-[#F1FAF4] hover:bg-[#DCFCE7] text-[#14532D] font-mono font-bold">${c.code}</button>
+                <span>${c.minOrder > 0 ? `Min. ${fmtNative(c.minOrder, curr)} · ` : ''}Érvényes: ${c.expires}</span>
+              </div>
+            </div>
+            <button type="button" role="switch" aria-checked="${c.active}" onclick="toggleCoupon('${c.id}')" class="ios-switch" aria-label="${c.code}"></button>
+          </div>`;
+      }).join('');
+    }
+
+    function renderCompare() {
+      const wrap = document.getElementById('compare-body');
+      const items = state.compareIds.map(id => cachedById.get(id)).filter(Boolean);
+      if (!items.length) {
+        wrap.innerHTML = `
+          <div class="apple-card rounded-[26px] py-16 px-6 text-center space-y-3">
+            <div class="text-base font-bold text-[#111312]">Még nincs gép az összevetésben</div>
+            <p class="text-sm text-[#55665C]">Nyiss meg bármely készüléket, és nyomd meg a „+ Összevetés” gombot.</p>
+            <button type="button" onclick="setView('catalog')" class="btn-apple-ink px-5 py-2.5 text-xs font-semibold">Vissza a katalógushoz</button>
+          </div>`;
+        return;
+      }
+
+      const bestVal = Math.max(...items.map(i => i.valueScore));
+      const minPrice = Math.min(...items.map(i => i.best.finalHuf));
+
+      const rows = [
+        { label: 'Ár-érték', fn: i => `<strong class="text-base tnum">${i.valueScore}/100</strong>`, win: i => i.valueScore === bestVal },
+        { label: 'Legjobb ár', fn: i => `<div class="text-base font-bold tnum">${fmtMoney(i.best.finalHuf)}</div><div class="text-xs text-[#55665C]">${i.best.store.country} · ${shortStoreName(i.best.store.name)}</div>`, win: i => i.best.finalHuf === minPrice },
+        { label: 'Magyar (HU)', fn: i => i.bestHu ? `<span class="font-semibold tnum">${fmtMoney(i.bestHu.finalHuf)}</span>` : '<span class="text-[#94A69A]">—</span>', win: () => false },
+        { label: 'Szlovák (SK)', fn: i => i.bestSk ? `<span class="font-semibold tnum">${fmtMoney(i.bestSk.finalHuf)}</span>` : '<span class="text-[#94A69A]">—</span>', win: () => false },
+        { label: 'HU jótállás', fn: i => `<span class="text-xs">${huStatutoryWarranty(i.bestHu?.baseHuf || i.best.baseHuf).label}</span>`, win: () => false },
+        { label: 'Energia', fn: i => `<span class="font-semibold">${i.p.e || '—'}</span>`, win: () => false },
+        { label: 'Ajánlatok', fn: i => `<span class="tnum">${i.offers.length} db</span>`, win: () => false }
+      ];
+
+      wrap.innerHTML = `
+        <div class="apple-card rounded-[24px] overflow-hidden">
+          <div class="overflow-x-auto">
+            <table class="w-full text-left border-collapse min-w-[600px]">
+              <thead>
+                <tr class="bg-[#F3FBF6] border-b border-[#E5F3EA]">
+                  <th class="p-4 text-xs font-semibold text-[#55665C] w-36">Szempont</th>
+                  ${items.map(i => `
+                    <th class="p-4 align-top">
+                      <div class="flex items-start justify-between gap-2">
+                        <button type="button" onclick="openDetail('${i.p.id}')" class="text-sm font-bold text-[#111312] hover:text-[#15803D] text-left">${i.p.n}</button>
+                        <button type="button" onclick="toggleCompare('${i.p.id}')" class="text-xs text-[#6B7E72] hover:text-[#111312]">✕</button>
+                      </div>
+                    </th>
+                  `).join('')}
+                </tr>
+              </thead>
+              <tbody class="divide-y divide-[#EAF5EE] text-sm">
+                ${rows.map(r => `
+                  <tr>
+                    <td class="p-4 text-xs font-semibold text-[#55665C] bg-[#FAFDFB]">${r.label}</td>
+                    ${items.map(i => `<td class="p-4 ${items.length > 1 && r.win(i) ? 'bg-[#DCFCE7]/70' : ''}">${r.fn(i)}</td>`).join('')}
+                  </tr>
+                `).join('')}
+              </tbody>
+            </table>
+          </div>
+        </div>`;
+    }
+
+    function renderStores() {
+      const fxIn = document.getElementById('fx-stores-input');
+      if (fxIn && document.activeElement !== fxIn) fxIn.value = state.fxRate;
+
+      const counts = {};
+      for (const p of state.products) for (const o of p.o) counts[o.s] = (counts[o.s] || 0) + 1;
+
+      document.getElementById('stores-list').innerHTML = state.stores.map(s => `
+        <div class="px-5 sm:px-6 py-4 flex items-center justify-between gap-4 ${s.enabled ? '' : 'opacity-50'} transition">
+          <div class="min-w-0 space-y-0.5">
+            <div class="flex items-center gap-2 flex-wrap">
+              <span class="px-2 py-0.5 rounded-full text-[11px] font-bold ${s.country === 'SK' ? 'bg-[#86EFAC] text-[#111312]' : 'bg-[#DCFCE7] text-[#14532D]'}">${s.country}</span>
+              <a href="${s.homeUrl}" target="_blank" rel="noopener noreferrer" class="text-[15px] font-semibold text-[#111312] hover:text-[#15803D]">${s.name} ↗</a>
+              <span class="text-xs font-semibold text-[#15803D] tnum">${s.trust}%</span>
+            </div>
+            <div class="text-xs text-[#55665C] tnum">${fmtInt(counts[s.id] || 0)} gép · ${s.badge} · ${s.vat}% ÁFA</div>
+          </div>
+          <button type="button" role="switch" aria-checked="${s.enabled}" onclick="toggleStore('${s.id}')" class="ios-switch" aria-label="${s.name}"></button>
+        </div>
+      `).join('');
+    }
+
+    // =========================================================================
+    // INTERACTIONS & HANDLERS
+    // =========================================================================
+    function goHome() { state.view = 'catalog'; state.selectedId = null; renderAll(); window.scrollTo({ top: 0, behavior: 'smooth' }); }
+    function setView(v) { state.view = v; if (v !== 'detail') state.selectedId = null; renderAll(); window.scrollTo({ top: 0, behavior: 'smooth' }); }
+    function openDetail(id) { state.selectedId = id; state.view = 'detail'; renderAll(); window.scrollTo({ top: 0, behavior: 'smooth' }); }
+
+    function handleSearch(val) {
+      state.search = val;
+      state.page = 1;
+      if (state.view !== 'catalog') { state.view = 'catalog'; renderAll(); }
+      else renderCatalog();
+    }
+
+    function selectCategory(c) { state.category = c; state.brand = 'ALL'; state.page = 1; renderAll(); }
+    function setScope(sc) { state.scope = sc; state.page = 1; renderCatalog(); }
+    function setCurrency(c) { state.currency = c; persistPrefs(); renderAll(); }
+
+    function setFxMode(mode) {
+      state.fxMode = mode;
+      state.fxRate = FX_MODES[mode]?.rate || BASE_ECB_FX;
+      invalidateMetrics(); persistPrefs(); renderAll();
+      toast(`EUR árfolyam: ${FX_MODES[mode].label} (${state.fxRate} Ft)`);
+    }
+
+    function setFxCustom(val) {
+      const n = parseFloat(val);
+      if (!isNaN(n) && n >= 250 && n <= 550) {
+        state.fxMode = 'custom'; state.fxRate = n;
+        invalidateMetrics(); persistPrefs(); renderAll();
+      }
+    }
+
+    function setDeliveryMode(mode) {
+      state.deliveryMode = mode;
+      invalidateMetrics(); persistPrefs(); renderAll();
+      toast(DELIVERY_MODES[mode].label);
+    }
+
+    function setTripCost(val) {
+      const n = parseInt(val, 10);
+      state.tripCostHuf = isNaN(n) ? 0 : Math.max(0, Math.min(50000, n));
+      invalidateMetrics(); persistPrefs(); renderAll();
+    }
+
+    function toggleAggregators() { state.includeAggregators = !state.includeAggregators; invalidateMetrics(); persistPrefs(); renderAll(); }
+    function toggleCouponsOn() { state.applyCoupons = !state.applyCoupons; invalidateMetrics(); persistPrefs(); renderAll(); }
+    function toggleStore(id) { const s = state.stores.find(x => x.id === id); if (!s) return; s.enabled = !s.enabled; invalidateMetrics(); persistPrefs(); renderAll(); }
+    function toggleCoupon(id) { const c = state.coupons.find(x => x.id === id); if (!c) return; c.active = !c.active; invalidateMetrics(); persistPrefs(); renderAll(); toast(c.active ? `${c.code} bekapcsolva` : `${c.code} kikapcsolva`); }
+    function setAllCoupons(val) { state.coupons.forEach(c => c.active = val); invalidateMetrics(); persistPrefs(); renderAll(); }
+
+    function toggleCompare(id) {
+      const i = state.compareIds.indexOf(id);
+      if (i >= 0) state.compareIds.splice(i, 1);
+      else {
+        if (state.compareIds.length >= 4) { toast('Maximum 4 gép vethető össze'); return; }
+        state.compareIds.push(id);
+        toast('Hozzáadva az összevetéshez');
+      }
+      persistPrefs(); renderAll();
+    }
+
+    function clearCompare() { state.compareIds = []; persistPrefs(); renderAll(); }
+    function goPage(p) { state.page = Math.max(1, p); renderCatalog(); window.scrollTo({ top: 0, behavior: 'smooth' }); }
+
+    function resetFilters() {
+      state.search = ''; state.category = 'ALL'; state.brand = 'ALL'; state.country = 'ALL';
+      state.energy = 'ALL'; state.scope = 'ALL'; state.maxPriceHuf = 0; state.deliveryMode = 'courier';
+      state.applyCoupons = true; state.includeAggregators = true; state.page = 1;
+      const si = document.getElementById('search-input');
+      if (si) si.value = '';
+      invalidateMetrics(); persistPrefs(); renderAll();
+    }
+
+    function openFilterSheet() {
+      renderFilterSheet(getMetrics());
+      document.getElementById('filter-sheet').classList.remove('hidden');
+      document.body.style.overflow = 'hidden';
+    }
+    function closeFilterSheet() {
+      document.getElementById('filter-sheet').classList.add('hidden');
+      document.body.style.overflow = '';
+    }
+
+    function openCouponModal() {
+      document.getElementById('nc-store').innerHTML =
+        '<option value="ALL_HU">Minden magyar bolt</option><option value="ALL_SK">Minden szlovák bolt</option>' +
+        state.stores.filter(s => !s.isAggregator).map(s => `<option value="${s.id}">${s.country} · ${s.name}</option>`).join('');
+      document.getElementById('coupon-modal').classList.remove('hidden');
+    }
+    function closeCouponModal() { document.getElementById('coupon-modal').classList.add('hidden'); }
+
+    function submitCoupon(e) {
+      e.preventDefault();
+      state.coupons.unshift({
+        id: 'u-' + Date.now(),
+        storeId: document.getElementById('nc-store').value,
+        code: document.getElementById('nc-code').value.trim().toUpperCase(),
+        title: document.getElementById('nc-title').value.trim(),
+        type: document.getElementById('nc-type').value,
+        value: parseFloat(document.getElementById('nc-value').value) || 0,
+        minOrder: parseFloat(document.getElementById('nc-min').value) || 0,
+        categories: ['ALL'], brands: [], expires: '2027-03-31',
+        stackable: document.getElementById('nc-stackable').checked,
+        source: 'Saját kupon', active: true
+      });
+      invalidateMetrics(); persistPrefs(); closeCouponModal(); renderAll();
+      toast('Kupon mentve és aktiválva');
+    }
+
+    function toggleFeedPanel() { document.getElementById('feed-panel').classList.toggle('hidden'); }
+
+    function importXmlFeed() {
+      const txt = document.getElementById('feed-xml-input').value.trim();
+      if (!txt) { toast('Illessz be XML feed adatot'); return; }
+      try {
+        const doc = new DOMParser().parseFromString(txt, 'application/xml');
+        if (doc.querySelector('parsererror')) throw new Error('Hibás XML');
+        const nodes = [...doc.querySelectorAll('SHOPITEM, product')];
+        let added = 0;
+        for (const n of nodes) {
+          const get = tags => { for (const t of tags) { const e = n.querySelector(t); if (e && e.textContent.trim()) return e.textContent.trim(); } return ''; };
+          const name = get(['PRODUCTNAME', 'name']);
+          const price = parseFloat(get(['PRICE_VAT', 'price']).replace(',', '.'));
+          if (!name || !price) continue;
+          const sid = get(['STORE_ID', 'store_id']) || (get(['PRICE_VAT']) ? 'andreashop_sk' : 'euronics_hu');
+          const brand = get(['MANUFACTURER', 'manufacturer']) || name.split(' ')[0];
+          const url = get(['URL', 'url']) || state.stores.find(s => s.id === sid)?.homeUrl || '#';
+          state.products.unshift({
+            id: 'xml-' + Date.now() + '-' + added,
+            b: brand, m: name.split(' ')[1] || 'FEED', n: name, c: 'mosogep', e: get(['ENERGY']) || '',
+            sp: ['XML feed'], o: [{ s: sid, p: price, op: null, sh: 0, u: url, st: 1, pr: '' }],
+            _q: (brand + ' ' + name).toLowerCase()
+          });
+          added++;
+        }
+        invalidateMetrics(); renderAll(); toast(`${added} gép betöltve XML-ből`);
+      } catch (err) { toast('XML hiba: ' + err.message); }
+    }
+
+    function copyText(txt) {
+      if (navigator.clipboard && navigator.clipboard.writeText) navigator.clipboard.writeText(txt).catch(() => {});
+      toast(`Kuponkód másolva: ${txt}`);
+    }
+
+    let toastTimer = null;
+    function toast(msg) {
+      const box = document.getElementById('toast-box');
+      if (toastTimer) clearTimeout(toastTimer);
+      box.innerHTML = '';
+      const d = document.createElement('div');
+      d.className = 'apple-toast pointer-events-auto px-4 py-2.5 rounded-full bg-[#111312]/95 backdrop-blur text-white text-xs font-medium shadow-xl flex items-center gap-2 whitespace-nowrap';
+      d.innerHTML = `<span class="w-2 h-2 rounded-full bg-[#86EFAC]"></span><span>${msg}</span>`;
+      box.appendChild(d);
+      toastTimer = setTimeout(() => { d.style.opacity = '0'; d.style.transition = 'opacity 180ms'; setTimeout(() => d.remove(), 200); }, 2000);
+    }
+
+    document.addEventListener('keydown', e => {
+      if (e.key === 'Escape') { closeFilterSheet(); closeCouponModal(); }
+    });
+
+    renderAll();
+  </script>
+</body>
+</html>
