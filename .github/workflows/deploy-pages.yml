@@ -46,6 +46,7 @@ jobs:
           if [ -f data/raw_offers.json ]; then
             python3 collector/enrich_and_merge.py || echo "Enricher partial warning — keeping fallback catalog"
           fi
+          python3 collector/collect_images.py || echo "Image collector partial warning — keeping fallback thumbnails"
 
       - name: Build GitHub Pages bundle
         run: python3 build_bundle.py

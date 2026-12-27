@@ -1,4 +1,4 @@
-const CACHE_NAME = 'gepradar-v4';
+const CACHE_NAME = 'gepradar-v5';
 const CORE_ASSETS = ['./', './index.html', './manifest.json', './vendor/tailwindcss.min.js', './icon-192.png'];
 
 self.addEventListener('install', event => {
