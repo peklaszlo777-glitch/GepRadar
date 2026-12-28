@@ -433,20 +433,14 @@ def extract_mpn(title, brand="", sku_hint=""):
 
 
 def canonicalize_mpn(mpn, brand=""):
-    """Strip pure regional/packaging suffixes when safe so HU and SK models match accurately."""
-    m = mpn.upper()
-    # Regional suffixes used by Samsung/LG/Whirlpool/Philips/Electrolux across HU & SK
-    for suf in ["EUN", "EU1", "EU2", "EF", "LE", "EE", "BY", "CS", "SK", "HU", "PL"]:
-        # Only strip /EF, /LE style if length remains >= 7 (keep BY for Bosch/Siemens because it distinguishes models!)
-        pass
-    # Safe exact normalizations:
-    # Samsung fridges/washers: RB38C600CS9/EF vs RB38C600CS9 -> strip trailing EF / LE when len >= 10
-    if brand == "Samsung" and len(m) >= 10 and (m.endswith("EF") or m.endswith("LE")):
-        m = m[:-2]
-    # Philips: NA35200 vs NA352 -> strip trailing 00 if len >= 7 and starts with NA/HD/EP/RI/FC/XC
-    if brand == "Philips" and len(m) >= 7 and m.endswith("00") and re.match(r"^(?:NA|HD|FC|XC|RI)", m):
-        m = m[:-2]
-    return m
+    """Strip pure regional/packaging suffixes via product_matcher so HU and SK models match accurately."""
+    import sys
+    _here = str(Path(__file__).resolve().parent)
+    if _here not in sys.path:
+        sys.path.insert(0, _here)
+    import product_matcher as pm
+    norm = pm.normalize_model(mpn, brand)
+    return norm.upper() if norm else str(mpn or "").upper()
 
 
 def is_accessory_or_junk(title, category, price_huf):
@@ -1306,7 +1300,13 @@ def run_all():
     # =========================================================================
     # DEDUPLICATION, CLEANING & CROSS-STORE HU+SK PRODUCT MATCHING
     # =========================================================================
+    _here = str(Path(__file__).resolve().parent)
+    if _here not in sys.path:
+        sys.path.insert(0, _here)
+    import product_matcher as pm
+
     grouped = {}
+    ean_to_key = {}
     skipped_junk = 0
     skipped_nompn = 0
 
@@ -1321,18 +1321,30 @@ def run_all():
             skipped_nompn += 1
             continue
 
+        ean = pm.normalize_ean(o.get("ean") or o.get("gtin") or "")
         mpn = extract_mpn(o["name"], brand, o.get("skuHint", ""))
-        if not mpn or len(mpn) < 4:
+        norm_m = pm.normalize_model(mpn, brand) if mpn else ""
+        if not ean and (not norm_m or len(norm_m) < 4):
             skipped_nompn += 1
             continue
 
-        key = f"{brand.lower()}::{o['category']}::{mpn}"
+        # 1. Primary match: EAN / GTIN; 2. Secondary match: normalized model key
+        model_key = f"{brand.lower()}::{o['category']}::{norm_m}" if norm_m else ""
+        if ean and ean in ean_to_key:
+            key = ean_to_key[ean]
+        elif model_key and model_key in grouped:
+            key = model_key
+        else:
+            key = model_key or f"ean::{ean}"
 
         if key not in grouped:
+            disp_mpn = mpn or ean
             grouped[key] = {
-                "id": re.sub(r"[^a-z0-9]+", "-", f"{o['category']}-{brand.lower()}-{mpn.lower()}").strip("-"),
+                "id": re.sub(r"[^a-z0-9]+", "-", f"{o['category']}-{brand.lower()}-{(norm_m or disp_mpn).lower()}").strip("-"),
                 "brand": brand,
-                "mpn": mpn,
+                "mpn": disp_mpn,
+                "nm": norm_m,
+                "ean": ean,
                 "category": o["category"],
                 "group": "small" if o["category"] in SMALL_CATS else "large",
                 "name": o["name"],
@@ -1346,6 +1358,11 @@ def run_all():
             }
 
         g = grouped[key]
+        if ean:
+            if not g["ean"]:
+                g["ean"] = ean
+            ean_to_key[ean] = key
+
         if o["currency"] == "HUF" and (not g["_huName"] or len(o["name"]) < len(g["_huName"])):
             g["_huName"] = o["name"]
             g["name"] = o["name"]
@@ -1366,8 +1383,9 @@ def run_all():
         # Keep cheapest valid offer per store
         sid = o["storeId"]
         prev = g["offersByStore"].get(sid)
+        w_years, w_eu = pm.parse_warranty_years(o.get("warrantyYears") or o.get("warranty"), o.get("storePromo", ""))
         if not prev or o["price"] < prev["p"]:
-            g["offersByStore"][sid] = {
+            offer_obj = {
                 "s": sid,
                 "p": o["price"],
                 "op": o.get("oldPrice"),
@@ -1376,6 +1394,11 @@ def run_all():
                 "st": 1 if o.get("inStock") else 0,
                 "pr": o.get("storePromo", ""),
             }
+            if w_years:
+                offer_obj["w"] = w_years
+            if w_eu:
+                offer_obj["wEu"] = True
+            g["offersByStore"][sid] = offer_obj
 
     # Build final clean catalog list
     products = []
@@ -1410,7 +1433,7 @@ def run_all():
 
         cat_counts[g["category"]] = cat_counts.get(g["category"], 0) + 1
 
-        products.append({
+        prod_obj = {
             "id": g["id"],
             "b": g["brand"],
             "m": g["mpn"],
@@ -1421,7 +1444,12 @@ def run_all():
             "r": g["rating"],
             "rc": g["reviews"],
             "o": offers,
-        })
+        }
+        if g.get("nm"):
+            prod_obj["nm"] = g["nm"]
+        if g.get("ean"):
+            prod_obj["ean"] = g["ean"]
+        products.append(prod_obj)
 
     products.sort(key=lambda x: (
         -len({STORE_BY_ID[o["s"]]["country"] for o in x["o"]}),
@@ -1430,8 +1458,10 @@ def run_all():
         x["m"]
     ))
 
+    now_iso = datetime.now(timezone.utc).isoformat()
     summary = {
-        "collectedAt": datetime.now(timezone.utc).isoformat(),
+        "collectedAt": now_iso,
+        "lastUpdated": now_iso,
         "fxEurHuf": FX_EUR_HUF,
         "totalRawOffers": len(raw_offers),
         "skippedJunk": skipped_junk,
