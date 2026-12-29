@@ -1,12 +1,12 @@
 {
   "name": "GépRadar HU·SK — Háztartási Gép Ár-Érték & Kupon",
   "short_name": "GépRadar",
-  "description": "Apple-stílusú közös magyar és szlovák háztartási gép ár-érték, szállítási költség, garancia és kupon összehasonlító.",
+  "description": "Skandináv szerkesztőségi magyar és szlovák háztartási gép ár-érték, szállítási költség, garancia és kupon összehasonlító.",
   "start_url": "./",
   "scope": "./",
   "display": "standalone",
-  "background_color": "#071510",
-  "theme_color": "#071510",
+  "background_color": "#F4EFE6",
+  "theme_color": "#F4EFE6",
   "lang": "hu",
   "icons": [
     {
