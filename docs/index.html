@@ -1,53 +1,81 @@
 <!DOCTYPE html>
-<html lang="hu" style="color-scheme: dark;">
+<html lang="hu" style="color-scheme: light;">
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <meta name="theme-color" content="#071510" />
+  <meta name="theme-color" content="#F4EFE6" />
   <meta name="mobile-web-app-capable" content="yes" />
   <meta name="apple-mobile-web-app-capable" content="yes" />
-  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
-  <title>GépRadar — Magyar &amp; Szlovák Háztartási Gép Ár-Érték Figyelő</title>
+  <meta name="apple-mobile-web-app-status-bar-style" content="default" />
+  <title>GépRadar — Magyar &amp; Szlovák Háztartási Gép Katalógus &amp; Árfigyelő</title>
   <link rel="manifest" href="./manifest.json" />
   <link rel="apple-touch-icon" href="./icon-192.png" />
-  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='9' fill='%230F3A2A'/%3E%3Ccircle cx='16' cy='16' r='8.2' fill='none' stroke='%236EE7B7' stroke-width='2.2'/%3E%3Ccircle cx='16' cy='16' r='2.6' fill='%2334D399'/%3E%3C/svg%3E" />
-  <meta name="description" content="Letisztult, magas kontrasztú magyar és szlovák háztartási gép ár-érték, szállítás, garancia és kupon összehasonlító." />
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%23183A2C'/%3E%3Ccircle cx='16' cy='16' r='8.2' fill='none' stroke='%23F4EFE6' stroke-width='2'/%3E%3Ccircle cx='16' cy='16' r='2.8' fill='%23D2643A'/%3E%3C/svg%3E" />
+  <meta name="description" content="Skandináv letisztultságú magyar és szlovák háztartási gép ár-érték, szállítás, jótállás és kupon összehasonlító katalógus." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,500;9..144,600&family=IBM+Plex+Mono:wght@400;500;600&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
   <script src="./vendor/tailwindcss.min.js"></script>
   <style>
     :root {
-      color-scheme: dark;
-      --canvas: #071510;
-      --canvas-deep: #050F0B;
-      --surface: #0E241C;
-      --surface-2: #133025;
-      --surface-3: #183C2E;
-      --accent: #34D399;
-      --accent-soft: #6EE7B7;
-      --accent-ink: #042416;
-      --ink: #F4FAF6;
-      --muted: #A7C4B5;
-      --subtle: #7EA08F;
-      --line: rgba(255, 255, 255, 0.085);
-      --line-strong: rgba(255, 255, 255, 0.15);
+      color-scheme: light;
+      --bg: #F4EFE6;
+      --paper: #FCFBF8;
+      --sand: #EAE2D3;
+      --sand-2: #DFD5C3;
+      --ink: #17231D;
+      --ink-2: #48564E;
+      --muted: #6C7770;
+      --pine: #183A2C;
+      --pine-deep: #10281E;
+      --pine-soft: #E4EFE8;
+      --terra: #B84D27;
+      --terra-soft: #F8EAE2;
+      --terra-ink: #8E3516;
+      --ochre-bg: #FCF1DA;
+      --ochre-ink: #8B5208;
+      --rule: rgba(23, 35, 29, 0.12);
+      --rule-strong: rgba(23, 35, 29, 0.22);
+      --font-serif: "Fraunces", "Iowan Old Style", "Georgia", serif;
+      --font-sans: "Plus Jakarta Sans", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      --font-mono: "IBM Plex Mono", ui-monospace, SFMono-Regular, Menlo, monospace;
     }
 
     html, body {
       margin: 0;
       padding: 0;
       background:
-        radial-gradient(ellipse 85% 44% at 50% -14%, rgba(22, 101, 52, 0.44) 0%, rgba(11, 36, 26, 0.18) 46%, rgba(7, 21, 16, 0) 76%),
-        var(--canvas);
+        linear-gradient(180deg, #F7F2E9 0%, #F4EFE6 32%, #F1EBE0 100%);
       background-attachment: fixed;
       color: var(--ink);
-      font-family: -apple-system, BlinkMacSystemFont, "SF Pro Display", "SF Pro Text", "Inter", "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+      font-family: var(--font-sans);
       -webkit-font-smoothing: antialiased;
       -moz-osx-font-smoothing: grayscale;
     }
 
-    select option {
-      background-color: #0E241C;
-      color: #F4FAF6;
+    .font-editorial {
+      font-family: var(--font-serif);
+      font-optical-sizing: auto;
     }
+    .font-code {
+      font-family: var(--font-mono);
+    }
+
+    select option {
+      background-color: #FCFBF8;
+      color: #17231D;
+    }
+
+    .gr-field input[type="number"]::-webkit-outer-spin-button,
+    .gr-field input[type="number"]::-webkit-inner-spin-button {
+      -webkit-appearance: none;
+      margin: 0;
+    }
+    .gr-field input[type="number"] {
+      -moz-appearance: textfield;
+      appearance: textfield;
+    }
+
     button:focus:not(:focus-visible),
     a:focus:not(:focus-visible),
     select:focus:not(:focus-visible) {
@@ -56,7 +84,7 @@
     button:focus-visible,
     a:focus-visible,
     select:focus-visible {
-      outline: 2px solid rgba(110, 231, 183, 0.72);
+      outline: 2px solid var(--pine);
       outline-offset: 2px;
     }
 
@@ -64,53 +92,85 @@
     .scroll-hide::-webkit-scrollbar { display: none; }
     .scroll-hide { -ms-overflow-style: none; scrollbar-width: none; }
 
-    /* Apple Frosted Dark-Green Header */
+    /* Scandinavian Editorial Masthead */
     .gr-nav {
-      background: rgba(7, 21, 16, 0.82);
-      backdrop-filter: saturate(180%) blur(22px);
-      -webkit-backdrop-filter: saturate(180%) blur(22px);
-      border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+      background: rgba(244, 239, 230, 0.90);
+      backdrop-filter: saturate(140%) blur(18px);
+      -webkit-backdrop-filter: saturate(140%) blur(18px);
+      border-bottom: 1px solid var(--rule);
     }
 
-    /* High-Contrast Elevated Dark Emerald Cards */
+    /* Editorial Underline Tabs */
+    .ed-tab {
+      position: relative;
+      height: 62px;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 0 2px;
+      font-size: 13.5px;
+      color: var(--ink-2);
+      font-weight: 500;
+      transition: color 150ms ease;
+    }
+    .ed-tab:hover { color: var(--ink); }
+    .ed-tab::after {
+      content: "";
+      position: absolute;
+      left: 0;
+      right: 0;
+      bottom: -1px;
+      height: 2px;
+      background: transparent;
+      transition: background-color 160ms ease;
+    }
+    .ed-tab-active {
+      color: var(--pine);
+      font-weight: 700;
+    }
+    .ed-tab-active::after {
+      background: var(--pine);
+    }
+
+    /* Warm Alabaster Editorial Surfaces */
     .gr-card {
-      background: var(--surface);
-      border: 1px solid var(--line);
-      box-shadow:
-        inset 0 1px 0 rgba(255, 255, 255, 0.05),
-        0 8px 24px rgba(0, 0, 0, 0.28);
-      transition: transform 160ms cubic-bezier(0.22, 1, 0.36, 1), box-shadow 160ms ease, border-color 160ms ease, background-color 160ms ease;
+      background: var(--paper);
+      border: 1px solid var(--rule);
+      box-shadow: 0 1px 2px rgba(23, 35, 29, 0.04);
+      transition: transform 200ms cubic-bezier(0.22, 1, 0.36, 1), box-shadow 200ms ease, border-color 180ms ease, background-color 160ms ease;
+    }
+    .gr-card-grid:hover {
+      border-color: rgba(24, 58, 44, 0.36);
+      box-shadow: 0 14px 30px rgba(23, 35, 29, 0.08), 0 2px 6px rgba(23, 35, 29, 0.04);
+      transform: translateY(-2px);
+    }
+    .gr-card-row {
+      transition: background-color 150ms ease;
     }
     .gr-card-row:hover {
-      background: var(--surface-2);
-      border-color: rgba(110, 231, 183, 0.28);
-      box-shadow:
-        inset 0 1px 0 rgba(255, 255, 255, 0.07),
-        0 12px 30px rgba(0, 0, 0, 0.38);
-      transform: translateY(-1px);
+      background: #F6F2EA;
     }
 
     .gr-hero-mint {
-      background: linear-gradient(155deg, #133629 0%, #0E281E 56%, #0B1F17 100%);
-      border: 1px solid rgba(110, 231, 183, 0.24);
-      box-shadow:
-        inset 0 1px 0 rgba(255, 255, 255, 0.08),
-        0 14px 36px rgba(0, 0, 0, 0.36);
+      background: var(--paper);
+      border: 1px solid rgba(24, 58, 44, 0.22);
+      border-top: 3px solid var(--pine);
+      box-shadow: 0 8px 26px rgba(23, 35, 29, 0.06);
     }
 
-    /* Apple Dark Segmented Control */
+    /* Tactile Warm-Sand Segmented Switch */
     .gr-seg {
-      background: #081812;
-      border: 1px solid rgba(255, 255, 255, 0.08);
+      background: var(--sand);
+      border: 1px solid rgba(23, 35, 29, 0.07);
       padding: 3px;
-      border-radius: 9999px;
+      border-radius: 10px;
       display: inline-flex;
       align-items: center;
       gap: 2px;
     }
     .gr-seg-btn {
-      border-radius: 9999px;
-      color: var(--muted);
+      border-radius: 7px;
+      color: var(--ink-2);
       font-weight: 500;
       transition: background-color 150ms ease, color 150ms ease, box-shadow 150ms ease;
     }
@@ -118,19 +178,15 @@
       color: var(--ink);
     }
     .gr-seg-on {
-      background: #1C4535;
-      color: #FFFFFF !important;
-      font-weight: 600;
-      box-shadow:
-        inset 0 1px 0 rgba(255, 255, 255, 0.14),
-        0 2px 6px rgba(0, 0, 0, 0.32);
+      background: var(--paper);
+      color: var(--pine) !important;
+      font-weight: 700;
+      box-shadow: 0 1px 3px rgba(23, 35, 29, 0.11), 0 0 0 1px rgba(23, 35, 29, 0.05);
     }
 
-    /* Crisp White Studio Product Thumbnail Tile */
+    /* Studio Product Photograph Plate (Seamless on Warm Alabaster) */
     .gr-thumb {
       background: #FFFFFF;
-      border: 1px solid rgba(255, 255, 255, 0.14);
-      box-shadow: 0 3px 12px rgba(0, 0, 0, 0.26);
       position: relative;
       overflow: hidden;
       display: flex;
@@ -142,112 +198,121 @@
       width: 100%;
       height: 100%;
       object-fit: contain;
+      padding: 12px;
+      transition: transform 280ms cubic-bezier(0.22, 1, 0.36, 1), opacity 200ms ease;
+    }
+    .gr-thumb-compact img {
       padding: 5px;
-      transition: opacity 200ms ease;
+    }
+    .gr-card-grid:hover .gr-thumb img {
+      transform: scale(1.035);
     }
     .gr-thumb-fallback {
       width: 100%;
       height: 100%;
-      background: #133025;
+      background: #F4EFE6;
       display: flex;
       align-items: center;
       justify-content: center;
     }
 
-    /* Crisp Apple Pill Buttons */
+    /* Architectural Editorial Buttons */
     .btn-ink {
-      background: #F4FAF6;
-      color: #071510;
-      border-radius: 9999px;
+      background: var(--pine);
+      color: #FCFBF8;
+      border-radius: 9px;
       font-weight: 600;
-      box-shadow: 0 2px 8px rgba(0, 0, 0, 0.25);
-      transition: background-color 140ms ease, transform 120ms ease;
+      transition: background-color 150ms ease, transform 120ms ease, box-shadow 150ms ease;
     }
-    .btn-ink:hover { background: #FFFFFF; }
-    .btn-ink:active { transform: scale(0.98); }
+    .btn-ink:hover {
+      background: var(--pine-deep);
+      box-shadow: 0 4px 12px rgba(24, 58, 44, 0.22);
+    }
+    .btn-ink:active { transform: scale(0.985); }
 
     .btn-mint {
-      background: rgba(52, 211, 153, 0.14);
-      color: #6EE7B7;
-      border: 1px solid rgba(52, 211, 153, 0.26);
-      border-radius: 9999px;
+      background: var(--pine-soft);
+      color: var(--pine);
+      border: 1px solid rgba(24, 58, 44, 0.16);
+      border-radius: 9px;
+      font-weight: 600;
       transition: background-color 140ms ease, border-color 140ms ease;
     }
     .btn-mint:hover {
-      background: rgba(52, 211, 153, 0.22);
-      border-color: rgba(110, 231, 183, 0.42);
+      background: #D6E7DD;
+      border-color: rgba(24, 58, 44, 0.30);
     }
 
     .btn-white {
-      background: rgba(255, 255, 255, 0.06);
-      color: #EAF5EE;
-      border: 1px solid rgba(255, 255, 255, 0.12);
-      border-radius: 9999px;
+      background: var(--paper);
+      color: var(--ink);
+      border: 1px solid var(--rule-strong);
+      border-radius: 9px;
       transition: background-color 140ms ease, border-color 140ms ease;
     }
     .btn-white:hover {
-      background: rgba(255, 255, 255, 0.11);
-      border-color: rgba(255, 255, 255, 0.22);
+      background: #F2ECE0;
+      border-color: rgba(23, 35, 29, 0.34);
     }
 
-    /* Dark Input Wells */
+    /* Editorial Input Wells */
     .gr-field {
-      background: #081812;
-      border: 1px solid rgba(255, 255, 255, 0.12);
+      background: var(--paper);
+      border: 1px solid var(--rule-strong);
       color: var(--ink);
       transition: border-color 150ms ease, box-shadow 150ms ease;
     }
     .gr-field:focus-within,
     .gr-field:focus {
-      border-color: rgba(52, 211, 153, 0.65);
-      box-shadow: 0 0 0 3px rgba(52, 211, 153, 0.16);
+      border-color: var(--pine);
+      box-shadow: 0 0 0 3px rgba(24, 58, 44, 0.12);
       outline: none;
     }
 
-    /* iOS Dark-Mode Emerald Toggle Switch */
+    /* Tactile Pine Toggle Switch */
     .ios-switch {
       position: relative;
-      width: 44px;
-      height: 26px;
+      width: 42px;
+      height: 24px;
       border-radius: 9999px;
-      background: rgba(255, 255, 255, 0.16);
+      background: #D5CCB9;
       transition: background-color 180ms ease;
       flex-shrink: 0;
       cursor: pointer;
     }
-    .ios-switch[aria-checked="true"] { background: #34D399; }
+    .ios-switch[aria-checked="true"] { background: var(--pine); }
     .ios-switch::after {
       content: "";
       position: absolute;
       top: 3px;
       left: 3px;
-      width: 20px;
-      height: 20px;
+      width: 18px;
+      height: 18px;
       border-radius: 9999px;
-      background: #FFFFFF;
-      box-shadow: 0 2px 5px rgba(0, 0, 0, 0.32);
+      background: #FCFBF8;
+      box-shadow: 0 1px 4px rgba(23, 35, 29, 0.28);
       transition: transform 180ms cubic-bezier(0.22, 1, 0.36, 1);
     }
     .ios-switch[aria-checked="true"]::after { transform: translateX(18px); }
 
-    /* Apple Dark Range Slider */
+    /* Architectural Range Slider */
     input[type="range"].gr-range {
       -webkit-appearance: none;
       appearance: none;
-      height: 6px;
+      height: 4px;
       border-radius: 9999px;
-      background: rgba(255, 255, 255, 0.14);
+      background: #D9D0BE;
       outline: none;
     }
     input[type="range"].gr-range::-webkit-slider-thumb {
       -webkit-appearance: none;
       appearance: none;
-      width: 20px;
-      height: 20px;
+      width: 18px;
+      height: 18px;
       border-radius: 9999px;
-      background: #F4FAF6;
-      border: 2px solid #34D399;
-      box-shadow: 0 2px 6px rgba(0, 0, 0, 0.4);
+      background: var(--pine);
+      border: 2px solid var(--paper);
+      box-shadow: 0 1px 5px rgba(23, 35, 29, 0.32);
       cursor: pointer;
     }
 
@@ -257,6 +322,12 @@
       -webkit-box-orient: vertical;
       overflow: hidden;
     }
+
+    @keyframes drawerIn {
+      from { opacity: 0; transform: translateX(18px); }
+      to { opacity: 1; transform: translateX(0); }
+    }
+    .gr-drawer { animation: drawerIn 200ms cubic-bezier(0.22, 1, 0.36, 1); }
 
     @keyframes sheetIn {
       from { opacity: 0; transform: translateY(10px) scale(0.985); }
@@ -270,26 +341,26 @@
     }
     .gr-toast { animation: toastIn 160ms ease-out; }
 
-    /* High-Contrast Warranty Badges & Warning Tooltip */
+    /* Editorial Micro-Tags: Warranty & Warning Tooltip */
     .gr-war-hu {
-      background: rgba(52, 211, 153, 0.14);
-      color: #6EE7B7;
-      border: 1px solid rgba(52, 211, 153, 0.28);
+      background: var(--pine-soft);
+      color: var(--pine);
+      border: 1px solid rgba(24, 58, 44, 0.18);
     }
     .gr-war-sk {
-      background: rgba(255, 255, 255, 0.07);
-      color: #D2E5DA;
-      border: 1px solid rgba(255, 255, 255, 0.14);
+      background: #EFE9DD;
+      color: #46524B;
+      border: 1px solid rgba(23, 35, 29, 0.12);
     }
     .gr-war-ext {
-      background: rgba(52, 211, 153, 0.22);
-      color: #A7F3D0;
-      border: 1px solid rgba(110, 231, 183, 0.42);
+      background: #183A2C;
+      color: #FCFBF8;
+      border: 1px solid #183A2C;
     }
     .gr-warn-pill {
-      background: rgba(251, 191, 36, 0.16);
-      color: #FCD34D;
-      border: 1px solid rgba(251, 191, 36, 0.38);
+      background: var(--ochre-bg);
+      color: var(--ochre-ink);
+      border: 1px solid rgba(139, 82, 8, 0.28);
     }
     .gr-tip {
       position: relative;
@@ -298,21 +369,21 @@
     }
     .gr-tip-box {
       position: absolute;
-      bottom: calc(100% + 7px);
+      bottom: calc(100% + 8px);
       right: 0;
       width: max-content;
       max-width: 248px;
-      padding: 7px 11px;
-      border-radius: 11px;
-      background: #04100B;
-      color: #F4FAF6;
-      border: 1px solid rgba(255, 255, 255, 0.18);
+      padding: 8px 11px;
+      border-radius: 9px;
+      background: #17231D;
+      color: #FCFBF8;
+      border: 1px solid rgba(252, 251, 248, 0.14);
       font-size: 11px;
       font-weight: 500;
-      line-height: 1.4;
+      line-height: 1.45;
       white-space: normal;
       text-align: left;
-      box-shadow: 0 12px 28px rgba(0, 0, 0, 0.52);
+      box-shadow: 0 12px 26px rgba(23, 35, 29, 0.28);
       opacity: 0;
       visibility: hidden;
       pointer-events: none;
@@ -331,93 +402,91 @@
 <body>
   <div id="app" class="min-h-screen flex flex-col overflow-x-hidden">
 
-    <!-- APPLE FROSTED DARK-GREEN HEADER -->
+    <!-- SCANDINAVIAN EDITORIAL MASTHEAD -->
     <header class="gr-nav sticky top-0 z-30">
-      <div class="max-w-[960px] mx-auto px-4 sm:px-6 h-[56px] sm:h-[60px] flex items-center justify-between gap-3">
-        <!-- Brand -->
-        <button type="button" onclick="goHome()" class="flex items-center gap-2.5 shrink-0 group">
-          <span class="w-8 h-8 rounded-[10px] bg-gradient-to-br from-[#34D399] to-[#10B981] flex items-center justify-center shrink-0 shadow-sm transition group-hover:scale-105">
-            <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none">
-              <circle cx="12" cy="12" r="7.5" stroke="#042416" stroke-width="2.2" stroke-dasharray="4.5 2.5"/>
-              <circle cx="12" cy="12" r="2.3" fill="#042416"/>
-              <path d="M12 12L17 7" stroke="#042416" stroke-width="2.2" stroke-linecap="round"/>
-            </svg>
-          </span>
-          <div class="flex items-baseline gap-1.5">
-            <span class="text-[16px] font-bold tracking-[-0.02em] text-[#F4FAF6]">GépRadar</span>
-            <span class="text-[10px] font-semibold tracking-wider text-[#6EE7B7] uppercase hidden sm:inline">HU·SK</span>
-          </div>
+      <div class="max-w-[1120px] mx-auto px-4 sm:px-6 h-[62px] flex items-center justify-between gap-4">
+        <!-- Editorial Wordmark -->
+        <button type="button" onclick="goHome()" class="flex items-baseline gap-2 shrink-0 group">
+          <span class="font-editorial text-[22px] font-semibold tracking-[-0.03em] text-[#17231D] leading-none">GépRadar</span>
+          <span class="w-1.5 h-1.5 rounded-full bg-[#B84D27] self-center translate-y-[0.5px] transition-transform group-hover:scale-125"></span>
+          <span class="font-code text-[10px] font-medium tracking-[0.12em] text-[#6C7770] uppercase hidden sm:inline">HU / SK</span>
         </button>
 
-        <!-- Clear Apple Segmented Desktop Navigation -->
-        <nav class="hidden md:flex gr-seg text-[13px]" aria-label="Navigáció">
-          <button id="nav-catalog" type="button" onclick="setView('catalog')" class="gr-seg-btn px-3.5 py-1.5 transition"></button>
-          <button id="nav-coupons" type="button" onclick="setView('coupons')" class="gr-seg-btn px-3.5 py-1.5 transition inline-flex items-center gap-1.5"></button>
-          <button id="nav-compare" type="button" onclick="setView('compare')" class="gr-seg-btn px-3.5 py-1.5 transition inline-flex items-center gap-1.5"></button>
-          <button id="nav-stores" type="button" onclick="setView('stores')" class="gr-seg-btn px-3.5 py-1.5 transition"></button>
+        <!-- Editorial Underline Desktop Navigation -->
+        <nav class="hidden md:flex items-center gap-7" aria-label="Navigáció">
+          <button id="nav-catalog" type="button" onclick="setView('catalog')" class="ed-tab"></button>
+          <button id="nav-coupons" type="button" onclick="setView('coupons')" class="ed-tab"></button>
+          <button id="nav-compare" type="button" onclick="setView('compare')" class="ed-tab"></button>
+          <button id="nav-stores" type="button" onclick="setView('stores')" class="ed-tab"></button>
         </nav>
 
         <!-- Right Currency Switch -->
         <div class="gr-seg text-[12px] shrink-0" role="group" aria-label="Pénznem">
-          <button id="btn-huf" type="button" onclick="setCurrency('HUF')" class="gr-seg-btn px-3 py-1">Ft</button>
-          <button id="btn-eur" type="button" onclick="setCurrency('EUR')" class="gr-seg-btn px-3 py-1">€</button>
+          <button id="btn-huf" type="button" onclick="setCurrency('HUF')" class="gr-seg-btn px-2.5 py-1 font-code">Ft</button>
+          <button id="btn-eur" type="button" onclick="setCurrency('EUR')" class="gr-seg-btn px-2.5 py-1 font-code">€</button>
         </div>
       </div>
 
-      <!-- Clear Mobile Navigation Tabs -->
-      <div class="md:hidden px-3 pb-2.5 flex items-center justify-around border-t border-white/[0.06] text-xs pt-2 gap-1">
-        <button id="mnav-catalog" type="button" onclick="setView('catalog')" class="py-1.5 px-3 rounded-full transition">Gépek</button>
-        <button id="mnav-coupons" type="button" onclick="setView('coupons')" class="py-1.5 px-3 rounded-full transition">Kuponok</button>
-        <button id="mnav-compare" type="button" onclick="setView('compare')" class="py-1.5 px-3 rounded-full transition">Összevetés</button>
-        <button id="mnav-stores" type="button" onclick="setView('stores')" class="py-1.5 px-3 rounded-full transition">Boltok</button>
+      <!-- Clean Mobile Navigation Bar -->
+      <div class="md:hidden px-3 pb-2.5 flex items-center justify-around border-t border-[#17231D]/[0.08] text-xs pt-2 gap-1">
+        <button id="mnav-catalog" type="button" onclick="setView('catalog')" class="py-1.5 px-3 rounded-[8px] transition">Gépek</button>
+        <button id="mnav-coupons" type="button" onclick="setView('coupons')" class="py-1.5 px-3 rounded-[8px] transition">Kuponok</button>
+        <button id="mnav-compare" type="button" onclick="setView('compare')" class="py-1.5 px-3 rounded-[8px] transition">Összevetés</button>
+        <button id="mnav-stores" type="button" onclick="setView('stores')" class="py-1.5 px-3 rounded-[8px] transition">Boltok</button>
       </div>
     </header>
 
-    <!-- MAIN AIRY WORKSPACE -->
-    <main class="flex-1 max-w-[960px] w-full mx-auto px-4 sm:px-6 pt-6 sm:pt-8 pb-16">
+    <!-- MAIN EDITORIAL WORKSPACE -->
+    <main class="flex-1 max-w-[1120px] w-full mx-auto px-4 sm:px-6 pt-7 sm:pt-10 pb-20">
 
       <!-- ================================================================ -->
-      <!-- VIEW 1: SEARCH-FIRST CATALOG WITH HIGH-CONTRAST APPLE CARDS      -->
+      <!-- VIEW 1: EDITORIAL CATALOG (SWITCHABLE 3-COL GALLERY / LIST)      -->
       <!-- ================================================================ -->
-      <section id="view-catalog" class="space-y-4">
-        <!-- Crisp Title + Meta Line -->
-        <div class="flex items-end justify-between gap-3 flex-wrap">
-          <h1 id="catalog-heading" class="text-[28px] sm:text-[34px] font-bold tracking-[-0.03em] text-[#F4FAF6] leading-tight">Háztartási gépek</h1>
-          <div class="flex items-center gap-2 text-xs text-[#A7C4B5] tnum whitespace-nowrap">
-            <span id="catalog-sub">—</span>
-            <span class="opacity-40 hidden sm:inline">·</span>
-            <span id="catalog-updated" class="hidden sm:inline text-[#6EE7B7] font-medium">—</span>
+      <section id="view-catalog" class="space-y-5">
+        <!-- Editorial Masthead Banner -->
+        <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-3 pb-4 border-b border-[#17231D]/[0.12]">
+          <div class="space-y-1">
+            <div class="font-code text-[10px] font-medium uppercase tracking-[0.14em] text-[#6C7770] flex items-center gap-2">
+              <span class="text-[#B84D27]">■</span>
+              <span>Árfigyelő Katalógus · Magyarország &amp; Szlovákia</span>
+            </div>
+            <h1 id="catalog-heading" class="font-editorial text-[34px] sm:text-[42px] font-medium tracking-[-0.03em] text-[#17231D] leading-[1.08]">Háztartási gépek</h1>
+          </div>
+          <div class="flex items-center gap-2.5 font-code text-[11px] text-[#6C7770] tnum whitespace-nowrap pb-1">
+            <span id="catalog-sub" class="text-[#17231D] font-medium">—</span>
+            <span class="opacity-35 hidden sm:inline">/</span>
+            <span id="catalog-updated" class="hidden sm:inline">—</span>
           </div>
         </div>
 
-        <!-- Prominent High-Contrast Apple Search Bar -->
-        <div class="gr-card rounded-full pl-5 pr-2 h-[54px] flex items-center gap-3 focus-within:border-[#34D399]/70 focus-within:ring-4 focus-within:ring-[#34D399]/15">
-          <svg class="w-[18px] h-[18px] text-[#A7C4B5] shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1">
+        <!-- Architectural Search Bar + Filter Drawer Trigger -->
+        <div class="gr-card rounded-[12px] pl-4 pr-2 h-[54px] flex items-center gap-3 focus-within:border-[#183A2C] focus-within:ring-4 focus-within:ring-[#183A2C]/[0.08]">
+          <svg class="w-[18px] h-[18px] text-[#6C7770] shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9">
             <circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5" stroke-linecap="round"/>
           </svg>
           <input id="search-input" type="search"
-            placeholder="Keress márka vagy típusszám alapján (pl. EOF3H50BK, Bosch, Electrolux)…"
+            placeholder="Keress márka, típusszám vagy EAN alapján (pl. EOF3H50BK, Bosch, Electrolux)…"
             oninput="handleSearch(this.value)"
-            class="flex-1 min-w-0 bg-transparent text-[15px] text-[#F4FAF6] placeholder-[#7EA08F] focus:outline-none py-3" />
+            class="flex-1 min-w-0 bg-transparent text-[14.5px] text-[#17231D] placeholder-[#8A928B] focus:outline-none py-3" />
           <button type="button" onclick="openFilterSheet()" id="btn-open-filters"
-            class="btn-mint px-4 py-2 text-xs font-semibold inline-flex items-center gap-1.5 shrink-0">
-            <svg class="w-3.5 h-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1">
+            class="btn-ink px-4 py-2 text-xs inline-flex items-center gap-2 shrink-0">
+            <svg class="w-3.5 h-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
               <path d="M4 7h16M7 12h10M10 17h4" stroke-linecap="round"/>
             </svg>
             <span>Szűrők</span>
-            <span id="filter-count-dot" class="hidden w-4 h-4 rounded-full bg-[#34D399] text-[#042416] text-[10px] font-bold inline-flex items-center justify-center tnum">0</span>
+            <span id="filter-count-dot" class="hidden min-w-[18px] h-[18px] px-1 rounded-[5px] bg-[#FCFBF8] text-[#183A2C] text-[10px] font-bold inline-flex items-center justify-center tnum">0</span>
           </button>
         </div>
 
-        <!-- Clean Category Pill Strip -->
-        <div id="category-strip" class="flex items-center gap-2 overflow-x-auto scroll-hide py-0.5 pr-8"
-          style="mask-image:linear-gradient(to right,#000 0%,#000 92%,transparent 100%);-webkit-mask-image:linear-gradient(to right,#000 0%,#000 92%,transparent 100%);"></div>
+        <!-- Editorial Category Index Strip -->
+        <div id="category-strip" class="flex items-center gap-1.5 overflow-x-auto scroll-hide py-0.5 pr-8"
+          style="mask-image:linear-gradient(to right,#000 0%,#000 94%,transparent 100%);-webkit-mask-image:linear-gradient(to right,#000 0%,#000 94%,transparent 100%);"></div>
 
-        <!-- Clear 2-Zone Quick Control Panel: Delivery Mode + FX Profile -->
-        <div id="global-quick-bar" class="gr-card rounded-[20px] p-3.5 sm:px-4 sm:py-3 grid grid-cols-1 lg:grid-cols-[auto_1fr] items-start lg:items-center gap-3 lg:gap-5 text-xs">
+        <!-- 2-Column Editorial Utility Ledger: Delivery Mode & EUR FX Profile -->
+        <div id="global-quick-bar" class="gr-card rounded-[14px] px-4 py-3.5 grid grid-cols-1 lg:grid-cols-[auto_1fr] items-start lg:items-center gap-3.5 lg:gap-6 text-xs">
           <!-- Zone 1: Delivery Mode -->
           <div class="space-y-1.5">
-            <div class="text-[10px] font-semibold uppercase tracking-[0.08em] text-[#7EA08F] px-0.5">Átvételi mód</div>
+            <div class="font-code text-[10px] font-medium uppercase tracking-[0.11em] text-[#6C7770]">Átvételi mód</div>
             <div class="flex items-center gap-2 flex-wrap">
               <div class="gr-seg text-[12px]" role="group" aria-label="Átvételi mód">
                 <button type="button" id="qdel-hu_delivery" onclick="setDeliveryMode('hu_delivery')"
@@ -425,27 +494,27 @@
                 <button type="button" id="qdel-sk_pickup" onclick="setDeliveryMode('sk_pickup')"
                   class="gr-seg-btn px-3 py-1.5 whitespace-nowrap">Személyes átvétel SK-ban</button>
               </div>
-              <label id="quick-trip-wrap" class="hidden gr-field inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full text-xs">
-                <span class="text-[#A7C4B5]">SK út:</span>
+              <label id="quick-trip-wrap" class="hidden gr-field inline-flex items-center gap-1.5 px-3 py-1.5 rounded-[9px] text-xs">
+                <span class="text-[#6C7770]">SK út:</span>
                 <input id="quick-trip-input" type="number" min="0" max="50000" step="500" value="0" onchange="setTripCost(this.value)"
-                  class="w-14 text-right font-bold text-[#F4FAF6] bg-transparent focus:outline-none tnum" />
-                <span class="text-[#A7C4B5]">Ft</span>
+                  class="w-[62px] text-right font-code font-semibold text-[#17231D] bg-transparent focus:outline-none tnum" />
+                <span class="text-[#6C7770] font-code">Ft</span>
               </label>
             </div>
           </div>
 
           <!-- Zone 2: FX Mid-Rate + Profile Quick Buttons + Effective Rate -->
-          <div class="space-y-1.5 lg:border-l lg:border-white/[0.08] lg:pl-5">
-            <div class="flex items-center justify-between gap-2 px-0.5">
-              <span class="text-[10px] font-semibold uppercase tracking-[0.08em] text-[#7EA08F]">EUR árfolyam-profil</span>
-              <span id="fx-effective-top" class="text-[11px] font-semibold text-[#6EE7B7] tnum whitespace-nowrap" title="Aktív effektív EUR/HUF átváltási árfolyam">—</span>
+          <div class="space-y-1.5 lg:border-l lg:border-[#17231D]/[0.11] lg:pl-6">
+            <div class="flex items-center justify-between gap-2">
+              <span class="font-code text-[10px] font-medium uppercase tracking-[0.11em] text-[#6C7770]">EUR árfolyam-profil</span>
+              <span id="fx-effective-top" class="font-code text-[11px] font-semibold text-[#183A2C] tnum whitespace-nowrap" title="Aktív effektív EUR/HUF átváltási árfolyam">—</span>
             </div>
             <div class="flex items-center gap-2 flex-wrap">
-              <label class="gr-field inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full text-xs font-medium">
-                <span class="text-[#A7C4B5]">1 € =</span>
+              <label class="gr-field inline-flex items-center gap-1.5 px-3 py-1.5 rounded-[9px] text-xs font-medium">
+                <span class="font-code text-[#6C7770]">1 € =</span>
                 <input id="fx-global-input" type="number" step="0.1" min="250" max="550" oninput="setFxCustom(this.value)" aria-label="Középárfolyam (Ft)"
-                  class="w-14 text-right font-bold text-[#F4FAF6] bg-transparent focus:outline-none tnum" />
-                <span class="text-[#A7C4B5]">Ft</span>
+                  class="w-[62px] text-right font-code font-semibold text-[#17231D] bg-transparent focus:outline-none tnum" />
+                <span class="font-code text-[#6C7770]">Ft</span>
               </label>
               <div class="gr-seg text-[12px]" role="group" aria-label="Árfolyam profil">
                 <button type="button" id="qfx-revolut" onclick="setFxMode('revolut')"
@@ -457,54 +526,76 @@
           </div>
         </div>
 
-        <!-- Clean Result Count + Cross-Border Toggle + Sort -->
-        <div class="flex items-center justify-between gap-2 pt-1 text-xs">
-          <div class="flex items-center gap-2.5 min-w-0">
+        <!-- Toolbar: HU+SK Filter + Result Meta + View Switcher + Sort -->
+        <div class="flex items-center justify-between gap-2.5 flex-wrap pt-1 text-xs">
+          <div class="flex items-center gap-3 min-w-0 flex-wrap">
             <button type="button" id="pill-cross-only" onclick="toggleCrossOnly()"
-              class="px-3.5 py-1.5 rounded-full whitespace-nowrap transition font-semibold"></button>
-            <span id="catalog-count" class="text-[#A7C4B5] tnum hidden sm:inline">—</span>
+              class="px-3.5 py-1.5 rounded-[9px] whitespace-nowrap transition font-semibold"></button>
+            <span id="catalog-count" class="text-[#6C7770] font-code text-[11px] tnum hidden md:inline">—</span>
           </div>
 
-          <div class="relative shrink-0">
-            <select id="sort-select" onchange="state.sort=this.value; state.page=1; renderCatalog();" aria-label="Rendezés"
-              class="appearance-none bg-[#0E241C] border border-white/[0.1] rounded-full pl-3.5 pr-7 py-1.5 text-xs font-semibold text-[#F4FAF6] hover:border-[#6EE7B7]/40 focus:outline-none focus:border-[#34D399] cursor-pointer">
-              <option value="value">Legjobb ár-érték</option>
-              <option value="crossSavings">Legnagyobb HU–SK előny</option>
-              <option value="multi">Több boltban</option>
-              <option value="priceAsc">Legolcsóbb elől</option>
-              <option value="priceDesc">Legdrágább elől</option>
-            </select>
-            <svg class="w-3.5 h-3.5 text-[#A7C4B5] pointer-events-none absolute right-2.5 top-1/2 -translate-y-1/2" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
-              <path d="m6 9 6 6 6-6"/>
-            </svg>
+          <div class="flex items-center gap-2 shrink-0 ml-auto">
+            <!-- Switchable View Mode: 3-Column Gallery Grid vs Compact Comparison List -->
+            <div class="gr-seg text-[11px]" role="group" aria-label="Nézet mód">
+              <button type="button" id="btn-layout-grid" onclick="setLayoutMode('grid')" title="3 oszlopos kártyarács"
+                class="gr-seg-btn px-2.5 py-1.5 inline-flex items-center gap-1.5">
+                <svg class="w-3.5 h-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                  <rect x="3" y="3" width="7" height="7" rx="1"/><rect x="14" y="3" width="7" height="7" rx="1"/>
+                  <rect x="3" y="14" width="7" height="7" rx="1"/><rect x="14" y="14" width="7" height="7" rx="1"/>
+                </svg>
+                <span class="hidden sm:inline">Galéria</span>
+              </button>
+              <button type="button" id="btn-layout-list" onclick="setLayoutMode('list')" title="Tömör összehasonlító lista"
+                class="gr-seg-btn px-2.5 py-1.5 inline-flex items-center gap-1.5">
+                <svg class="w-3.5 h-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                  <path d="M4 6h16M4 12h16M4 18h16"/>
+                </svg>
+                <span class="hidden sm:inline">Lista</span>
+              </button>
+            </div>
+
+            <div class="relative shrink-0">
+              <select id="sort-select" onchange="state.sort=this.value; state.page=1; renderCatalog();" aria-label="Rendezés"
+                class="appearance-none bg-[#FCFBF8] border border-[#17231D]/[0.2] rounded-[9px] pl-3.5 pr-8 py-2 text-xs font-semibold text-[#17231D] hover:border-[#183A2C] focus:outline-none focus:border-[#183A2C] cursor-pointer">
+                <option value="value">Legjobb ár-érték</option>
+                <option value="crossSavings">Legnagyobb HU–SK előny</option>
+                <option value="multi">Több boltban</option>
+                <option value="priceAsc">Legolcsóbb elől</option>
+                <option value="priceDesc">Legdrágább elől</option>
+              </select>
+              <svg class="w-3.5 h-3.5 text-[#48564E] pointer-events-none absolute right-2.5 top-1/2 -translate-y-1/2" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round">
+                <path d="m6 9 6 6 6-6"/>
+              </svg>
+            </div>
           </div>
         </div>
 
         <!-- Active Filter Chips -->
         <div id="active-filter-chips" class="hidden flex items-center gap-1.5 flex-wrap text-xs"></div>
 
-        <!-- High-Contrast Product List -->
-        <div id="catalog-list" class="space-y-3"></div>
+        <!-- Product Gallery Grid OR Compact List -->
+        <div id="catalog-list"></div>
 
-        <!-- Clean Pagination -->
-        <div id="catalog-pager" class="pt-4 flex items-center justify-between gap-3 text-xs"></div>
+        <!-- Editorial Pagination -->
+        <div id="catalog-pager" class="pt-6 border-t border-[#17231D]/[0.1] flex items-center justify-between gap-3 text-xs"></div>
       </section>
 
       <!-- ================================================================ -->
-      <!-- VIEW 2: PRODUCT DETAIL (PHOTO + HU vs. SK COMPARISON)            -->
+      <!-- VIEW 2: PRODUCT DETAIL (EDITORIAL MONOGRAPH SPREAD)              -->
       <!-- ================================================================ -->
-      <section id="view-detail" class="hidden max-w-[840px] mx-auto space-y-5"></section>
+      <section id="view-detail" class="hidden max-w-[960px] mx-auto space-y-6"></section>
 
       <!-- ================================================================ -->
       <!-- VIEW 3: COUPONS                                                  -->
       <!-- ================================================================ -->
-      <section id="view-coupons" class="hidden max-w-[800px] mx-auto space-y-5">
-        <div class="flex items-end justify-between gap-4">
+      <section id="view-coupons" class="hidden max-w-[840px] mx-auto space-y-6">
+        <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-4 pb-4 border-b border-[#17231D]/[0.12]">
           <div class="space-y-1">
-            <h1 class="text-[28px] font-bold tracking-[-0.03em] text-[#F4FAF6]">Kuponok</h1>
-            <p class="text-sm text-[#A7C4B5]">Bekapcsolva az összes HU és SK ár azonnal újraszámolódik.</p>
+            <div class="font-code text-[10px] font-medium uppercase tracking-[0.14em] text-[#6C7770]">Aktív kedvezmények · HU &amp; SK</div>
+            <h1 class="font-editorial text-[32px] sm:text-[38px] font-medium tracking-[-0.03em] text-[#17231D] leading-tight">Kuponok</h1>
+            <p class="text-sm text-[#48564E]">Bekapcsolva az összes magyar és szlovák végösszeg azonnal újraszámolódik.</p>
           </div>
-          <button type="button" onclick="openCouponModal()" class="btn-ink px-4 py-2 text-xs shrink-0">+ Saját kupon</button>
+          <button type="button" onclick="openCouponModal()" class="btn-ink px-4 py-2.5 text-xs shrink-0 self-start sm:self-auto">+ Saját kupon</button>
         </div>
 
         <div class="flex items-center justify-between flex-wrap gap-3">
@@ -513,23 +604,24 @@
             <button type="button" onclick="state.couponFilter='HU'; renderCoupons();" data-cf="HU" class="cf-pill gr-seg-btn px-3.5 py-1.5">Magyarország</button>
             <button type="button" onclick="state.couponFilter='SK'; renderCoupons();" data-cf="SK" class="cf-pill gr-seg-btn px-3.5 py-1.5">Szlovákia</button>
           </div>
-          <div class="flex items-center gap-3 text-xs font-semibold">
-            <button type="button" onclick="setAllCoupons(true)" class="text-[#6EE7B7] hover:underline">Összes be</button>
-            <button type="button" onclick="setAllCoupons(false)" class="text-[#A7C4B5] hover:text-[#F4FAF6] hover:underline">Összes ki</button>
+          <div class="flex items-center gap-4 text-xs font-semibold">
+            <button type="button" onclick="setAllCoupons(true)" class="text-[#183A2C] hover:underline">Összes be</button>
+            <button type="button" onclick="setAllCoupons(false)" class="text-[#6C7770] hover:text-[#17231D] hover:underline">Összes ki</button>
           </div>
         </div>
 
-        <div id="coupons-list" class="gr-card rounded-[22px] divide-y divide-white/[0.07] overflow-hidden"></div>
+        <div id="coupons-list" class="gr-card rounded-[14px] divide-y divide-[#17231D]/[0.1] overflow-hidden"></div>
       </section>
 
       <!-- ================================================================ -->
       <!-- VIEW 4: SIDE-BY-SIDE COMPARE                                     -->
       <!-- ================================================================ -->
-      <section id="view-compare" class="hidden max-w-[900px] mx-auto space-y-5">
-        <div class="flex items-end justify-between gap-3">
+      <section id="view-compare" class="hidden max-w-[1000px] mx-auto space-y-6">
+        <div class="flex items-end justify-between gap-3 pb-4 border-b border-[#17231D]/[0.12]">
           <div class="space-y-1">
-            <h1 class="text-[28px] font-bold tracking-[-0.03em] text-[#F4FAF6]">Összevetés</h1>
-            <p class="text-sm text-[#A7C4B5]">Maximum 4 készülék egymás mellett.</p>
+            <div class="font-code text-[10px] font-medium uppercase tracking-[0.14em] text-[#6C7770]">Specifikáció &amp; Ár mátrix</div>
+            <h1 class="font-editorial text-[32px] sm:text-[38px] font-medium tracking-[-0.03em] text-[#17231D] leading-tight">Összevetés</h1>
+            <p class="text-sm text-[#48564E]">Maximum 4 készülék egymás mellett — ár, szállítás és jótállás szerint.</p>
           </div>
           <button type="button" onclick="clearCompare()" class="btn-white px-4 py-2 text-xs font-semibold">Ürítés</button>
         </div>
@@ -539,124 +631,129 @@
       <!-- ================================================================ -->
       <!-- VIEW 5: STORES & AGGREGATORS                                     -->
       <!-- ================================================================ -->
-      <section id="view-stores" class="hidden max-w-[800px] mx-auto space-y-5">
-        <div class="flex flex-col gap-3">
+      <section id="view-stores" class="hidden max-w-[840px] mx-auto space-y-6">
+        <div class="space-y-4 pb-4 border-b border-[#17231D]/[0.12]">
           <div class="space-y-1">
-            <h1 class="text-[28px] font-bold tracking-[-0.03em] text-[#F4FAF6]">Boltok &amp; Források</h1>
-            <p class="text-sm text-[#A7C4B5]">11 közvetlen HU és SK webáruház + Pricemania.sk és Olcsóbbat.hu.</p>
+            <div class="font-code text-[10px] font-medium uppercase tracking-[0.14em] text-[#6C7770]">Indexelt webáruházak &amp; XML feed</div>
+            <h1 class="font-editorial text-[32px] sm:text-[38px] font-medium tracking-[-0.03em] text-[#17231D] leading-tight">Boltok &amp; Források</h1>
+            <p class="text-sm text-[#48564E]">11 közvetlen HU és SK webáruház + Pricemania.sk és Olcsóbbat.hu.</p>
           </div>
-          <div class="flex items-center gap-2 flex-wrap">
-            <label class="gr-field rounded-full px-3.5 py-2 inline-flex items-center gap-1.5 text-xs font-medium">
-              <span class="text-[#A7C4B5]">1 € =</span>
+          <div class="flex items-center gap-2.5 flex-wrap">
+            <label class="gr-field rounded-[9px] px-3 py-1.5 inline-flex items-center gap-1.5 text-xs font-medium">
+              <span class="font-code text-[#6C7770]">1 € =</span>
               <input id="fx-stores-input" type="number" step="0.1" min="250" max="550" oninput="setFxCustom(this.value)" aria-label="Középárfolyam (Ft)"
-                class="w-14 text-right font-bold text-[#F4FAF6] bg-transparent focus:outline-none tnum" />
-              <span class="text-[#A7C4B5]">Ft</span>
+                class="w-[62px] text-right font-code font-semibold text-[#17231D] bg-transparent focus:outline-none tnum" />
+              <span class="font-code text-[#6C7770]">Ft</span>
             </label>
             <div class="gr-seg text-xs" role="group" aria-label="Árfolyam profil">
               <button type="button" id="sfx-revolut" onclick="setFxMode('revolut')" class="gr-seg-btn px-3 py-1.5 whitespace-nowrap">Revolut / Wise</button>
               <button type="button" id="sfx-bank" onclick="setFxMode('bank')" class="gr-seg-btn px-3 py-1.5 whitespace-nowrap">Bankkártya (+2,5%)</button>
             </div>
-            <span id="fx-effective-stores" class="text-xs font-semibold text-[#6EE7B7] bg-[#34D399]/15 border border-[#34D399]/30 px-2.5 py-1 rounded-full tnum whitespace-nowrap">—</span>
+            <span id="fx-effective-stores" class="font-code text-[11px] font-semibold text-[#183A2C] bg-[#E4EFE8] border border-[#183A2C]/[0.18] px-2.5 py-1.5 rounded-[8px] tnum whitespace-nowrap">—</span>
           </div>
         </div>
 
-        <div id="stores-list" class="gr-card rounded-[22px] divide-y divide-white/[0.07] overflow-hidden"></div>
+        <div id="stores-list" class="gr-card rounded-[14px] divide-y divide-[#17231D]/[0.1] overflow-hidden"></div>
 
-        <div class="gr-hero-mint rounded-[22px] p-5 space-y-3">
-          <div class="text-sm font-bold text-[#F4FAF6]">Közös HU + SK árösszehasonlító ökoszisztéma</div>
-          <p class="text-xs text-[#C6DCD0] leading-relaxed">
+        <div class="gr-hero-mint rounded-[14px] p-6 space-y-3.5">
+          <div class="font-editorial text-lg font-medium text-[#17231D]">Közös HU + SK árösszehasonlító ökoszisztéma</div>
+          <p class="text-[13px] text-[#48564E] leading-relaxed">
             Az Árukereső.hu és a Heureka.sk ugyanannak a cégcsoportnak a része, még sincs közös HU+SK felületük. A GépRadar egyesíti a magyar és szlovák webshopok, a Pricemania.sk és az Olcsóbbat.hu élő árait, valós árfolyammal, szállítással és jótállással.
           </p>
-          <div class="flex flex-wrap gap-2 text-xs">
-            <a href="https://www.arukereso.hu/" target="_blank" rel="noopener noreferrer" class="btn-white px-3.5 py-1.5 font-medium">Árukereső.hu ↗</a>
-            <a href="https://www.argep.hu/" target="_blank" rel="noopener noreferrer" class="btn-white px-3.5 py-1.5 font-medium">ÁrGép.hu ↗</a>
-            <a href="https://www.heureka.sk/" target="_blank" rel="noopener noreferrer" class="btn-white px-3.5 py-1.5 font-medium">Heureka.sk ↗</a>
-            <a href="https://www.pricemania.sk/" target="_blank" rel="noopener noreferrer" class="btn-white px-3.5 py-1.5 font-medium">Pricemania.sk ↗</a>
-            <button type="button" onclick="toggleFeedPanel()" class="btn-ink px-3.5 py-1.5">XML Feed import</button>
+          <div class="flex flex-wrap gap-2 text-xs pt-1">
+            <a href="https://www.arukereso.hu/" target="_blank" rel="noopener noreferrer" class="btn-white px-3.5 py-2 font-medium">Árukereső.hu ↗</a>
+            <a href="https://www.argep.hu/" target="_blank" rel="noopener noreferrer" class="btn-white px-3.5 py-2 font-medium">ÁrGép.hu ↗</a>
+            <a href="https://www.heureka.sk/" target="_blank" rel="noopener noreferrer" class="btn-white px-3.5 py-2 font-medium">Heureka.sk ↗</a>
+            <a href="https://www.pricemania.sk/" target="_blank" rel="noopener noreferrer" class="btn-white px-3.5 py-2 font-medium">Pricemania.sk ↗</a>
+            <button type="button" onclick="toggleFeedPanel()" class="btn-ink px-4 py-2">XML Feed import</button>
           </div>
           <div id="feed-panel" class="hidden pt-2 space-y-2.5">
             <textarea id="feed-xml-input" rows="4" placeholder="Illessz be Heureka.sk <SHOPITEM> vagy Árukereső.hu <product> XML feedet (EAN / GTIN, PRODUCTNO, WARRANTY támogatással)..."
-              class="gr-field w-full p-3 rounded-2xl font-mono text-xs placeholder-[#7EA08F]"></textarea>
+              class="gr-field w-full p-3.5 rounded-[10px] font-code text-xs placeholder-[#8A928B]"></textarea>
             <button type="button" onclick="importXmlFeed()" class="btn-ink px-4 py-2 text-xs">Feed feldolgozása</button>
           </div>
         </div>
       </section>
     </main>
 
-    <!-- QUIET FOOTER -->
-    <footer class="max-w-[960px] w-full mx-auto px-4 sm:px-6 pb-8 pt-2 text-center text-[11px] text-[#7EA08F]">
-      <div id="footer-meta">—</div>
+    <!-- EDITORIAL COLOPHON FOOTER -->
+    <footer class="max-w-[1120px] w-full mx-auto px-4 sm:px-6 pb-10 pt-4 border-t border-[#17231D]/[0.1] flex flex-col sm:flex-row items-center justify-between gap-2 text-[11px] font-code text-[#6C7770]">
+      <span class="font-editorial text-[14px] text-[#17231D] font-medium">GépRadar</span>
+      <div id="footer-meta" class="text-center sm:text-right">—</div>
     </footer>
 
-    <!-- FILTER SHEET -->
+    <!-- EDITORIAL INSPECTOR FILTER DRAWER (Right Drawer on Desktop, Bottom Sheet on Mobile) -->
     <div id="filter-sheet" role="dialog" aria-modal="true" aria-label="Szűrők"
-      class="hidden fixed inset-0 z-50 bg-black/60 backdrop-blur-md flex items-end sm:items-center justify-center sm:p-4"
+      class="hidden fixed inset-0 z-50 bg-[#17231D]/45 backdrop-blur-[4px] flex items-end sm:items-stretch sm:justify-end"
       onclick="if(event.target===this) closeFilterSheet()">
-      <div class="gr-sheet w-full sm:max-w-[450px] max-h-[86vh] bg-[#0B1D16] rounded-t-[26px] sm:rounded-[26px] shadow-2xl border border-white/[0.12] flex flex-col overflow-hidden">
-        <div class="px-5 py-4 bg-[#0E241C] border-b border-white/[0.08] flex items-center justify-between">
-          <h2 class="text-[15px] font-bold text-[#F4FAF6]">Szűrők &amp; beállítások</h2>
-          <button type="button" onclick="closeFilterSheet()" class="w-7 h-7 rounded-full bg-white/[0.1] text-[#F4FAF6] flex items-center justify-center text-xs font-bold hover:bg-white/[0.18]" aria-label="Bezárás">✕</button>
+      <div class="gr-drawer w-full sm:w-[420px] max-h-[88vh] sm:max-h-none sm:h-full bg-[#F4EFE6] rounded-t-[20px] sm:rounded-none shadow-2xl border-t sm:border-t-0 sm:border-l border-[#17231D]/[0.14] flex flex-col overflow-hidden">
+        <div class="px-6 py-4 bg-[#FCFBF8] border-b border-[#17231D]/[0.12] flex items-center justify-between">
+          <div>
+            <div class="font-code text-[10px] uppercase tracking-[0.12em] text-[#6C7770]">Katalógus szűrés</div>
+            <h2 class="font-editorial text-[20px] font-medium text-[#17231D] leading-tight">Szűrők &amp; beállítások</h2>
+          </div>
+          <button type="button" onclick="closeFilterSheet()" class="w-8 h-8 rounded-[8px] bg-[#EAE2D3] text-[#17231D] flex items-center justify-center text-xs font-bold hover:bg-[#DFD5C3] transition" aria-label="Bezárás">✕</button>
         </div>
-        <div id="filter-sheet-body" class="flex-1 overflow-y-auto p-4 space-y-3 text-sm"></div>
-        <div class="px-5 py-3.5 bg-[#0E241C] border-t border-white/[0.08] flex items-center justify-between gap-3">
-          <button type="button" onclick="resetFilters()" class="text-xs font-semibold text-[#A7C4B5] hover:text-[#F4FAF6]">Alaphelyzet</button>
-          <button type="button" onclick="closeFilterSheet()" id="btn-apply-filters" class="btn-ink px-5 py-2 text-xs">Kész</button>
+        <div id="filter-sheet-body" class="flex-1 overflow-y-auto p-5 space-y-4 text-sm"></div>
+        <div class="px-6 py-4 bg-[#FCFBF8] border-t border-[#17231D]/[0.12] flex items-center justify-between gap-3">
+          <button type="button" onclick="resetFilters()" class="text-xs font-semibold text-[#6C7770] hover:text-[#17231D] transition">Alaphelyzet</button>
+          <button type="button" onclick="closeFilterSheet()" id="btn-apply-filters" class="btn-ink px-5 py-2.5 text-xs">Kész</button>
         </div>
       </div>
     </div>
 
     <!-- ADD COUPON MODAL -->
     <div id="coupon-modal" role="dialog" aria-modal="true" aria-label="Saját kupon"
-      class="hidden fixed inset-0 z-50 bg-black/60 backdrop-blur-md flex items-center justify-center p-4"
+      class="hidden fixed inset-0 z-50 bg-[#17231D]/45 backdrop-blur-[4px] flex items-center justify-center p-4"
       onclick="if(event.target===this) closeCouponModal()">
-      <div class="gr-sheet w-full max-w-md bg-[#0E241C] rounded-[26px] border border-white/[0.12] p-6 space-y-4 shadow-2xl">
-        <div class="flex items-center justify-between">
-          <h2 class="text-base font-bold text-[#F4FAF6]">Új kupon</h2>
-          <button type="button" onclick="closeCouponModal()" class="w-7 h-7 rounded-full bg-white/[0.1] text-[#F4FAF6] flex items-center justify-center text-xs font-bold hover:bg-white/[0.18]" aria-label="Bezárás">✕</button>
+      <div class="gr-sheet w-full max-w-md bg-[#FCFBF8] rounded-[16px] border border-[#17231D]/[0.15] p-6 space-y-4 shadow-2xl">
+        <div class="flex items-center justify-between pb-3 border-b border-[#17231D]/[0.1]">
+          <h2 class="font-editorial text-[22px] font-medium text-[#17231D]">Új kupon</h2>
+          <button type="button" onclick="closeCouponModal()" class="w-8 h-8 rounded-[8px] bg-[#EAE2D3] text-[#17231D] flex items-center justify-center text-xs font-bold hover:bg-[#DFD5C3]" aria-label="Bezárás">✕</button>
         </div>
-        <form onsubmit="submitCoupon(event)" class="space-y-3 text-xs">
+        <form onsubmit="submitCoupon(event)" class="space-y-3.5 text-xs">
           <div class="grid grid-cols-2 gap-3">
             <label class="block">
-              <span class="font-semibold text-[#A7C4B5]">Üzlet</span>
-              <select id="nc-store" class="gr-field mt-1 w-full px-3 py-2 rounded-2xl text-sm"></select>
+              <span class="font-semibold text-[#48564E]">Üzlet</span>
+              <select id="nc-store" class="gr-field mt-1 w-full px-3 py-2 rounded-[9px] text-sm"></select>
             </label>
             <label class="block">
-              <span class="font-semibold text-[#A7C4B5]">Kuponkód</span>
-              <input id="nc-code" required type="text" placeholder="EXTRA10" class="gr-field mt-1 w-full px-3 py-2 rounded-2xl font-mono uppercase text-sm placeholder-[#7EA08F]" />
+              <span class="font-semibold text-[#48564E]">Kuponkód</span>
+              <input id="nc-code" required type="text" placeholder="EXTRA10" class="gr-field mt-1 w-full px-3 py-2 rounded-[9px] font-code uppercase text-sm placeholder-[#8A928B]" />
             </label>
           </div>
           <label class="block">
-            <span class="font-semibold text-[#A7C4B5]">Leírás</span>
-            <input id="nc-title" required type="text" placeholder="pl. 10% kedvezmény háztartási gépekre" class="gr-field mt-1 w-full px-3 py-2 rounded-2xl text-sm placeholder-[#7EA08F]" />
+            <span class="font-semibold text-[#48564E]">Leírás</span>
+            <input id="nc-title" required type="text" placeholder="pl. 10% kedvezmény háztartási gépekre" class="gr-field mt-1 w-full px-3 py-2 rounded-[9px] text-sm placeholder-[#8A928B]" />
           </label>
-          <div class="grid grid-cols-3 gap-2">
+          <div class="grid grid-cols-3 gap-2.5">
             <label class="block">
-              <span class="font-semibold text-[#A7C4B5]">Típus</span>
-              <select id="nc-type" class="gr-field mt-1 w-full px-2.5 py-2 rounded-2xl text-sm">
+              <span class="font-semibold text-[#48564E]">Típus</span>
+              <select id="nc-type" class="gr-field mt-1 w-full px-2.5 py-2 rounded-[9px] text-sm">
                 <option value="percent">%</option>
                 <option value="fixed">Fix</option>
                 <option value="shipping">Szállítás</option>
               </select>
             </label>
             <label class="block">
-              <span class="font-semibold text-[#A7C4B5]">Érték</span>
-              <input id="nc-value" required type="number" min="0" step="any" value="10" class="gr-field mt-1 w-full px-3 py-2 rounded-2xl text-sm tnum" />
+              <span class="font-semibold text-[#48564E]">Érték</span>
+              <input id="nc-value" required type="number" min="0" step="any" value="10" class="gr-field mt-1 w-full px-3 py-2 rounded-[9px] text-sm font-code tnum" />
             </label>
             <label class="block">
-              <span class="font-semibold text-[#A7C4B5]">Min. ár</span>
-              <input id="nc-min" type="number" min="0" step="any" value="0" class="gr-field mt-1 w-full px-3 py-2 rounded-2xl text-sm tnum" />
+              <span class="font-semibold text-[#48564E]">Min. ár</span>
+              <input id="nc-min" type="number" min="0" step="any" value="0" class="gr-field mt-1 w-full px-3 py-2 rounded-[9px] text-sm font-code tnum" />
             </label>
           </div>
           <label class="flex items-center gap-2 pt-1 cursor-pointer">
-            <input id="nc-stackable" type="checkbox" class="accent-[#34D399] w-4 h-4 rounded" />
-            <span class="text-[#D2E5DA] font-medium">Összevonható más kedvezménnyel</span>
+            <input id="nc-stackable" type="checkbox" class="accent-[#183A2C] w-4 h-4 rounded" />
+            <span class="text-[#17231D] font-medium">Összevonható más kedvezménnyel</span>
           </label>
           <button type="submit" class="btn-ink w-full py-2.5 text-sm">Mentés és aktiválás</button>
         </form>
       </div>
     </div>
 
-    <!-- SINGLE PILL TOAST -->
+    <!-- EDITORIAL TOAST BAR -->
     <div id="toast-box" class="fixed bottom-5 left-1/2 -translate-x-1/2 z-50 pointer-events-none"></div>
   </div>
 
@@ -1110,7 +1207,7 @@
     const SMALL_CATS = new Set(['mikro', 'robotporszivo', 'porszivo', 'kavefozo', 'airfryer']);
 
     function catIconSvg(cat) {
-      const s = 'class="w-6 h-6 text-[#6EE7B7]/85" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"';
+      const s = 'class="w-7 h-7 text-[#183A2C]/45" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"';
       switch (cat) {
         case 'mosogep':
         case 'szaritogep':
@@ -1253,6 +1350,7 @@
     const state = {
       view: 'catalog',
       selectedId: null,
+      layoutMode: savedPrefs.layoutMode === 'list' ? 'list' : 'grid',
       currency: savedPrefs.currency || 'HUF',
       fxMode: initFxMode,
       baseFxRate: initBaseFx,
@@ -1295,6 +1393,7 @@
     function persistPrefs() {
       try {
         localStorage.setItem(STORAGE_KEY, JSON.stringify({
+          layoutMode: state.layoutMode,
           currency: state.currency,
           fxMode: state.fxMode,
           baseFxRate: state.baseFxRate,
@@ -1412,7 +1511,7 @@
       if (!w) return '';
       const cls = w.isExtended ? 'gr-war-ext' : (w.country === 'HU' ? 'gr-war-hu' : 'gr-war-sk');
       const pad = compact ? 'px-1.5 py-0.5 text-[10px]' : 'px-2 py-0.5 text-[11px]';
-      return `<span class="inline-flex items-center gap-1 ${pad} rounded-full font-semibold whitespace-nowrap ${cls}" title="${escapeAttr(w.label)}">${w.shortBadge}</span>`;
+      return `<span class="inline-flex items-center gap-1 ${pad} rounded-[6px] font-semibold whitespace-nowrap ${cls}" title="${escapeAttr(w.label)}">${w.shortBadge}</span>`;
     }
 
     function renderWarrantyWarnBadge(warnText, penaltyYears, stopClick = false) {
@@ -1420,11 +1519,11 @@
       const clickAttr = stopClick ? ' onclick="event.stopPropagation();"' : '';
       return `
         <span class="gr-tip"${clickAttr} tabindex="0" aria-label="${escapeAttr(warnText)}" title="${escapeAttr(warnText)}">
-          <span class="gr-warn-pill inline-flex items-center gap-1 px-1.5 py-0.5 rounded-full text-[10px] font-bold whitespace-nowrap cursor-help">
-            <svg class="w-3 h-3 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round">
+          <span class="gr-warn-pill inline-flex items-center gap-1 px-1.5 py-0.5 rounded-[6px] text-[10px] font-bold whitespace-nowrap cursor-help">
+            <svg class="w-3 h-3 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
               <path d="M12 9v4m0 4h.01"/><path d="M10.29 3.86 1.82 18a2 2 0 0 0 1.71 3h16.94a2 2 0 0 0 1.71-3L13.71 3.86a2 2 0 0 0-3.42 0z"/>
             </svg>
-            <span>-${penaltyYears} év gar.</span>
+            <span>−${penaltyYears} év gar.</span>
           </span>
           <span class="gr-tip-box" role="tooltip">${escapeAttr(warnText)}</span>
         </span>`;
@@ -1624,6 +1723,12 @@
         btn.className = `gr-seg-btn ${pad} whitespace-nowrap ` + (state.fxMode === mode ? 'gr-seg-on' : '');
       });
 
+      // Layout view switcher (3-col Gallery vs Compact List)
+      const gBtn = document.getElementById('btn-layout-grid');
+      const lBtn = document.getElementById('btn-layout-list');
+      if (gBtn) gBtn.className = 'gr-seg-btn px-2.5 py-1.5 inline-flex items-center gap-1.5 ' + (state.layoutMode === 'grid' ? 'gr-seg-on' : '');
+      if (lBtn) lBtn.className = 'gr-seg-btn px-2.5 py-1.5 inline-flex items-center gap-1.5 ' + (state.layoutMode === 'list' ? 'gr-seg-on' : '');
+
       const effLabel = state.fxMode === 'bank'
         ? `Effektív: ${fmtFxRate(state.fxRate)} Ft (+2,5%)`
         : `Effektív: ${fmtFxRate(state.fxRate)} Ft (0%)`;
@@ -1690,24 +1795,23 @@
         const el = document.getElementById(id);
         if (!el) return;
         el.innerHTML = label;
-        el.className = 'gr-seg-btn px-3.5 py-1.5 whitespace-nowrap inline-flex items-center gap-1.5 ' +
-          (isAct ? 'gr-seg-on' : '');
+        el.className = 'ed-tab ' + (isAct ? 'ed-tab-active' : '');
       };
 
       setNav('nav-catalog', 'Gépek', activeTab === 'catalog');
-      setNav('nav-coupons', `Kuponok${activeC ? ` <span class="text-[11px] font-semibold text-[#6EE7B7] tnum">${activeC}</span>` : ''}`, activeTab === 'coupons');
-      setNav('nav-compare', `Összevetés${cmpC ? ` <span class="px-1.5 py-0.5 rounded-full bg-[#34D399] text-[#042416] text-[10px] font-bold leading-none tnum">${cmpC}</span>` : ''}`, activeTab === 'compare');
+      setNav('nav-coupons', `Kuponok${activeC ? ` <span class="font-code text-[10.5px] font-medium text-[#6C7770] tnum">${activeC}</span>` : ''}`, activeTab === 'coupons');
+      setNav('nav-compare', `Összevetés${cmpC ? ` <span class="px-1.5 py-0.5 rounded-[5px] bg-[#B84D27] text-[#FCFBF8] font-code text-[10px] font-semibold leading-none tnum">${cmpC}</span>` : ''}`, activeTab === 'compare');
       setNav('nav-stores', 'Boltok', activeTab === 'stores');
 
       ['catalog', 'coupons', 'compare', 'stores'].forEach(t => {
         const m = document.getElementById('mnav-' + t);
         if (!m) return;
-        m.className = 'py-1.5 px-3 rounded-full transition ' +
-          (activeTab === t ? 'bg-[#1C4535] text-[#FFFFFF] font-semibold shadow-sm' : 'text-[#A7C4B5] hover:text-[#F4FAF6] font-medium');
+        m.className = 'py-1.5 px-3 rounded-[8px] transition ' +
+          (activeTab === t ? 'bg-[#183A2C] text-[#FCFBF8] font-semibold' : 'text-[#48564E] hover:text-[#17231D] font-medium');
       });
 
-      document.getElementById('btn-huf').className = 'gr-seg-btn px-3 py-1 ' + (state.currency === 'HUF' ? 'gr-seg-on' : '');
-      document.getElementById('btn-eur').className = 'gr-seg-btn px-3 py-1 ' + (state.currency === 'EUR' ? 'gr-seg-on' : '');
+      document.getElementById('btn-huf').className = 'gr-seg-btn px-2.5 py-1 font-code ' + (state.currency === 'HUF' ? 'gr-seg-on' : '');
+      document.getElementById('btn-eur').className = 'gr-seg-btn px-2.5 py-1 font-code ' + (state.currency === 'EUR' ? 'gr-seg-on' : '');
     }
 
     function renderCategoryStrip(metrics) {
@@ -1720,10 +1824,10 @@
           const active = state.category === c.id;
           return `
             <button type="button" onclick="selectCategory('${c.id}')"
-              class="px-3.5 py-1.5 rounded-full text-[13px] whitespace-nowrap transition shrink-0 ${
+              class="px-3.5 py-1.5 rounded-[8px] text-[12.5px] whitespace-nowrap transition shrink-0 ${
                 active
-                  ? 'bg-[#34D399] text-[#042416] font-semibold shadow-sm'
-                  : 'bg-[#0E241C] text-[#CFE3D8] hover:bg-[#133025] hover:text-[#FFFFFF] font-medium border border-white/[0.09]'
+                  ? 'bg-[#183A2C] text-[#FCFBF8] font-semibold shadow-sm'
+                  : 'bg-[#FCFBF8] text-[#48564E] hover:text-[#17231D] hover:border-[#183A2C]/40 font-medium border border-[#17231D]/[0.12]'
               }">${c.label}</button>`;
         }).join('');
     }
@@ -1751,9 +1855,9 @@
       const topBrands = Object.entries(brandCounts).sort((a, b) => b[1] - a[1]);
 
       document.getElementById('filter-sheet-body').innerHTML = `
-        <div class="bg-[#112920] rounded-[20px] p-4 border border-white/[0.08] space-y-3.5">
+        <div class="bg-[#FCFBF8] rounded-[12px] p-4 border border-[#17231D]/[0.11] space-y-3.5">
           <div class="space-y-1.5">
-            <div class="text-[11px] font-semibold uppercase tracking-[0.06em] text-[#8FB1A0]">Megjelenítés</div>
+            <div class="font-code text-[10px] font-medium uppercase tracking-[0.11em] text-[#6C7770]">Megjelenítés</div>
             <div class="gr-seg w-full grid grid-cols-3 text-xs text-center">
               ${[['ALL', 'Összes'], ['CROSS', 'HU + SK'], ['MULTI', 'Több bolt']].map(([val, lbl]) => `
                 <button type="button" onclick="setScope('${val}'); renderFilterSheet(getMetrics());"
@@ -1763,7 +1867,7 @@
           </div>
 
           <div class="space-y-1.5">
-            <div class="text-[11px] font-semibold uppercase tracking-[0.06em] text-[#8FB1A0]">Ország</div>
+            <div class="font-code text-[10px] font-medium uppercase tracking-[0.11em] text-[#6C7770]">Ország</div>
             <div class="gr-seg w-full grid grid-cols-3 text-xs text-center">
               ${[['ALL', 'HU + SK'], ['HU', 'Csak HU'], ['SK', 'Csak SK']].map(([val, lbl]) => `
                 <button type="button" onclick="state.country='${val}'; state.page=1; renderAll();"
@@ -1773,11 +1877,11 @@
           </div>
         </div>
 
-        <div class="bg-[#112920] rounded-[20px] p-4 border border-white/[0.08] space-y-4">
+        <div class="bg-[#FCFBF8] rounded-[12px] p-4 border border-[#17231D]/[0.11] space-y-4">
           <div class="space-y-1.5">
-            <div class="text-[11px] font-semibold uppercase tracking-[0.06em] text-[#8FB1A0]">Márka</div>
+            <div class="font-code text-[10px] font-medium uppercase tracking-[0.11em] text-[#6C7770]">Márka</div>
             <select onchange="state.brand=this.value; state.page=1; renderAll();"
-              class="gr-field w-full px-3.5 py-2.5 rounded-2xl text-sm text-[#F4FAF6]">
+              class="gr-field w-full px-3.5 py-2.5 rounded-[9px] text-sm text-[#17231D]">
               <option value="ALL">Összes márka (${topBrands.length})</option>
               ${topBrands.map(([b, cnt]) => `<option value="${b}" ${state.brand === b ? 'selected' : ''}>${b} (${cnt})</option>`).join('')}
             </select>
@@ -1785,8 +1889,8 @@
 
           <div class="space-y-2">
             <div class="flex items-center justify-between text-xs">
-              <span class="text-[11px] font-semibold uppercase tracking-[0.06em] text-[#8FB1A0]">Maximális ár</span>
-              <span class="font-bold text-[#6EE7B7] tnum">${state.maxPriceHuf > 0 ? fmtMoney(state.maxPriceHuf) : 'Nincs korlát'}</span>
+              <span class="font-code text-[10px] font-medium uppercase tracking-[0.11em] text-[#6C7770]">Maximális ár</span>
+              <span class="font-code font-semibold text-[#183A2C] tnum">${state.maxPriceHuf > 0 ? fmtMoney(state.maxPriceHuf) : 'Nincs korlát'}</span>
             </div>
             <input type="range" min="0" max="600000" step="20000" value="${state.maxPriceHuf}"
               oninput="state.maxPriceHuf=parseInt(this.value,10); state.page=1; renderCatalog(); renderFilterSheet(getMetrics());"
@@ -1795,8 +1899,8 @@
 
           <div class="space-y-2">
             <div class="flex items-center justify-between text-xs">
-              <span class="text-[11px] font-semibold uppercase tracking-[0.06em] text-[#8FB1A0]">Garancia súlya az ár-értékben</span>
-              <span id="warranty-weight-val" class="font-bold text-[#6EE7B7] tnum">${state.warrantyWeight}%</span>
+              <span class="font-code text-[10px] font-medium uppercase tracking-[0.11em] text-[#6C7770]">Garancia súlya az ár-értékben</span>
+              <span id="warranty-weight-val" class="font-code font-semibold text-[#183A2C] tnum">${state.warrantyWeight}%</span>
             </div>
             <input id="warranty-weight-slider" type="range" min="0" max="30" step="2" value="${state.warrantyWeight}"
               oninput="setWarrantyWeight(this.value)"
@@ -1804,19 +1908,19 @@
           </div>
 
           <div class="space-y-2">
-            <div class="text-[11px] font-semibold uppercase tracking-[0.06em] text-[#8FB1A0]">Energiaosztály</div>
+            <div class="font-code text-[10px] font-medium uppercase tracking-[0.11em] text-[#6C7770]">Energiaosztály</div>
             <div class="flex flex-wrap gap-1.5 text-xs">
               ${[['ALL', 'Mind'], ['A', 'A / A+++'], ['B', 'B'], ['C', 'C'], ['D', 'D–G']].map(([val, lbl]) => `
                 <button type="button" onclick="state.energy='${val}'; state.page=1; renderAll();"
-                  class="px-3 py-1.5 rounded-full transition ${state.energy === val ? 'bg-[#34D399] text-[#042416] font-semibold' : 'bg-[#081812] text-[#CFE3D8] border border-white/[0.08] hover:bg-[#183C2E] hover:text-[#FFFFFF]'}">${lbl}</button>
+                  class="px-3 py-1.5 rounded-[7px] transition ${state.energy === val ? 'bg-[#183A2C] text-[#FCFBF8] font-semibold' : 'bg-[#F4EFE6] text-[#48564E] border border-[#17231D]/[0.1] hover:border-[#183A2C]/40 hover:text-[#17231D]'}">${lbl}</button>
               `).join('')}
             </div>
           </div>
         </div>
 
-        <div class="bg-[#112920] rounded-[20px] p-4 border border-white/[0.08] space-y-4">
+        <div class="bg-[#FCFBF8] rounded-[12px] p-4 border border-[#17231D]/[0.11] space-y-4">
           <div class="space-y-1.5">
-            <div class="text-[11px] font-semibold uppercase tracking-[0.06em] text-[#8FB1A0]">Átvételi mód / Szállítás</div>
+            <div class="font-code text-[10px] font-medium uppercase tracking-[0.11em] text-[#6C7770]">Átvételi mód / Szállítás</div>
             <div class="gr-seg w-full grid grid-cols-3 text-[11px] text-center">
               ${Object.entries(DELIVERY_MODES).map(([k, d]) => `
                 <button type="button" onclick="setDeliveryMode('${k}')"
@@ -1827,15 +1931,15 @@
 
           <div class="space-y-2">
             <div class="flex items-center justify-between text-xs">
-              <span class="text-[11px] font-semibold uppercase tracking-[0.06em] text-[#8FB1A0]">EUR árfolyam-profil</span>
-              <span id="fx-filter-eff" class="font-bold text-[#6EE7B7] tnum">Effektív: ${fmtFxRate(state.fxRate)} Ft</span>
+              <span class="font-code text-[10px] font-medium uppercase tracking-[0.11em] text-[#6C7770]">EUR árfolyam-profil</span>
+              <span id="fx-filter-eff" class="font-code font-semibold text-[#183A2C] tnum">Effektív: ${fmtFxRate(state.fxRate)} Ft</span>
             </div>
             <div class="flex items-center gap-2">
-              <label class="gr-field inline-flex items-center gap-1 px-2.5 py-1.5 rounded-full text-xs shrink-0">
-                <span class="text-[#A7C4B5]">1 € =</span>
+              <label class="gr-field inline-flex items-center gap-1 px-2.5 py-1.5 rounded-[8px] text-xs shrink-0">
+                <span class="font-code text-[#6C7770]">1 € =</span>
                 <input id="fx-filter-input" type="number" step="0.1" min="250" max="550" value="${state.baseFxRate}" oninput="setFxCustom(this.value)"
-                  class="w-14 text-right font-bold text-[#F4FAF6] bg-transparent focus:outline-none tnum" />
-                <span class="text-[#A7C4B5]">Ft</span>
+                  class="w-[62px] text-right font-code font-semibold text-[#17231D] bg-transparent focus:outline-none tnum" />
+                <span class="font-code text-[#6C7770]">Ft</span>
               </label>
               <div class="gr-seg flex-1 grid grid-cols-2 text-[11px] text-center">
                 <button type="button" onclick="setFxMode('revolut')"
@@ -1847,18 +1951,18 @@
           </div>
         </div>
 
-        <div class="bg-[#112920] rounded-[20px] divide-y divide-white/[0.07] border border-white/[0.08]">
+        <div class="bg-[#FCFBF8] rounded-[12px] divide-y divide-[#17231D]/[0.1] border border-[#17231D]/[0.11]">
           <div class="px-4 py-3.5 flex items-center justify-between gap-3">
             <div>
-              <div class="text-sm font-medium text-[#F4FAF6]">Kuponok levonása</div>
-              <div class="text-xs text-[#A7C4B5]">Aktív HU &amp; SK kedvezmények</div>
+              <div class="text-sm font-semibold text-[#17231D]">Kuponok levonása</div>
+              <div class="text-xs text-[#6C7770]">Aktív HU &amp; SK kedvezmények</div>
             </div>
             <button type="button" role="switch" aria-checked="${state.applyCoupons}" onclick="toggleCouponsOn()" class="ios-switch" aria-label="Kuponok levonása"></button>
           </div>
           <div class="px-4 py-3.5 flex items-center justify-between gap-3">
             <div>
-              <div class="text-sm font-medium text-[#F4FAF6]">Pricemania &amp; Olcsóbbat</div>
-              <div class="text-xs text-[#A7C4B5]">Árösszehasonlító minimumárak</div>
+              <div class="text-sm font-semibold text-[#17231D]">Pricemania &amp; Olcsóbbat</div>
+              <div class="text-xs text-[#6C7770]">Árösszehasonlító minimumárak</div>
             </div>
             <button type="button" role="switch" aria-checked="${state.includeAggregators}" onclick="toggleAggregators()" class="ios-switch" aria-label="Pricemania és Olcsóbbat"></button>
           </div>
@@ -1900,10 +2004,10 @@
       const crossBtn = document.getElementById('pill-cross-only');
       const isCross = state.scope === 'CROSS';
       crossBtn.textContent = isCross ? `HU + SK közös (${fmtInt(crossCount)}) ✓` : `Csak HU + SK (${fmtInt(crossCount)})`;
-      crossBtn.className = 'px-3.5 py-1.5 rounded-full whitespace-nowrap transition text-xs font-semibold ' +
+      crossBtn.className = 'px-3.5 py-1.5 rounded-[9px] whitespace-nowrap transition text-xs font-semibold ' +
         (isCross
-          ? 'bg-[#34D399] text-[#042416] shadow-sm'
-          : 'bg-[#0E241C] text-[#CFE3D8] hover:bg-[#133025] hover:text-[#FFFFFF] border border-white/[0.1]');
+          ? 'bg-[#183A2C] text-[#FCFBF8] shadow-sm'
+          : 'bg-[#FCFBF8] text-[#17231D] hover:border-[#183A2C] border border-[#17231D]/[0.18]');
 
       const fCount = countActiveFilters();
       const dot = document.getElementById('filter-count-dot');
@@ -1925,10 +2029,10 @@
       if (chips.length) {
         chipsEl.classList.remove('hidden');
         chipsEl.innerHTML = chips.map(c => `
-          <button type="button" onclick="${c.fn}" class="px-2.5 py-1 rounded-full bg-[#34D399]/15 text-[#6EE7B7] border border-[#34D399]/30 font-medium inline-flex items-center gap-1.5 hover:bg-[#34D399]/25 transition">
-            <span>${c.lbl}</span><span class="opacity-70">✕</span>
+          <button type="button" onclick="${c.fn}" class="px-2.5 py-1 rounded-[7px] bg-[#E4EFE8] text-[#183A2C] border border-[#183A2C]/20 font-medium inline-flex items-center gap-1.5 hover:bg-[#D6E7DD] transition">
+            <span>${c.lbl}</span><span class="opacity-65">✕</span>
           </button>`).join('') +
-          `<button type="button" onclick="resetFilters()" class="text-[#A7C4B5] hover:text-[#F4FAF6] px-2 py-1 font-medium transition">Törlés</button>`;
+          `<button type="button" onclick="resetFilters()" class="text-[#6C7770] hover:text-[#17231D] px-2 py-1 font-medium transition">Szűrők törlése</button>`;
       } else {
         chipsEl.classList.add('hidden');
         chipsEl.innerHTML = '';
@@ -1948,7 +2052,7 @@
       });
 
       document.getElementById('catalog-heading').textContent = CAT_LABEL[state.category] || 'Háztartási gépek';
-      document.getElementById('catalog-sub').textContent = `${fmtInt(filtered.length)} gép · HU & SK`;
+      document.getElementById('catalog-sub').textContent = `${fmtInt(filtered.length)} gép`;
       document.getElementById('catalog-count').textContent = `${fmtInt(filtered.length)} találat · ${DELIVERY_MODES[state.deliveryMode].short} · 1 € = ${fmtFxRate(state.fxRate)} Ft`;
 
       const applyBtn = document.getElementById('btn-apply-filters');
@@ -1958,11 +2062,12 @@
       const pagerEl = document.getElementById('catalog-pager');
 
       if (!filtered.length) {
+        listEl.className = 'block';
         listEl.innerHTML = `
-          <div class="gr-card rounded-[22px] py-14 px-6 text-center space-y-3">
-            <div class="text-base font-bold text-[#F4FAF6]">Nincs találat</div>
-            <p class="text-sm text-[#A7C4B5]">Próbálj más keresőszót vagy töröld a szűrőket.</p>
-            <button type="button" onclick="resetFilters()" class="btn-ink px-5 py-2 text-xs font-semibold">Összes gép mutatása</button>
+          <div class="gr-card rounded-[14px] py-16 px-6 text-center space-y-3">
+            <div class="font-editorial text-xl font-medium text-[#17231D]">Nincs találat</div>
+            <p class="text-sm text-[#48564E]">Próbálj más keresőszót vagy töröld az aktív szűrőket.</p>
+            <button type="button" onclick="resetFilters()" class="btn-ink px-5 py-2.5 text-xs">Összes gép mutatása</button>
           </div>`;
         pagerEl.innerHTML = '';
         return;
@@ -1973,20 +2078,90 @@
       const start = (state.page - 1) * state.pageSize;
       const slice = filtered.slice(start, start + state.pageSize);
 
-      listEl.innerHTML = slice.map((m, idx) => renderProductRow(m, idx < 6 ? 'eager' : 'lazy')).join('');
+      if (state.layoutMode === 'list') {
+        listEl.className = 'gr-card rounded-[14px] divide-y divide-[#17231D]/[0.1] overflow-hidden';
+        listEl.innerHTML = slice.map((m, idx) => renderProductRow(m, idx < 8 ? 'eager' : 'lazy')).join('');
+      } else {
+        listEl.className = 'grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-5';
+        listEl.innerHTML = slice.map((m, idx) => renderProductCard(m, idx < 6 ? 'eager' : 'lazy')).join('');
+      }
 
       pagerEl.innerHTML = `
-        <span class="text-[#A7C4B5] tnum">${fmtInt(start + 1)}–${fmtInt(Math.min(start + state.pageSize, filtered.length))} / ${fmtInt(filtered.length)}</span>
+        <span class="font-code text-[#6C7770] tnum">${fmtInt(start + 1)}–${fmtInt(Math.min(start + state.pageSize, filtered.length))} / ${fmtInt(filtered.length)}</span>
         <div class="flex items-center gap-2">
           <button type="button" onclick="goPage(${state.page - 1})" ${state.page <= 1 ? 'disabled' : ''}
-            class="btn-white px-3.5 py-1.5 font-semibold disabled:opacity-35">‹ Előző</button>
-          <span class="font-semibold text-[#F4FAF6] tnum px-1.5">${state.page} / ${totalPages}</span>
+            class="btn-white px-3.5 py-1.5 font-semibold disabled:opacity-35">← Előző</button>
+          <span class="font-code font-semibold text-[#17231D] tnum px-2">${state.page} / ${totalPages}</span>
           <button type="button" onclick="goPage(${state.page + 1})" ${state.page >= totalPages ? 'disabled' : ''}
-            class="btn-white px-3.5 py-1.5 font-semibold disabled:opacity-35">Következő ›</button>
+            class="btn-white px-3.5 py-1.5 font-semibold disabled:opacity-35">Következő →</button>
         </div>`;
     }
 
-    // High-contrast Apple 3-zone row with Studio White Thumbnail + Clear Hierarchy + Warranty Badges
+    // DEFAULT VIEW: 3-Column Scandinavian Editorial Gallery Card
+    function renderProductCard(m, imgLoading = 'lazy') {
+      const p = m.p;
+      const eff = state.country === 'HU' ? m.bestHu : (state.country === 'SK' ? m.bestSk : m.best);
+      const storeClean = shortStoreName(eff.store.name);
+
+      const eyebrowParts = [p.b];
+      if (p.e) eyebrowParts.push(`Energia ${p.e}`);
+      eyebrowParts.push(`${m.offers.length} üzlet`);
+
+      const specSub = (p.sp && p.sp.length) ? p.sp.slice(0, 2).join(' · ') : (CAT_LABEL[p.c] || '');
+
+      let ribbon = '';
+      if (m.isCross && Math.abs(m.crossDiffHuf) >= 3000) {
+        const isSkCheaper = m.crossDiffHuf > 0;
+        const who = isSkCheaper ? 'SK' : 'HU';
+        const ribbonCls = isSkCheaper ? 'bg-[#B84D27] text-[#FCFBF8]' : 'bg-[#183A2C] text-[#FCFBF8]';
+        ribbon = `<span class="px-2 py-0.5 rounded-[6px] ${ribbonCls} font-code text-[10.5px] font-semibold tnum shadow-sm whitespace-nowrap">${who} −${fmtMoney(Math.abs(m.crossDiffHuf))}</span>`;
+      } else if (eff.discHuf >= 1500) {
+        ribbon = `<span class="px-2 py-0.5 rounded-[6px] bg-[#183A2C] text-[#FCFBF8] font-code text-[10.5px] font-semibold tnum shadow-sm whitespace-nowrap">−${fmtMoney(eff.discHuf)}</span>`;
+      }
+
+      const warBadge = renderWarrantyBadge(eff.warranty, true);
+      const warnBadge = (state.country !== 'HU' && m.skCheaperShorterWarranty)
+        ? renderWarrantyWarnBadge(m.skWarrantyWarnText, m.skWarrantyPenalty, true)
+        : '';
+
+      return `
+        <article onclick="openDetail('${p.id}')"
+          class="group gr-card gr-card-grid rounded-[14px] overflow-hidden flex flex-col cursor-pointer min-w-0">
+          <!-- Seamless Studio Photograph Plate -->
+          <div class="relative aspect-[16/11] bg-white border-b border-[#17231D]/[0.09] overflow-hidden">
+            ${makeThumb(p, 'w-full h-full', imgLoading)}
+            <div class="absolute top-3 left-3 right-3 flex items-start justify-between gap-2 pointer-events-none">
+              <span class="px-2 py-0.5 rounded-[6px] bg-[#FCFBF8]/92 backdrop-blur-sm border border-[#17231D]/[0.12] font-code text-[10px] font-semibold text-[#183A2C] tnum whitespace-nowrap">Ár-érték ${m.valueScore}</span>
+              ${ribbon}
+            </div>
+          </div>
+
+          <!-- Editorial Body & Price Ledger -->
+          <div class="p-4 flex-1 flex flex-col justify-between gap-3.5">
+            <div class="space-y-1.5">
+              <div class="font-code text-[10px] font-medium uppercase tracking-[0.08em] text-[#6C7770] truncate">${eyebrowParts.join(' · ')}</div>
+              <h2 class="text-[15px] font-semibold text-[#17231D] group-hover:text-[#183A2C] tracking-[-0.01em] leading-[1.35] line-clamp-2 transition-colors">${p.n}</h2>
+              ${specSub ? `<div class="text-[12px] text-[#6C7770] truncate">${specSub}</div>` : ''}
+            </div>
+
+            <div class="pt-3 border-t border-[#17231D]/[0.09] space-y-2">
+              <div class="flex items-baseline justify-between gap-2">
+                <div class="font-editorial text-[22px] font-medium text-[#17231D] tracking-[-0.02em] tnum leading-none">${fmtMoney(eff.finalHuf)}</div>
+                <span class="font-code text-[10.5px] text-[#6C7770] truncate max-w-[130px]">${eff.store.country} · ${storeClean}</span>
+              </div>
+              <div class="flex items-center justify-between gap-1.5">
+                <div class="flex items-center gap-1.5 flex-wrap min-w-0">
+                  ${warBadge}
+                  ${warnBadge}
+                </div>
+                <span class="font-code text-xs text-[#8A928B] group-hover:text-[#B84D27] group-hover:translate-x-0.5 transition shrink-0">→</span>
+              </div>
+            </div>
+          </div>
+        </article>`;
+    }
+
+    // SWITCHABLE VIEW: Compact Architectural Comparison Ledger Row
     function renderProductRow(m, imgLoading = 'lazy') {
       const p = m.p;
       const eff = state.country === 'HU' ? m.bestHu : (state.country === 'SK' ? m.bestSk : m.best);
@@ -1997,12 +2172,16 @@
       if (p.sp && p.sp[0]) meta.push(p.sp[0]);
       meta.push(`${m.offers.length} üzlet`);
 
-      let rightSub = `<span class="text-[11px] text-[#A7C4B5] truncate max-w-[126px] block">${storeClean}</span>`;
+      let rightSub = `<span class="font-code text-[10.5px] text-[#6C7770] truncate max-w-[136px] block">${eff.store.country} · ${storeClean}</span>`;
       if (m.isCross && Math.abs(m.crossDiffHuf) >= 3000) {
-        const who = m.crossDiffHuf > 0 ? 'SK' : 'HU';
-        rightSub = `<span class="inline-block px-2 py-0.5 rounded-full bg-[#34D399]/18 text-[#6EE7B7] border border-[#34D399]/32 text-[11px] font-semibold tnum whitespace-nowrap">${who} -${fmtMoney(Math.abs(m.crossDiffHuf))}</span>`;
+        const isSkCheaper = m.crossDiffHuf > 0;
+        const who = isSkCheaper ? 'SK' : 'HU';
+        const pillCls = isSkCheaper
+          ? 'bg-[#F8EAE2] text-[#8E3516] border border-[#B84D27]/25'
+          : 'bg-[#E4EFE8] text-[#183A2C] border border-[#183A2C]/20';
+        rightSub = `<span class="inline-block px-2 py-0.5 rounded-[6px] ${pillCls} font-code text-[10.5px] font-semibold tnum whitespace-nowrap">${who} −${fmtMoney(Math.abs(m.crossDiffHuf))}</span>`;
       } else if (eff.discHuf >= 1500) {
-        rightSub = `<span class="inline-block px-2 py-0.5 rounded-full bg-[#34D399]/18 text-[#6EE7B7] border border-[#34D399]/32 text-[11px] font-semibold tnum whitespace-nowrap">-${fmtMoney(eff.discHuf)}</span>`;
+        rightSub = `<span class="inline-block px-2 py-0.5 rounded-[6px] bg-[#E4EFE8] text-[#183A2C] border border-[#183A2C]/20 font-code text-[10.5px] font-semibold tnum whitespace-nowrap">−${fmtMoney(eff.discHuf)}</span>`;
       }
 
       const warBadge = renderWarrantyBadge(eff.warranty, true);
@@ -2012,27 +2191,25 @@
 
       return `
         <article onclick="openDetail('${p.id}')"
-          class="group gr-card gr-card-row rounded-[20px] px-3.5 py-3 sm:px-4 sm:py-3.5 flex items-center gap-3.5 sm:gap-4 cursor-pointer min-w-0">
-          ${makeThumb(p, 'w-[60px] h-[60px] sm:w-[70px] sm:h-[70px] rounded-[15px]', imgLoading)}
+          class="group gr-card-row px-4 py-3.5 flex items-center gap-3.5 sm:gap-4 cursor-pointer min-w-0">
+          ${makeThumb(p, 'w-[54px] h-[54px] sm:w-[62px] sm:h-[62px] rounded-[9px] border border-[#17231D]/[0.1] gr-thumb-compact', imgLoading)}
 
           <div class="min-w-0 flex-1 space-y-1">
-            <h2 class="text-[14px] sm:text-[15.5px] font-semibold text-[#F4FAF6] tracking-[-0.01em] leading-snug line-clamp-2 sm:truncate">${p.n}</h2>
-            <div class="text-[12px] text-[#A7C4B5] truncate">${meta.join(' · ')}</div>
+            <h2 class="text-[14px] sm:text-[15px] font-semibold text-[#17231D] group-hover:text-[#183A2C] tracking-[-0.01em] leading-snug line-clamp-2 sm:truncate transition-colors">${p.n}</h2>
+            <div class="text-[12px] text-[#6C7770] truncate">${meta.join(' · ')}</div>
             <div class="flex items-center gap-1.5 flex-wrap pt-0.5">
-              <span class="px-2 py-0.5 rounded-full bg-white/[0.07] border border-white/[0.1] text-[#D2E5DA] text-[10px] font-semibold tnum whitespace-nowrap">Ár-érték ${m.valueScore}</span>
+              <span class="px-1.5 py-0.5 rounded-[6px] bg-[#F4EFE6] border border-[#17231D]/[0.1] font-code text-[10px] font-semibold text-[#183A2C] tnum whitespace-nowrap">Ár-érték ${m.valueScore}</span>
               ${warBadge}
               ${warnBadge}
             </div>
           </div>
 
-          <div class="text-right shrink-0 space-y-1.5 pl-1">
-            <div class="text-[16px] sm:text-[18px] font-bold text-[#FFFFFF] tracking-[-0.02em] tnum leading-none">${fmtMoney(eff.finalHuf)}</div>
+          <div class="text-right shrink-0 space-y-1 pl-2">
+            <div class="font-editorial text-[18px] sm:text-[20px] font-medium text-[#17231D] tracking-[-0.02em] tnum leading-none">${fmtMoney(eff.finalHuf)}</div>
             <div class="flex justify-end">${rightSub}</div>
           </div>
 
-          <svg class="hidden sm:block w-4 h-4 text-[#6E9280] group-hover:text-[#6EE7B7] transition shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round">
-            <path d="m9 6 6 6-6 6"/>
-          </svg>
+          <span class="hidden sm:block font-code text-xs text-[#8A928B] group-hover:text-[#B84D27] group-hover:translate-x-0.5 transition shrink-0">→</span>
         </article>`;
     }
 
@@ -2074,37 +2251,46 @@
 
       wrap.innerHTML = `
         <div class="flex items-center justify-between gap-3">
-          <button type="button" onclick="setView('catalog')" class="btn-mint px-3.5 py-1.5 text-xs font-semibold inline-flex items-center gap-1">
-            <span>‹</span><span>Vissza</span>
+          <button type="button" onclick="setView('catalog')" class="btn-white px-3.5 py-2 text-xs font-semibold inline-flex items-center gap-1.5">
+            <span class="font-code">←</span><span>Vissza a katalógushoz</span>
           </button>
           <button type="button" onclick="toggleCompare('${p.id}')"
-            class="px-3.5 py-1.5 rounded-full text-xs font-semibold transition ${inCompare ? 'bg-[#34D399] text-[#042416]' : 'btn-white'}">
+            class="px-4 py-2 rounded-[9px] text-xs font-semibold transition ${inCompare ? 'bg-[#183A2C] text-[#FCFBF8]' : 'btn-white'}">
             ${inCompare ? 'Összevetésben ✓' : '+ Összevetés'}
           </button>
         </div>
 
-        <!-- Elevated Dark-Emerald Hero WITH Crisp White Studio Photo -->
-        <div class="gr-hero-mint rounded-[26px] p-5 sm:p-7 space-y-5">
-          <div class="flex flex-col sm:flex-row items-start gap-5">
-            ${makeThumb(p, 'w-28 h-28 sm:w-36 sm:h-36 rounded-[20px] shadow-md', 'eager')}
-            <div class="min-w-0 flex-1 space-y-2">
-              <div class="flex items-center gap-2 flex-wrap">
-                <span class="px-2.5 py-0.5 rounded-full bg-[#34D399] text-[#042416] text-[11px] font-bold tnum">Ár-érték ${m.valueScore}/100</span>
+        <!-- Scandinavian Editorial Monograph Hero Spread -->
+        <div class="gr-hero-mint rounded-[14px] p-5 sm:p-7">
+          <div class="grid grid-cols-1 sm:grid-cols-12 gap-6 sm:gap-8 items-center">
+            <div class="sm:col-span-5">
+              ${makeThumb(p, 'w-full aspect-square max-h-[260px] sm:max-h-[310px] rounded-[12px] border border-[#17231D]/[0.1]', 'eager')}
+            </div>
+
+            <div class="sm:col-span-7 min-w-0 space-y-3.5">
+              <div class="font-code text-[10.5px] uppercase tracking-[0.12em] text-[#6C7770] truncate">
+                ${CAT_LABEL[p.c] || p.c} · ${p.b} · ${p.m}
+              </div>
+
+              <h1 class="font-editorial text-[26px] sm:text-[32px] font-medium tracking-[-0.025em] text-[#17231D] leading-[1.14]">${p.n}</h1>
+
+              <div class="flex items-center gap-1.5 flex-wrap">
+                <span class="px-2 py-0.5 rounded-[6px] bg-[#183A2C] text-[#FCFBF8] font-code text-[10.5px] font-semibold tnum">Ár-érték ${m.valueScore}/100</span>
                 ${renderWarrantyBadge(best.warranty)}
                 ${m.skCheaperShorterWarranty ? renderWarrantyWarnBadge(m.skWarrantyWarnText, m.skWarrantyPenalty) : ''}
-                ${m.rrpDropPct >= 5 ? `<span class="px-2.5 py-0.5 rounded-full bg-[#F4FAF6] text-[#071510] text-[11px] font-bold tnum">-${m.rrpDropPct}%</span>` : ''}
+                ${m.rrpDropPct >= 5 ? `<span class="px-2 py-0.5 rounded-[6px] bg-[#B84D27] text-[#FCFBF8] font-code text-[10.5px] font-semibold tnum">−${m.rrpDropPct}%</span>` : ''}
               </div>
-              <h1 class="text-xl sm:text-[26px] font-bold tracking-[-0.025em] text-[#F4FAF6] leading-tight">${p.n}</h1>
-              <p class="text-xs text-[#A7C4B5]">${specLine}</p>
 
-              <div class="pt-3 flex flex-col sm:flex-row sm:items-end justify-between gap-3">
-                <div>
-                  <div class="text-[11px] font-bold uppercase tracking-wider text-[#6EE7B7]">Hol éri meg leginkább?</div>
-                  <div class="text-3xl font-bold tracking-[-0.03em] text-[#FFFFFF] tnum leading-tight">${fmtMoney(best.finalHuf)}</div>
-                  <p class="text-xs sm:text-[13px] text-[#D2E5DA] mt-1 leading-relaxed">${headlineVerdict}</p>
+              <p class="text-[12.5px] text-[#6C7770] leading-relaxed">${specLine}</p>
+
+              <div class="pt-4 border-t border-[#17231D]/[0.11] flex flex-col sm:flex-row sm:items-end justify-between gap-4">
+                <div class="space-y-1">
+                  <div class="font-code text-[10px] font-semibold uppercase tracking-[0.13em] text-[#B84D27]">Legkedvezőbb ajánlat</div>
+                  <div class="font-editorial text-[34px] sm:text-[38px] font-medium tracking-[-0.03em] text-[#17231D] tnum leading-none">${fmtMoney(best.finalHuf)}</div>
+                  <p class="text-[13px] text-[#48564E] pt-1 leading-relaxed">${headlineVerdict}</p>
                 </div>
                 <a href="${best.u}" target="_blank" rel="noopener noreferrer"
-                  class="btn-ink px-5 py-2.5 text-xs sm:text-sm font-semibold inline-flex items-center justify-center gap-1.5 shrink-0">
+                  class="btn-ink px-5 py-2.5 text-xs sm:text-sm inline-flex items-center justify-center gap-2 shrink-0">
                   <span>${shortStoreName(best.store.name)}</span><span>↗</span>
                 </a>
               </div>
@@ -2112,8 +2298,8 @@
           </div>
         </div>
 
-        <!-- Compact Logistics + EUR FX Switch Strip -->
-        <div class="gr-card rounded-[20px] p-3.5 sm:px-4 flex flex-col lg:flex-row lg:items-center justify-between gap-3">
+        <!-- Inline Logistics + EUR FX Switch Strip -->
+        <div class="gr-card rounded-[14px] p-3.5 sm:px-4 flex flex-col lg:flex-row lg:items-center justify-between gap-3">
           <div class="flex items-center gap-2 flex-wrap">
             <div class="gr-seg text-xs">
               ${Object.entries(DELIVERY_MODES).map(([k, d]) => `
@@ -2122,19 +2308,19 @@
               `).join('')}
             </div>
             ${state.deliveryMode === 'sk_pickup' ? `
-              <label class="gr-field inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full text-xs">
-                <span class="text-[#A7C4B5]">SK út:</span>
+              <label class="gr-field inline-flex items-center gap-1.5 px-3 py-1.5 rounded-[9px] text-xs">
+                <span class="text-[#6C7770]">SK út:</span>
                 <input type="number" min="0" max="50000" step="500" value="${state.tripCostHuf}" onchange="setTripCost(this.value)"
-                  class="w-14 text-right font-bold text-[#F4FAF6] bg-transparent focus:outline-none tnum" />
-                <span class="text-[#A7C4B5]">Ft</span>
+                  class="w-[62px] text-right font-code font-semibold text-[#17231D] bg-transparent focus:outline-none tnum" />
+                <span class="font-code text-[#6C7770]">Ft</span>
               </label>` : ''}
           </div>
           <div class="flex items-center gap-2 flex-wrap self-start lg:self-auto">
-            <label class="gr-field inline-flex items-center gap-1 px-2.5 py-1.5 rounded-full text-xs">
-              <span class="text-[#A7C4B5]">1 € =</span>
+            <label class="gr-field inline-flex items-center gap-1 px-2.5 py-1.5 rounded-[9px] text-xs">
+              <span class="font-code text-[#6C7770]">1 € =</span>
               <input id="fx-detail-input" type="number" step="0.1" min="250" max="550" value="${state.baseFxRate}" oninput="setFxCustom(this.value)"
-                class="w-14 text-right font-bold text-[#F4FAF6] bg-transparent focus:outline-none tnum" />
-              <span class="text-[#A7C4B5]">Ft</span>
+                class="w-[62px] text-right font-code font-semibold text-[#17231D] bg-transparent focus:outline-none tnum" />
+              <span class="font-code text-[#6C7770]">Ft</span>
             </label>
             <div class="gr-seg text-[11px]">
               <button type="button" onmousedown="event.preventDefault()" onclick="setFxMode('revolut')"
@@ -2142,27 +2328,27 @@
               <button type="button" onmousedown="event.preventDefault()" onclick="setFxMode('bank')"
                 class="gr-seg-btn px-2.5 py-1.5 tnum ${state.fxMode === 'bank' ? 'gr-seg-on' : ''}">Bankkártya (+2,5%)</button>
             </div>
-            <span class="text-[11px] font-semibold text-[#6EE7B7] bg-[#34D399]/15 border border-[#34D399]/30 px-2.5 py-1 rounded-full tnum">${fmtFxRate(state.fxRate)} Ft</span>
+            <span class="font-code text-[11px] font-semibold text-[#183A2C] bg-[#E4EFE8] border border-[#183A2C]/18 px-2.5 py-1.5 rounded-[8px] tnum">${fmtFxRate(state.fxRate)} Ft</span>
           </div>
         </div>
 
-        <!-- Side-by-Side HU vs SK Cards -->
-        <div class="grid grid-cols-1 md:grid-cols-2 gap-3.5">
+        <!-- Side-by-Side HU vs SK Editorial Comparison Cards -->
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
           ${renderCountryCard('HU', m.bestHu, m.bestHu && best.store.country === 'HU', huWar, '', queryStr)}
           ${renderCountryCard('SK', m.bestSk, m.bestSk && best.store.country === 'SK', skWar, m.skCheaperShorterWarranty ? m.skWarrantyWarnText : '', queryStr, m.skWarrantyPenalty)}
         </div>
 
-        <!-- Clean Store List -->
-        <div class="gr-card rounded-[22px] overflow-hidden">
-          <div class="px-5 py-3.5 border-b border-white/[0.08] flex items-center justify-between gap-2">
+        <!-- Architectural Store Ledger -->
+        <div class="gr-card rounded-[14px] overflow-hidden">
+          <div class="px-5 py-4 bg-[#F7F3EB] border-b border-[#17231D]/[0.1] flex items-center justify-between gap-2">
             <div>
-              <h2 class="text-sm font-bold text-[#F4FAF6]">Összes üzlet (${m.offers.length})</h2>
-              <p class="text-[11px] text-[#A7C4B5]">${DELIVERY_MODES[state.deliveryMode].desc}</p>
+              <h2 class="font-editorial text-[19px] font-medium text-[#17231D] leading-tight">Összes üzlet (${m.offers.length})</h2>
+              <p class="text-[11.5px] text-[#6C7770] mt-0.5">${DELIVERY_MODES[state.deliveryMode].desc}</p>
             </div>
-            <span class="text-[11px] text-[#A7C4B5] tnum shrink-0">1 € = ${fmtFxRate(state.fxRate)} Ft</span>
+            <span class="font-code text-[11px] text-[#48564E] tnum shrink-0">1 € = ${fmtFxRate(state.fxRate)} Ft</span>
           </div>
 
-          <div class="divide-y divide-white/[0.07]">
+          <div class="divide-y divide-[#17231D]/[0.1]">
             ${m.offers.map((o, idx) => {
               const diff = o.finalHuf - best.finalHuf;
               const badgeTxt = o.store.isAggregator ? 'Árösszehasonlító' : (o.store.country === 'HU' ? `Megbízható ${o.store.trust}%` : `Overené ${o.store.trust}%`);
@@ -2172,27 +2358,27 @@
                     ? (o.isSkPickupPoint ? `Átvételi pont: +${fmtMoney(o.shipHuf)}` : `+${fmtMoney(o.shipHuf)} út`)
                     : `+${fmtMoney(o.shipHuf)}`);
               return `
-                <div class="px-5 py-3.5 flex flex-col sm:flex-row sm:items-center justify-between gap-2.5 transition ${idx === 0 ? 'bg-[#123326]/75' : 'hover:bg-white/[0.03]'}">
+                <div class="px-5 py-3.5 flex flex-col sm:flex-row sm:items-center justify-between gap-3 transition ${idx === 0 ? 'bg-[#EEF5F0] border-l-[3px] border-l-[#183A2C]' : 'hover:bg-[#F7F3EB]'}">
                   <div class="min-w-0 space-y-1">
                     <div class="flex items-center gap-2 flex-wrap">
-                      <span class="px-2 py-0.5 rounded-full text-[10px] font-bold ${o.store.country === 'SK' ? 'bg-[#34D399] text-[#042416]' : 'bg-[#34D399]/16 text-[#6EE7B7] border border-[#34D399]/30'}">${o.store.country}</span>
-                      <span class="text-[14px] font-semibold text-[#F4FAF6]">${o.store.name}</span>
+                      <span class="px-1.5 py-0.5 rounded-[5px] font-code text-[10px] font-semibold ${o.store.country === 'SK' ? 'bg-[#F8EAE2] text-[#8E3516] border border-[#B84D27]/25' : 'bg-[#E4EFE8] text-[#183A2C] border border-[#183A2C]/20'}">${o.store.country}</span>
+                      <span class="text-[14px] font-semibold text-[#17231D]">${o.store.name}</span>
                       ${renderWarrantyBadge(o.warranty, true)}
-                      ${idx === 0 ? '<span class="px-2 py-0.5 rounded-full bg-[#F4FAF6] text-[#071510] text-[10px] font-bold">LEGJOBB</span>' : ''}
+                      ${idx === 0 ? '<span class="px-2 py-0.5 rounded-[5px] bg-[#183A2C] text-[#FCFBF8] font-code text-[9.5px] font-semibold tracking-wider">LEGJOBB</span>' : ''}
                     </div>
-                    <div class="text-xs text-[#A7C4B5] flex items-center gap-1.5 flex-wrap">
+                    <div class="text-xs text-[#6C7770] flex items-center gap-1.5 flex-wrap">
                       <span>${badgeTxt}</span><span>·</span>
-                      <span class="${o.shipHuf === 0 ? 'text-[#6EE7B7] font-medium' : ''}">${shipTxt}</span>
-                      ${o.applied.length ? `<span>·</span>${o.applied.map(c => `<button type="button" onclick="copyText('${c.code}')" class="px-2 py-0.5 rounded-full bg-[#34D399]/15 text-[#6EE7B7] border border-[#34D399]/30 font-mono text-[11px] font-bold hover:bg-[#34D399]/25">${c.code} (-${fmtMoney(o.discHuf)})</button>`).join('')}` : ''}
+                      <span class="${o.shipHuf === 0 ? 'text-[#183A2C] font-semibold' : ''}">${shipTxt}</span>
+                      ${o.applied.length ? `<span>·</span>${o.applied.map(c => `<button type="button" onclick="copyText('${c.code}')" class="px-2 py-0.5 rounded-[6px] bg-[#FCFBF8] border border-[#183A2C]/25 text-[#183A2C] font-code text-[11px] font-semibold hover:bg-[#E4EFE8]">${c.code} (−${fmtMoney(o.discHuf)})</button>`).join('')}` : ''}
                     </div>
                   </div>
-                  <div class="flex items-center justify-between sm:justify-end gap-3.5 shrink-0">
+                  <div class="flex items-center justify-between sm:justify-end gap-4 shrink-0">
                     <div class="text-left sm:text-right tnum">
-                      <div class="text-[15px] font-bold text-[#FFFFFF]">${fmtMoney(o.finalHuf)}</div>
-                      <div class="text-[11px] ${idx === 0 ? 'text-[#6EE7B7] font-semibold' : 'text-[#A7C4B5]'}">${diff >= 400 ? `+${fmtMoney(diff)}` : (idx === 0 ? 'Legkedvezőbb' : fmtNative(o.baseNative, o.store.currency))}</div>
+                      <div class="font-editorial text-[19px] font-medium text-[#17231D] leading-tight">${fmtMoney(o.finalHuf)}</div>
+                      <div class="font-code text-[10.5px] ${idx === 0 ? 'text-[#183A2C] font-semibold' : 'text-[#6C7770]'}">${diff >= 400 ? `+${fmtMoney(diff)}` : (idx === 0 ? 'Legkedvezőbb' : fmtNative(o.baseNative, o.store.currency))}</div>
                     </div>
                     <a href="${o.u}" target="_blank" rel="noopener noreferrer"
-                      class="${idx === 0 ? 'btn-ink' : 'btn-mint'} px-3.5 py-1.5 text-xs font-semibold whitespace-nowrap">Megnyitás ↗</a>
+                      class="${idx === 0 ? 'btn-ink' : 'btn-white'} px-3.5 py-2 text-xs font-semibold whitespace-nowrap">Megnyitás ↗</a>
                   </div>
                 </div>`;
             }).join('')}
@@ -2200,41 +2386,41 @@
         </div>
 
         <!-- Price Range + Comparison Portals -->
-        <div class="gr-card rounded-[22px] p-5 space-y-4">
+        <div class="gr-card rounded-[14px] p-5 space-y-4">
           <div class="space-y-2.5">
             <div class="flex items-center justify-between text-xs">
-              <span class="font-bold text-[#F4FAF6]">Piaci ársáv</span>
-              <span class="text-[#A7C4B5] tnum">${fmtMoney(minP)} – ${fmtMoney(maxP)}</span>
+              <span class="font-editorial text-[16px] font-medium text-[#17231D]">Piaci ársáv</span>
+              <span class="font-code text-[11.5px] text-[#48564E] tnum">${fmtMoney(minP)} – ${fmtMoney(maxP)}</span>
             </div>
-            <div class="relative h-2 rounded-full bg-white/[0.1]">
-              <div class="absolute inset-y-0 left-0 rounded-full bg-gradient-to-r from-[#34D399] to-[#10B981]" style="width:${m.offers.length > 1 ? Math.max(14, posPct(Math.max(...allHuf))) : 100}%"></div>
-              ${m.bestSk ? `<div class="absolute top-1/2 -translate-y-1/2 -translate-x-1/2 w-3.5 h-3.5 rounded-full bg-[#F4FAF6] border-2 border-[#34D399] shadow" style="left:${posPct(m.bestSk.finalHuf)}%" title="SK"></div>` : ''}
-              ${m.bestHu ? `<div class="absolute top-1/2 -translate-y-1/2 -translate-x-1/2 w-3.5 h-3.5 rounded-full bg-[#34D399] border-2 border-[#071510] shadow" style="left:${posPct(m.bestHu.finalHuf)}%" title="HU"></div>` : ''}
+            <div class="relative h-2 rounded-full bg-[#EAE2D3]">
+              <div class="absolute inset-y-0 left-0 rounded-full bg-[#183A2C]" style="width:${m.offers.length > 1 ? Math.max(14, posPct(Math.max(...allHuf))) : 100}%"></div>
+              ${m.bestSk ? `<div class="absolute top-1/2 -translate-y-1/2 -translate-x-1/2 w-3.5 h-3.5 rounded-full bg-[#B84D27] border-2 border-[#FCFBF8] shadow" style="left:${posPct(m.bestSk.finalHuf)}%" title="SK"></div>` : ''}
+              ${m.bestHu ? `<div class="absolute top-1/2 -translate-y-1/2 -translate-x-1/2 w-3.5 h-3.5 rounded-full bg-[#183A2C] border-2 border-[#FCFBF8] shadow" style="left:${posPct(m.bestHu.finalHuf)}%" title="HU"></div>` : ''}
             </div>
-            <div class="flex items-center gap-4 text-[11px] text-[#A7C4B5]">
-              ${m.bestSk ? `<span class="inline-flex items-center gap-1.5"><span class="w-2 h-2 rounded-full bg-[#F4FAF6]"></span>SK: <strong class="text-[#F4FAF6] tnum">${fmtMoney(m.bestSk.finalHuf)}</strong></span>` : ''}
-              ${m.bestHu ? `<span class="inline-flex items-center gap-1.5"><span class="w-2 h-2 rounded-full bg-[#34D399]"></span>HU: <strong class="text-[#F4FAF6] tnum">${fmtMoney(m.bestHu.finalHuf)}</strong></span>` : ''}
+            <div class="flex items-center gap-5 font-code text-[11px] text-[#6C7770]">
+              ${m.bestSk ? `<span class="inline-flex items-center gap-1.5"><span class="w-2.5 h-2.5 rounded-full bg-[#B84D27]"></span>SK: <strong class="text-[#17231D] tnum">${fmtMoney(m.bestSk.finalHuf)}</strong></span>` : ''}
+              ${m.bestHu ? `<span class="inline-flex items-center gap-1.5"><span class="w-2.5 h-2.5 rounded-full bg-[#183A2C]"></span>HU: <strong class="text-[#17231D] tnum">${fmtMoney(m.bestHu.finalHuf)}</strong></span>` : ''}
             </div>
           </div>
 
-          <div class="grid grid-cols-2 sm:grid-cols-4 gap-2 pt-3 border-t border-white/[0.08]">
+          <div class="grid grid-cols-2 sm:grid-cols-4 gap-2.5 pt-3.5 border-t border-[#17231D]/[0.1]">
             ${AGGREGATOR_LINKS.map(a => `
               <a href="${a.url(queryStr)}" target="_blank" rel="noopener noreferrer"
-                class="rounded-2xl bg-[#081812] hover:bg-[#133025] border border-white/[0.08] px-3 py-2.5 transition flex items-center justify-between gap-2">
+                class="rounded-[10px] bg-[#F4EFE6] hover:bg-[#EAE2D3] border border-[#17231D]/[0.1] px-3 py-2.5 transition flex items-center justify-between gap-2">
                 <div class="min-w-0">
-                  <div class="text-xs font-bold text-[#F4FAF6] truncate">${a.name}</div>
-                  <div class="text-[11px] text-[#A7C4B5] truncate">${a.sub}</div>
+                  <div class="text-xs font-bold text-[#17231D] truncate">${a.name}</div>
+                  <div class="text-[11px] text-[#6C7770] truncate">${a.sub}</div>
                 </div>
-                <span class="text-xs text-[#6EE7B7] shrink-0">↗</span>
+                <span class="font-code text-xs text-[#183A2C] shrink-0">↗</span>
               </a>`).join('')}
           </div>
 
-          <details class="text-xs text-[#A7C4B5]">
-            <summary class="cursor-pointer font-medium hover:text-[#F4FAF6] select-none">További láncok (Alza, MediaMarkt, NAY, Planeo)</summary>
+          <details class="text-xs text-[#6C7770]">
+            <summary class="cursor-pointer font-medium hover:text-[#17231D] select-none">További láncok (Alza, MediaMarkt, NAY, Planeo)</summary>
             <div class="flex flex-wrap gap-2 pt-2.5">
               ${EXTRA_CHAIN_LINKS.map(es => `
-                <a href="${es.url(queryStr)}" target="_blank" rel="noopener noreferrer" class="btn-white px-3 py-1 font-medium inline-flex items-center gap-1">
-                  <span class="font-bold text-[#6EE7B7]">${es.country}</span><span>${es.name}</span><span>↗</span>
+                <a href="${es.url(queryStr)}" target="_blank" rel="noopener noreferrer" class="btn-white px-3 py-1.5 font-medium inline-flex items-center gap-1.5">
+                  <span class="font-code font-bold text-[#B84D27]">${es.country}</span><span>${es.name}</span><span>↗</span>
                 </a>`).join('')}
             </div>
           </details>
@@ -2250,53 +2436,53 @@
         const fbUrl = isSk ? `https://www.heureka.sk/?h%5Bfraze%5D=${encodeURIComponent(queryStr)}` : `https://www.arukereso.hu/CategorySearch.php?st=${encodeURIComponent(queryStr)}`;
         const fbName = isSk ? 'Heureka.sk' : 'Árukereső.hu';
         return `
-          <div class="gr-card rounded-[22px] p-5 flex flex-col justify-between gap-3">
+          <div class="gr-card rounded-[14px] p-5 flex flex-col justify-between gap-3">
             <div class="space-y-1">
-              <div class="text-xs font-semibold text-[#A7C4B5]">${title}</div>
-              <div class="text-xs text-[#8FB1A0]">Nincs közvetlen találat ebben az országban.</div>
+              <div class="font-code text-[11px] uppercase tracking-[0.08em] font-semibold text-[#6C7770]">${title}</div>
+              <div class="text-xs text-[#6C7770]">Nincs közvetlen találat ebben az országban.</div>
             </div>
-            <a href="${fbUrl}" target="_blank" rel="noopener noreferrer" class="btn-mint py-2 text-xs font-semibold text-center">Ellenőrzés: ${fbName} ↗</a>
+            <a href="${fbUrl}" target="_blank" rel="noopener noreferrer" class="btn-white py-2 text-xs font-semibold text-center">Ellenőrzés: ${fbName} ↗</a>
           </div>`;
       }
 
       const shipLine = offer.shipHuf === 0
-        ? (state.deliveryMode === 'sk_pickup' && isSk ? '<span class="text-[#6EE7B7] font-medium">SK átvétel: 0 €</span>' : '<span class="text-[#6EE7B7] font-medium">Szállítás: 0 Ft</span>')
+        ? (state.deliveryMode === 'sk_pickup' && isSk ? '<span class="text-[#183A2C] font-semibold">SK átvétel: 0 €</span>' : '<span class="text-[#183A2C] font-semibold">Szállítás: 0 Ft</span>')
         : (state.deliveryMode === 'sk_pickup' && isSk
             ? (offer.isSkPickupPoint ? `Átvételi pont: +${fmtMoney(offer.shipHuf)}` : `Útiköltség: +${fmtMoney(offer.shipHuf)}`)
             : `Szállítás: +${fmtMoney(offer.shipHuf)}`);
 
       return `
-        <div class="${isWinner ? 'gr-hero-mint' : 'gr-card'} rounded-[22px] p-5 flex flex-col justify-between gap-3.5">
+        <div class="${isWinner ? 'gr-hero-mint' : 'gr-card'} rounded-[14px] p-5 flex flex-col justify-between gap-4">
           <div class="space-y-2.5">
             <div class="flex items-center justify-between gap-2 flex-wrap">
-              <span class="text-xs font-bold ${isWinner ? 'text-[#6EE7B7]' : 'text-[#A7C4B5]'}">${title}</span>
+              <span class="font-code text-[10.5px] uppercase tracking-[0.09em] font-semibold ${isWinner ? 'text-[#183A2C]' : 'text-[#6C7770]'}">${title}</span>
               <div class="flex items-center gap-1.5">
                 ${warnText ? renderWarrantyWarnBadge(warnText, warnPenalty) : ''}
-                ${isWinner ? '<span class="px-2 py-0.5 rounded-full bg-[#34D399] text-[#042416] text-[10px] font-bold">Olcsóbb</span>' : ''}
+                ${isWinner ? '<span class="px-2 py-0.5 rounded-[5px] bg-[#183A2C] text-[#FCFBF8] font-code text-[10px] font-semibold">Olcsóbb</span>' : ''}
               </div>
             </div>
             <div class="flex items-baseline justify-between gap-2">
-              <div class="text-2xl font-bold tracking-[-0.025em] text-[#FFFFFF] tnum">${fmtMoney(offer.finalHuf)}</div>
-              ${isSk ? `<span class="text-xs font-semibold text-[#A7C4B5] tnum">${fmtNative(offer.finalNative, 'EUR')}</span>` : ''}
+              <div class="font-editorial text-[28px] font-medium tracking-[-0.025em] text-[#17231D] tnum leading-none">${fmtMoney(offer.finalHuf)}</div>
+              ${isSk ? `<span class="font-code text-xs font-semibold text-[#6C7770] tnum">${fmtNative(offer.finalNative, 'EUR')}</span>` : ''}
             </div>
-            <div class="text-xs text-[#CFE3D8] space-y-0.5">
-              <div class="font-semibold text-[#F4FAF6]">${offer.store.name} · ${offer.store.trust}%</div>
-              <div class="text-[#A7C4B5] tnum">
+            <div class="text-xs text-[#48564E] space-y-0.5">
+              <div class="font-semibold text-[#17231D]">${offer.store.name} · ${offer.store.trust}%</div>
+              <div class="text-[#6C7770] tnum">
                 Alapár: ${fmtNative(offer.baseNative, offer.store.currency)}
-                ${offer.discHuf > 0 ? ` · <span class="text-[#6EE7B7] font-semibold">-${fmtMoney(offer.discHuf)}</span>` : ''}
+                ${offer.discHuf > 0 ? ` · <span class="text-[#B84D27] font-semibold">−${fmtMoney(offer.discHuf)}</span>` : ''}
                 · ${shipLine}
               </div>
             </div>
-            <div class="pt-2.5 border-t border-white/[0.09] text-xs space-y-1">
+            <div class="pt-3 border-t border-[#17231D]/[0.1] text-xs space-y-1">
               <div class="flex items-center gap-1.5 flex-wrap">
                 ${renderWarrantyBadge(warObj)}
               </div>
-              <div class="font-medium text-[#F4FAF6]">${warObj.label}</div>
-              ${warObj.serviceNote ? `<div class="text-[#A7C4B5]">${warObj.serviceNote}</div>` : ''}
+              <div class="font-medium text-[#17231D]">${warObj.label}</div>
+              ${warObj.serviceNote ? `<div class="text-[#6C7770]">${warObj.serviceNote}</div>` : ''}
             </div>
           </div>
           <div class="flex items-center gap-2">
-            ${offer.applied.length ? `<button type="button" onclick="copyText('${offer.applied[0].code}')" class="btn-mint px-3 py-2 font-mono text-[11px] font-bold shrink-0">${offer.applied[0].code}</button>` : ''}
+            ${offer.applied.length ? `<button type="button" onclick="copyText('${offer.applied[0].code}')" class="btn-mint px-3 py-2 font-code text-[11px] font-semibold shrink-0">${offer.applied[0].code}</button>` : ''}
             <a href="${offer.u}" target="_blank" rel="noopener noreferrer" class="${isWinner ? 'btn-ink' : 'btn-white'} flex-1 py-2 text-xs font-semibold text-center">Üzlet megnyitása ↗</a>
           </div>
         </div>`;
@@ -2321,20 +2507,20 @@
         const country = st ? st.country : (c.storeId === 'ALL_HU' ? 'HU' : 'SK');
         const storeLabel = st ? st.name : (c.storeId === 'ALL_HU' ? 'Minden magyar bolt' : 'Minden szlovák bolt');
         const curr = country === 'SK' ? 'EUR' : 'HUF';
-        const valText = c.type === 'percent' ? `-${c.value}%` : (c.type === 'shipping' ? 'Ingyen szállítás' : `-${fmtNative(c.value, curr)}`);
+        const valText = c.type === 'percent' ? `−${c.value}%` : (c.type === 'shipping' ? 'Ingyen szállítás' : `−${fmtNative(c.value, curr)}`);
 
         return `
-          <div class="px-5 py-3.5 flex items-center justify-between gap-4 transition hover:bg-white/[0.02] ${c.active ? '' : 'opacity-45'}">
+          <div class="px-5 py-4 flex items-center justify-between gap-4 transition hover:bg-[#F7F3EB] ${c.active ? '' : 'opacity-45'}">
             <div class="min-w-0 space-y-1">
               <div class="flex items-center gap-2 flex-wrap text-xs">
-                <span class="px-2 py-0.5 rounded-full text-[10px] font-bold ${country === 'SK' ? 'bg-[#34D399] text-[#042416]' : 'bg-[#34D399]/16 text-[#6EE7B7] border border-[#34D399]/30'}">${country}</span>
-                <span class="font-semibold text-[#F4FAF6]">${storeLabel}</span>
-                <span class="font-bold text-[#6EE7B7] tnum">${valText}</span>
+                <span class="px-1.5 py-0.5 rounded-[5px] font-code text-[10px] font-semibold ${country === 'SK' ? 'bg-[#F8EAE2] text-[#8E3516] border border-[#B84D27]/25' : 'bg-[#E4EFE8] text-[#183A2C] border border-[#183A2C]/20'}">${country}</span>
+                <span class="font-semibold text-[#17231D]">${storeLabel}</span>
+                <span class="font-code font-semibold text-[#B84D27] tnum">${valText}</span>
               </div>
-              <div class="text-[13px] font-medium text-[#E4F2EA]">${c.title}</div>
-              <div class="flex items-center gap-2 flex-wrap text-[11px] text-[#A7C4B5]">
-                <button type="button" onclick="copyText('${c.code}')" class="px-2.5 py-0.5 rounded-full bg-[#081812] border border-white/[0.12] hover:border-[#34D399]/50 text-[#6EE7B7] font-mono font-bold transition">${c.code}</button>
-                <span>Érvényes: ${c.expires}</span>
+              <div class="text-[13.5px] font-medium text-[#17231D]">${c.title}</div>
+              <div class="flex items-center gap-2.5 flex-wrap text-[11px] text-[#6C7770]">
+                <button type="button" onclick="copyText('${c.code}')" class="px-2.5 py-0.5 rounded-[6px] bg-[#F4EFE6] border border-[#17231D]/[0.15] hover:border-[#183A2C] text-[#183A2C] font-code font-semibold transition">${c.code}</button>
+                <span class="font-code">Érvényes: ${c.expires}</span>
               </div>
             </div>
             <button type="button" role="switch" aria-checked="${c.active}" onclick="toggleCoupon('${c.id}')" class="ios-switch" aria-label="${c.code}"></button>
@@ -2347,10 +2533,10 @@
       const items = state.compareIds.map(id => cachedById.get(id)).filter(Boolean);
       if (!items.length) {
         wrap.innerHTML = `
-          <div class="gr-card rounded-[22px] py-14 px-6 text-center space-y-3">
-            <div class="text-base font-bold text-[#F4FAF6]">Még nincs gép az összevetésben</div>
-            <p class="text-sm text-[#A7C4B5]">Nyiss meg egy készüléket, és kattints a „+ Összevetés” gombra.</p>
-            <button type="button" onclick="setView('catalog')" class="btn-ink px-5 py-2 text-xs font-semibold">Vissza a gépekhez</button>
+          <div class="gr-card rounded-[14px] py-16 px-6 text-center space-y-3">
+            <div class="font-editorial text-xl font-medium text-[#17231D]">Még nincs gép az összevetésben</div>
+            <p class="text-sm text-[#48564E]">Nyiss meg egy készüléket, és kattints a „+ Összevetés” gombra.</p>
+            <button type="button" onclick="setView('catalog')" class="btn-ink px-5 py-2.5 text-xs">Vissza a gépekhez</button>
           </div>`;
         return;
       }
@@ -2360,10 +2546,10 @@
       const minWar = Math.min(...items.map(i => i.best.warranty.years));
 
       const rows = [
-        { label: 'Ár-érték', fn: i => `<strong class="text-base text-[#FFFFFF] tnum">${i.valueScore}/100</strong>`, win: i => i.valueScore === bestVal },
-        { label: 'Legjobb ár', fn: i => `<div class="text-base font-bold text-[#FFFFFF] tnum">${fmtMoney(i.best.finalHuf)}</div><div class="text-[11px] text-[#A7C4B5]">${i.best.store.country} · ${shortStoreName(i.best.store.name)}</div>`, win: i => i.best.finalHuf === minPrice },
-        { label: 'Magyar (HU)', fn: i => i.bestHu ? `<div class="font-semibold text-[#F4FAF6] tnum">${fmtMoney(i.bestHu.finalHuf)}</div><div class="mt-1">${renderWarrantyBadge(i.bestHu.warranty, true)}</div>` : '<span class="text-[#7EA08F]">—</span>', win: () => false },
-        { label: 'Szlovák (SK)', fn: i => i.bestSk ? `<div class="font-semibold text-[#F4FAF6] tnum">${fmtMoney(i.bestSk.finalHuf)}</div><div class="mt-1">${renderWarrantyBadge(i.bestSk.warranty, true)}</div>` : '<span class="text-[#7EA08F]">—</span>', win: () => false },
+        { label: 'Ár-érték', fn: i => `<strong class="font-code text-[15px] text-[#17231D] tnum">${i.valueScore}/100</strong>`, win: i => i.valueScore === bestVal },
+        { label: 'Legjobb ár', fn: i => `<div class="font-editorial text-[20px] font-medium text-[#17231D] tnum leading-tight">${fmtMoney(i.best.finalHuf)}</div><div class="font-code text-[10.5px] text-[#6C7770] mt-0.5">${i.best.store.country} · ${shortStoreName(i.best.store.name)}</div>`, win: i => i.best.finalHuf === minPrice },
+        { label: 'Magyar (HU)', fn: i => i.bestHu ? `<div class="font-semibold text-[#17231D] tnum">${fmtMoney(i.bestHu.finalHuf)}</div><div class="mt-1">${renderWarrantyBadge(i.bestHu.warranty, true)}</div>` : '<span class="text-[#8A928B]">—</span>', win: () => false },
+        { label: 'Szlovák (SK)', fn: i => i.bestSk ? `<div class="font-semibold text-[#17231D] tnum">${fmtMoney(i.bestSk.finalHuf)}</div><div class="mt-1">${renderWarrantyBadge(i.bestSk.warranty, true)}</div>` : '<span class="text-[#8A928B]">—</span>', win: () => false },
         {
           label: 'Garancia',
           fn: i => `
@@ -2372,36 +2558,36 @@
                 ${renderWarrantyBadge(i.best.warranty)}
                 ${i.skCheaperShorterWarranty ? renderWarrantyWarnBadge(i.skWarrantyWarnText, i.skWarrantyPenalty) : ''}
               </div>
-              <div class="text-[11px] text-[#A7C4B5]">${i.best.warranty.label}</div>
+              <div class="text-[11px] text-[#6C7770]">${i.best.warranty.label}</div>
             </div>`,
           win: i => maxWar > minWar && i.best.warranty.years === maxWar
         },
-        { label: 'Energia', fn: i => `<span class="font-semibold text-[#F4FAF6]">${i.p.e || '—'}</span>`, win: () => false }
+        { label: 'Energia', fn: i => `<span class="font-code font-semibold text-[#17231D]">${i.p.e || '—'}</span>`, win: () => false }
       ];
       wrap.innerHTML = `
-        <div class="gr-card rounded-[22px] overflow-hidden">
+        <div class="gr-card rounded-[14px] overflow-hidden">
           <div class="overflow-x-auto">
-            <table class="w-full text-left border-collapse min-w-[580px]">
+            <table class="w-full text-left border-collapse min-w-[600px]">
               <thead>
-                <tr class="bg-[#081812] border-b border-white/[0.09]">
-                  <th class="p-4 text-xs font-semibold text-[#A7C4B5] w-32">Szempont</th>
+                <tr class="bg-[#F4EFE6] border-b border-[#17231D]/[0.12]">
+                  <th class="p-4 font-code text-[10.5px] uppercase tracking-[0.1em] font-semibold text-[#6C7770] w-32">Szempont</th>
                   ${items.map(i => `
                     <th class="p-4 align-top">
                       <div class="flex items-start gap-2.5">
-                        ${makeThumb(i.p, 'w-12 h-12 rounded-xl', 'eager')}
+                        ${makeThumb(i.p, 'w-12 h-12 rounded-[8px] border border-[#17231D]/[0.1] gr-thumb-compact', 'eager')}
                         <div class="min-w-0 flex-1">
-                          <button type="button" onclick="openDetail('${i.p.id}')" class="text-xs font-bold text-[#F4FAF6] hover:text-[#6EE7B7] text-left line-clamp-2 transition">${i.p.n}</button>
+                          <button type="button" onclick="openDetail('${i.p.id}')" class="text-xs font-bold text-[#17231D] hover:text-[#183A2C] text-left line-clamp-2 transition">${i.p.n}</button>
                         </div>
-                        <button type="button" onclick="toggleCompare('${i.p.id}')" class="text-xs text-[#A7C4B5] hover:text-[#FFFFFF] transition">✕</button>
+                        <button type="button" onclick="toggleCompare('${i.p.id}')" class="text-xs text-[#6C7770] hover:text-[#B84D27] transition">✕</button>
                       </div>
                     </th>`).join('')}
                 </tr>
               </thead>
-              <tbody class="divide-y divide-white/[0.07] text-sm text-[#F4FAF6]">
+              <tbody class="divide-y divide-[#17231D]/[0.1] text-sm text-[#17231D]">
                 ${rows.map(r => `
                   <tr>
-                    <td class="p-3.5 text-xs font-semibold text-[#A7C4B5] bg-[#0A1C15]">${r.label}</td>
-                    ${items.map(i => `<td class="p-3.5 ${items.length > 1 && r.win(i) ? 'bg-[#34D399]/14' : ''}">${r.fn(i)}</td>`).join('')}
+                    <td class="p-3.5 font-code text-[11px] font-semibold text-[#48564E] bg-[#F7F3EB]">${r.label}</td>
+                    ${items.map(i => `<td class="p-3.5 ${items.length > 1 && r.win(i) ? 'bg-[#E4EFE8]/75' : ''}">${r.fn(i)}</td>`).join('')}
                   </tr>`).join('')}
               </tbody>
             </table>
@@ -2414,14 +2600,14 @@
       const counts = {};
       for (const p of state.products) for (const o of p.o) counts[o.s] = (counts[o.s] || 0) + 1;
       document.getElementById('stores-list').innerHTML = state.stores.map(s => `
-        <div class="px-5 py-3.5 flex items-center justify-between gap-4 transition hover:bg-white/[0.02] ${s.enabled ? '' : 'opacity-45'}">
+        <div class="px-5 py-4 flex items-center justify-between gap-4 transition hover:bg-[#F7F3EB] ${s.enabled ? '' : 'opacity-45'}">
           <div class="min-w-0 space-y-0.5">
             <div class="flex items-center gap-2 flex-wrap">
-              <span class="px-2 py-0.5 rounded-full text-[10px] font-bold ${s.country === 'SK' ? 'bg-[#34D399] text-[#042416]' : 'bg-[#34D399]/16 text-[#6EE7B7] border border-[#34D399]/30'}">${s.country}</span>
-              <a href="${s.homeUrl}" target="_blank" rel="noopener noreferrer" class="text-[14px] font-semibold text-[#F4FAF6] hover:text-[#6EE7B7] transition">${s.name} ↗</a>
-              <span class="text-xs font-semibold text-[#6EE7B7] tnum">${s.trust}%</span>
+              <span class="px-1.5 py-0.5 rounded-[5px] font-code text-[10px] font-semibold ${s.country === 'SK' ? 'bg-[#F8EAE2] text-[#8E3516] border border-[#B84D27]/25' : 'bg-[#E4EFE8] text-[#183A2C] border border-[#183A2C]/20'}">${s.country}</span>
+              <a href="${s.homeUrl}" target="_blank" rel="noopener noreferrer" class="text-[14.5px] font-semibold text-[#17231D] hover:text-[#183A2C] transition">${s.name} ↗</a>
+              <span class="font-code text-xs font-semibold text-[#183A2C] tnum">${s.trust}%</span>
             </div>
-            <div class="text-xs text-[#A7C4B5] tnum">${fmtInt(counts[s.id] || 0)} gép · ${s.vat}% ÁFA</div>
+            <div class="font-code text-[11.5px] text-[#6C7770] tnum">${fmtInt(counts[s.id] || 0)} gép · ${s.vat}% ÁFA</div>
           </div>
           <button type="button" role="switch" aria-checked="${s.enabled}" onclick="toggleStore('${s.id}')" class="ios-switch" aria-label="${s.name}"></button>
         </div>`).join('');
@@ -2434,6 +2620,7 @@
     function selectCategory(c) { state.category = c; state.brand = 'ALL'; state.page = 1; renderAll(); }
     function setScope(sc) { state.scope = sc; state.page = 1; renderCatalog(); }
     function toggleCrossOnly() { state.scope = state.scope === 'CROSS' ? 'ALL' : 'CROSS'; state.page = 1; renderCatalog(); }
+    function setLayoutMode(mode) { state.layoutMode = mode === 'list' ? 'list' : 'grid'; persistPrefs(); syncQuickControls(); renderCatalog(); }
     function setCurrency(c) { state.currency = c; persistPrefs(); renderAll(); }
     function setFxMode(mode) {
       state.fxMode = normalizeFxMode(mode);
@@ -2631,7 +2818,7 @@
     function toast(msg) {
       const box = document.getElementById('toast-box');
       if (toastTimer) clearTimeout(toastTimer);
-      box.innerHTML = `<div class="gr-toast px-4 py-2 rounded-full bg-[#F4FAF6] text-[#071510] border border-white/30 text-xs font-semibold shadow-2xl flex items-center gap-2 whitespace-nowrap"><span class="w-2 h-2 rounded-full bg-[#059669]"></span><span>${msg}</span></div>`;
+      box.innerHTML = `<div class="gr-toast px-4 py-2.5 rounded-[10px] bg-[#183A2C] text-[#FCFBF8] border border-[#FCFBF8]/15 text-xs font-medium shadow-xl flex items-center gap-2.5 whitespace-nowrap"><span class="w-1.5 h-1.5 rounded-[2px] bg-[#E27950]"></span><span>${msg}</span></div>`;
       toastTimer = setTimeout(() => { box.innerHTML = ''; }, 2100);
     }
     document.addEventListener('keydown', e => { if (e.key === 'Escape') { closeFilterSheet(); closeCouponModal(); } });
