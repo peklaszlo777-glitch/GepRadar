@@ -77,8 +77,24 @@
     ['Kärcher', ['kärcher', 'karcher']],
     ['Shark', ['shark']],
     ['Cecotec', ['cecotec']],
-    ['Braun', ['braun']]
+    ['Braun', ['braun']],
+    ['Konica Minolta', ['konica minolta', 'konica-minolta']],
+    ['Brother', ['brother']],
+    ['Canon', ['canon']],
+    ['Xerox', ['xerox']],
+    ['Kyocera', ['kyocera']],
+    ['Pantum', ['pantum']],
+    ['Lexmark', ['lexmark']],
+    ['Epson', ['epson']],
+    ['Ricoh', ['ricoh']],
+    ['OKI', ['oki']],
+    ['HP', ['hewlett-packard', 'hewlett packard', 'hp']]
   ];
+
+  const PRINTER_BRANDS = new Set([
+    'HP', 'Brother', 'Canon', 'Xerox', 'Kyocera', 'Pantum',
+    'Lexmark', 'Epson', 'OKI', 'Ricoh', 'Konica Minolta'
+  ]);
 
   const BRAND_LOOKUP = [];
   for (const [canon, aliases] of KNOWN_BRANDS) {
@@ -99,7 +115,13 @@
     'FLEX', 'SMART', 'HOME', 'CONNECT', 'CARE', 'CLEAN', 'FRESH', 'DRY', 'WASH', 'SENSE',
     '6KG', '7KG', '8KG', '9KG', '10KG', '11KG', '12KG', '45CM', '50CM', '55CM', '60CM', '70CM', '80CM', '90CM',
     '15BAR', '19BAR', '20BAR', '18V', '21V', '25V', '60L', '65L', '70L', '71L', '72L', '77L',
-    '1400RPM', '1200RPM', '1000RPM', '230V', '50HZ', '1000W', '1200W', '1400W', '1500W', '1800W', '2000W', '2200W'
+    '1400RPM', '1200RPM', '1000RPM', '230V', '50HZ', '1000W', '1200W', '1400W', '1500W', '1800W', '2000W', '2200W',
+    'A3', 'A4', 'A5', 'USB', 'USB2', 'USB3', 'LAN', 'ADF', 'MFP', 'SFP', 'PCL', 'PCL6', 'PS3',
+    'RAM', 'DPI', 'PPM', '1GB', '2GB', '4GB', '64MB', '128MB', '256MB', '512MB', '1024MB',
+    '600DPI', '1200DPI', '2400DPI', '1200X1200', '600X600', '2400X600',
+    'DUPLEX', 'MONO', 'COLOR', 'COLOUR', 'LASER', 'LASERJET', 'ISENSYS', 'ECOSYS',
+    'VERSALINK', 'WORKCENTRE', 'PHASER', 'BIZHUB', 'XPRESS', 'AIRPRINT', 'ALLINONE',
+    '1000STR', '1500STR', '2000STR', '3000STR', '5000STR'
   ]);
 
   function isValidGtinChecksum(digits) {
@@ -130,7 +152,13 @@
     if (hintBrand) {
       const hb = String(hintBrand).trim().toLowerCase();
       for (const [alias, canon] of BRAND_LOOKUP) {
-        if (hb === alias || hb.includes(alias)) return canon;
+        if (hb === alias) return canon;
+        if (alias.length <= 3) {
+          const esc = alias.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
+          if (new RegExp(`(?:^|[\\s\\-/,(])${esc}(?:$|[\\s\\-/,)])`).test(' ' + hb + ' ')) return canon;
+        } else if (hb.includes(alias)) {
+          return canon;
+        }
       }
     }
     const low = ' ' + String(title || '').toLowerCase() + ' ';
@@ -147,11 +175,17 @@
     const known = new Set([
       'mosogep', 'szaritogep', 'huto', 'fagyaszto', 'mosogatogep', 'suto',
       'fozolap', 'tuzhely', 'paraelszivo', 'mikro', 'robotporszivo',
-      'porszivo', 'kavefozo', 'airfryer'
+      'porszivo', 'kavefozo', 'airfryer', 'lezernyomtato'
     ]);
     const hc = String(hintCat || '').trim().toLowerCase();
     if (known.has(hc)) return hc;
     const low = `${hc} ${String(title || '').toLowerCase()}`;
+    if (
+      /lézernyomtató|lezernyomtato|lézer nyomtató|lezer nyomtato|laserová tlačiareň|laserova tlaciaren|laserové tlačiarne|laserove tlaciarne|laserová tiskárna|laserova tiskarna|laserová multifunk|laserova multifunk|laserové multifunk|laserove multifunk|laserjet|i-sensys|isensys|ecosys|versalink|bizhub|pantum/.test(low) ||
+      (/(nyomtató|nyomtato|tlačiareň|tlaciaren|tiskárna|tiskarna|printer)/.test(low) && /(lézer|lezer|laser|hl-l|dcp-l|mfc-l|hl-1|dcp-1|lbp)/.test(low))
+    ) {
+      return 'lezernyomtato';
+    }
     if (/robotporszív|robotporsziv|robotický vysávač|roboticky vysavac|roborock|roomba|deebot/.test(low)) return 'robotporszivo';
     if (/porszív|porsziv|vysávač|vysavac|tyčový|állóporszívó/.test(low)) return 'porszivo';
     if (/(szárítógép|szaritogep|sušička|susicka)/.test(low) && !/(mosó-szárító|moso-szarito|práčka so sušičkou)/.test(low)) return 'szaritogep';
@@ -183,12 +217,14 @@
       rawClean = rawClean.replace(/\/(?:xeh|xeo|xeg|xeu|xec|eo|ef|le|eh|eu|u[234]|ee|cs|sk|hu|pl)$/i, '');
     } else if (b === 'whirlpool' || b === 'indesit' || b === 'hotpoint') {
       rawClean = rawClean.replace(/\s*\/\s*(?:n|1|2|eu|ee|cs|hu|sk)$/i, '');
+    } else if (b === 'hp') {
+      rawClean = rawClean.replace(/#[a-z0-9]{2,5}$/i, '');
     }
 
     rawClean = rawClean.replace(/\/(?:eu|hu|sk|cz|cs|ee|pl|de)$/i, '');
 
     let m = rawClean.replace(/[\s\-/_.,()]+/g, '').toLowerCase();
-    if (m.length < 5) return m;
+    if (m.length < 4) return m;
 
     if (b === 'bosch' || b === 'siemens') {
       if (m.length >= 9) {
@@ -220,12 +256,79 @@
       if (m.length >= 7 && m.endsWith('00') && /^(?:na|hd|fc|xc|ri|ep)/.test(m)) {
         m = m.slice(0, -2);
       }
+    } else if (b === 'brother') {
+      if (/^(?:hl|dcp|mfc|fax)/.test(m) && m.length >= 8) {
+        const m2 = m.replace(/(?:yj1|rf1|ce1|re1|eu1|zz1|u1)$/, '');
+        if (m2.length >= 5) m = m2;
+      }
+    } else if (b === 'xerox') {
+      if (/^[bc](?:225|230|235|305|310|315)/.test(m)) {
+        const m2 = m.replace(/(?:vdni|vdnw|vdn|vdw|dni|dnw|dw|dn|v)$/, '');
+        if (m2.length >= 4) m = m2;
+      } else if (/^(?:[bc]\d{3}|\d{4})/.test(m)) {
+        m = m.replace(/v(?=(?:bi|ni|dni|dn|dw)$)/, '').replace(/(?:vdni|vdn|v)$/, '');
+      }
+    } else if (b === 'canon') {
+      if (/^(?:lbp|mf)\d/.test(m) && m.endsWith('eur') && m.length >= 9) {
+        m = m.slice(0, -3);
+      }
     }
 
     return m;
   }
 
+  function extractPrinterModel(title, brand) {
+    const t = String(title || '').replace(/\+\s*(?:kupón|kupon|ajándék|ajandek|darček|darcek|doprava|extra|cashback|garancia).*$/i, '');
+    const b = String(brand || '').trim().toLowerCase();
+
+    if (b === 'brother') {
+      const mb = t.match(/\b(HL|DCP|MFC|FAX)[\s-]*([LB]?\d{3,4}[A-Z0-9]{0,7})\b/i);
+      if (mb) {
+        return `${mb[1].toUpperCase()}-${mb[2].toUpperCase()}`.replace(/(?:YJ1|RF1|CE1|RE1|EU1|ZZ1|U1)$/, '');
+      }
+    } else if (b === 'hp') {
+      const mlj = t.match(/\b(?:Color\s+)?LaserJet(?:\s+(?:Pro|Enterprise|Managed|Tank|Ultra))?(?:\s+MFP)?\s+(M?\d{3,4}[A-Za-z]{0,4})\b/i);
+      if (mlj) return mlj[1].toUpperCase();
+      const malt = t.match(/\b(?:LaseJet|MFP|HP)\s+(?:Pro\s+)?(?:MFP\s+)?(M?\d{3,4}[A-Za-z]{1,4})\b/i);
+      if (malt && !STOP_TOKENS.has(malt[1].toUpperCase())) return malt[1].toUpperCase();
+    } else if (b === 'canon') {
+      const mc = t.match(/\b(LBP|MF)[\s-]*(\d{3,4}[A-Za-z]{0,4})(?:\s*\/\s*([A-Za-z]))?(?:\s+(II|III))?\b/i);
+      if (mc) return `${mc[1]}${mc[2]}${mc[3] || ''}${mc[4] || ''}`.toUpperCase();
+    } else if (b === 'xerox') {
+      const mxs = t.match(/\b(?:VersaLink|WorkCentre|Phaser)\s*([BC]?\d{3,4}(?:V_?[A-Z]{1,3}|[A-Z]{0,4})?)\b/i);
+      if (mxs) return mxs[1].toUpperCase().replace(/V_?(?=(?:BI|NI|DNI|DN|DW)$)/, '').replace(/V$/, '');
+      const mx = t.match(/\b([BC]\d{3,4}(?:V_?DNI|V_?DN|V|DNI|DNW|DN|DW|N|W)?)\b/i);
+      if (mx && !STOP_TOKENS.has(mx[1].toUpperCase())) return mx[1].toUpperCase().replace(/(?:V_?DNI|V_?DN|V)$/, '');
+    } else if (b === 'kyocera') {
+      const mk = t.match(/\b((?:PA|MA|FS|TASKalfa|P|M)[\s-]?\d{4}[A-Za-z]{0,5})\b/i);
+      if (mk) return mk[1].toUpperCase().replace(/[\s-]+/g, '');
+    } else if (b === 'pantum') {
+      const mp = t.match(/\b((?:BP|BM|CP|CM|P|M)\d{4}[A-Za-z]{0,4})\b/i);
+      if (mp) return mp[1].toUpperCase();
+    } else if (b === 'lexmark') {
+      const ml = t.match(/\b((?:MB|MC|MS|MX|CS|CX|B|C)\d{3,4}[A-Za-z]{0,5})\b/i);
+      if (ml) return ml[1].toUpperCase();
+    } else if (b === 'oki') {
+      const mo = t.match(/\b((?:MB|MC|ES|B|C)\d{3,4}[A-Za-z]{0,4})\b/i);
+      if (mo) return mo[1].toUpperCase();
+    } else if (b === 'ricoh') {
+      const mr = t.match(/\b((?:SP|MP|IM|P|M)[\s-]?C?\d{3,4}[A-Za-z]{0,4})\b/i);
+      if (mr) return mr[1].toUpperCase().replace(/[\s-]+/g, '');
+    } else if (b === 'konica minolta') {
+      const mkm = t.match(/\bbizhub\s*([C]?\d{3,4}[A-Za-z]{0,3})\b/i);
+      if (mkm) return 'BIZHUB' + mkm[1].toUpperCase();
+    } else if (b === 'samsung' && /laser|lézer|lezer|xpress|proxpress|nyomtat|tlač/i.test(t)) {
+      const ms = t.match(/\b(?:SL-)?([MC]\d{4}[A-Za-z]{0,3})\b/i);
+      if (ms) return ms[1].toUpperCase();
+    }
+    return '';
+  }
+
   function extractModelCode(title, brand, skuHint) {
+    if (PRINTER_BRANDS.has(brand) || (brand === 'Samsung' && /laser|lézer|lezer|xpress|nyomtat|tlač/i.test(String(title || '')))) {
+      const pmCode = extractPrinterModel(title, brand);
+      if (pmCode) return pmCode;
+    }
     if (skuHint) {
       const cleaned = String(skuHint).trim().replace(/[^A-Za-z0-9/.\-]/g, '').toUpperCase();
       const alnum = cleaned.replace(/[^A-Z0-9]/g, '');
@@ -250,7 +353,7 @@
       const norm = tok.toUpperCase().replace(/[^A-Z0-9]/g, '');
       if (norm.length < 5 || STOP_TOKENS.has(norm)) continue;
       if (!(/[A-Z]/.test(norm) && /\d/.test(norm))) continue;
-      if (/^\d+(?:KG|CM|MM|DB|RPM|KW|KWH|W|L|ML|BAR|V|HZ|MIN|PA|AW|TER)$/.test(norm)) continue;
+      if (/^\d+(?:KG|CM|MM|DB|RPM|KW|KWH|W|L|ML|BAR|V|HZ|MIN|PA|AW|TER|PPM|DPI|MB|GB|STR)$/.test(norm)) continue;
       if (/^(?:SERIE|SERIES|CLASS|OSZTALY|MODEL|GEN|TYPE|VER)\d+$/.test(norm)) continue;
       const digits = (norm.match(/\d/g) || []).length;
       const letters = (norm.match(/[A-Z]/g) || []).length;

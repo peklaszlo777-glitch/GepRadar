@@ -139,12 +139,16 @@ def collect_pricemania():
         ("porszivo", "https://www.pricemania.sk/vysavace/", 4),
         ("kavefozo", "https://www.pricemania.sk/kavovary/", 5),
         ("airfryer", "https://www.pricemania.sk/fritezy/", 4),
+        ("lezernyomtato", "https://www.pricemania.sk/laserove-tlaciarne/", 8),
+        ("lezernyomtato", "https://www.pricemania.sk/multifunkcne-zariadenia/?p=v-1746-9276", 8),
     ]
     items = []
     seen = set()
     for cat, base, max_p in cats:
+        is_mixed_mfp = "multifunkcne-zariadenia" in base
         for page in range(max_p):
-            url = base if page == 0 else f"{base}?start={page * 20}"
+            sep = "&" if "?" in base else "?"
+            url = base if page == 0 else f"{base}{sep}start={page * 20}"
             html = ca.safe_get(s, url)
             if not html:
                 break
@@ -175,6 +179,8 @@ def collect_pricemania():
                 price = ca.parse_price(m_p.group(1), "EUR") if m_p else None
                 if not price:
                     continue
+                if cat == "lezernyomtato" and not ca.is_valid_laser_printer(name, price * ca.FX_EUR_HUF, from_mixed_cat=is_mixed_mfp):
+                    continue
                 m_sc = re.search(r"v\s*(\d+)\s*obchod", txt, re.I)
                 shop_cnt = int(m_sc.group(1)) if m_sc else 1
                 items.append({
@@ -196,7 +202,7 @@ def collect_pricemania():
 
 
 def collect_olcsobbat():
-    """Olcsóbbat.hu — real Hungarian multi-shop aggregator across 12 appliance categories."""
+    """Olcsóbbat.hu — real Hungarian multi-shop aggregator across appliance + laser printer categories."""
     s = ca.make_session()
     cats = [
         ("mosogep", "https://www.olcsobbat.hu/mosogep-szaritogep/termek_tipusa_26--mosogep/", 6),
@@ -211,6 +217,7 @@ def collect_olcsobbat():
         ("mikro", "https://www.olcsobbat.hu/mikrohullamu-suto/", 4),
         ("porszivo", "https://www.olcsobbat.hu/porszivo/", 6),
         ("kavefozo", "https://www.olcsobbat.hu/kavefozo/", 5),
+        ("lezernyomtato", "https://www.olcsobbat.hu/nyomtato/nyomtato_technologia--lezer/", 11),
     ]
     items = []
     seen = set()
@@ -236,12 +243,16 @@ def collect_olcsobbat():
                 name = ca.clean_text(a.get_text(" ", strip=True))
                 if not name or len(name) < 6 or "további ajánlat" in name.lower():
                     continue
+                if re.match(r"^(?:legnépszerűbb|legolcsóbb|legújabb|legjobbra értékelt)\b", name, re.I):
+                    continue
                 prices = [ca.parse_price(x, "HUF") for x in re.findall(r"\d[\d\s\xa0]+Ft", txt)]
                 prices = [x for x in prices if x and x >= 10000]
                 if not prices:
                     continue
-                seen.add(purl)
                 price = min(prices)
+                if cat == "lezernyomtato" and not ca.is_valid_laser_printer(name, price, from_mixed_cat=False):
+                    continue
+                seen.add(purl)
                 actual_cat = "robotporszivo" if (cat == "porszivo" and "robot" in name.lower()) else cat
                 m_sc = re.search(r"(\d+)\s*(?:bolt|webshop|ajánlat)", txt, re.I)
                 sc = int(m_sc.group(1)) if m_sc else 0

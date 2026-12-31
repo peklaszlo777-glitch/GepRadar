@@ -150,6 +150,8 @@ def scrape_euronics_imgs():
         ("https://euronics.hu/haztartasi-kisgepek/porszivo-goztisztito/porzsakos-porszivo-c1594061", 3),
         ("https://euronics.hu/haztartasi-kisgepek/kavezas/kavefozogepek-c1594056", 5),
         ("https://euronics.hu/haztartasi-kisgepek/sutes-fozes/airfryer-es-olajsuto-c1594255", 4),
+        ("https://euronics.hu/szamitastechnika-gamer/nyomtato-szkenner/lezernyomtato-c1594473", 4),
+        ("https://euronics.hu/szamitastechnika-gamer/nyomtato-szkenner/multifunkcios-nyomtato-c1594468", 5),
     ]
     out = {}
     for base, max_p in cats:
@@ -269,6 +271,8 @@ def scrape_digitalko_imgs():
         ("https://www.digitalko.hu/konyhai-termekek/paraelszivo-osszes/?nr=1&ossz_alkat", 4),
         ("https://www.digitalko.hu/konyhai-termekek/kavefozo-kaveorlo-kiegeszito-osszes/?nr=1&ossz_alkat", 6),
         ("https://www.digitalko.hu/haztartas-otthon-kulter/porszivo-takaritogep-osszes/?nr=1&ossz_alkat", 6),
+        ("https://www.digitalko.hu/iroda-es-szamitastechnika-nyomtato-osszes/lezer-nyomtato/?nr=1", 6),
+        ("https://www.digitalko.hu/iroda-es-szamitastechnika-nyomtato-osszes/multifunkcios-lezer-nyomtato/?nr=1", 6),
     ]
     out = {}
     for first_url, max_p in cats:
@@ -315,6 +319,7 @@ def scrape_andreashop_imgs():
         ("https://www.andreashop.sk/roboticke-vysavace-c20565", 6), ("https://www.andreashop.sk/akumulatorove-vysavace-c2867", 6),
         ("https://www.andreashop.sk/bezsackove-vysavace-c2866", 4), ("https://www.andreashop.sk/automaticke-kavovary-c20768", 6),
         ("https://www.andreashop.sk/pakove-kavovary-c20769", 4), ("https://www.andreashop.sk/fritezy-c2885", 5),
+        ("https://www.andreashop.sk/laserove-ciernobiele-tlaciarne-c19265", 4), ("https://www.andreashop.sk/laserove-farebne-tlaciarne-c19264", 4),
     ]
     out = {}
     for base, max_p in cats:
@@ -386,6 +391,8 @@ def scrape_tekra_imgs():
         ("https://www.tekra.sk/digestory/", 5), ("https://www.tekra.sk/mikrovlnne-rury/", 4),
         ("https://www.tekra.sk/vysavace/", 5), ("https://www.tekra.sk/kavovary/", 4),
         ("https://www.tekra.sk/fritezy/", 3),
+        ("https://www.tekra.sk/laserove-tlaciarne/", 6), ("https://www.tekra.sk/farebne-laserove-tlaciarne/", 5),
+        ("https://www.tekra.sk/laserove-multifunkcie/", 6), ("https://www.tekra.sk/farebne-laserove-multifunkcie/", 5),
     ]
     out = {}
     for base, max_p in cats:
@@ -424,6 +431,9 @@ def scrape_datacomp_imgs():
         ("https://www.datacomp.sk/elektro-a-tv-velke-spotrebice-odsavace-par-digestory_c5984.html", 4),
         ("https://www.datacomp.sk/elektro-a-tv-velke-spotrebice-mikrovlnne-rury_c3915.html", 4),
         ("https://www.datacomp.sk/elektro-a-tv-male-spotrebice-vysavace_c1511.html", 6),
+        ("https://www.datacomp.sk/tlaciarne-a-tonery-laserove-tlaciarne-ciernobiele_c326.html", 6),
+        ("https://www.datacomp.sk/tlaciarne-a-tonery-laserove-tlaciarne-farebne_c327.html", 5),
+        ("https://www.datacomp.sk/tlaciarne-a-tonery-multifunkcne-tlaciarne-laserove-multifunkcne_c325.html", 6),
     ]
     out = {}
     for base, max_p in cats:
@@ -500,11 +510,14 @@ def scrape_pricemania_imgs():
         ("https://www.pricemania.sk/mikrovlnne-rury/", 4), ("https://www.pricemania.sk/roboticke-vysavace/", 4),
         ("https://www.pricemania.sk/tycove-vysavace/", 4), ("https://www.pricemania.sk/vysavace/", 4),
         ("https://www.pricemania.sk/kavovary/", 5), ("https://www.pricemania.sk/fritezy/", 4),
+        ("https://www.pricemania.sk/laserove-tlaciarne/", 10),
+        ("https://www.pricemania.sk/multifunkcne-zariadenia/?p=v-1746-9276", 10),
     ]
     out = {}
     for base, max_p in cats:
+        sep = "&" if "?" in base else "?"
         for p in range(max_p):
-            html = ca.safe_get(s, base if p == 0 else f"{base}?start={p * 20}")
+            html = ca.safe_get(s, base if p == 0 else f"{base}{sep}start={p * 20}")
             if not html:
                 break
             soup = BeautifulSoup(html, "lxml")
