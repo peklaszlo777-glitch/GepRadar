@@ -115,13 +115,13 @@ STORE_BY_ID = {s["id"]: s for s in STORES}
 
 # Canonical categories
 LARGE_CATS = {"mosogep", "szaritogep", "huto", "fagyaszto", "mosogatogep", "suto", "fozolap", "tuzhely", "paraelszivo"}
-SMALL_CATS = {"mikro", "robotporszivo", "porszivo", "kavefozo", "airfryer"}
+SMALL_CATS = {"mikro", "robotporszivo", "porszivo", "kavefozo", "airfryer", "lezernyomtato"}
 
 MIN_PRICE_HUF = {
     "mosogep": 65000, "szaritogep": 85000, "huto": 55000, "fagyaszto": 55000,
     "mosogatogep": 75000, "suto": 55000, "fozolap": 38000, "tuzhely": 70000,
     "paraelszivo": 22000, "mikro": 18000, "robotporszivo": 35000, "porszivo": 18000,
-    "kavefozo": 22000, "airfryer": 15000
+    "kavefozo": 22000, "airfryer": 15000, "lezernyomtato": 25000
 }
 
 EXCLUDE_KEYWORDS = [
@@ -255,6 +255,17 @@ KNOWN_BRANDS = [
     ("Bravo", ["bravo"]),
     ("Fieldmann", ["fieldmann"]),
     ("Trevi", ["trevi"]),
+    ("Konica Minolta", ["konica minolta", "konica-minolta"]),
+    ("Brother", ["brother"]),
+    ("Canon", ["canon"]),
+    ("Xerox", ["xerox"]),
+    ("Kyocera", ["kyocera"]),
+    ("Pantum", ["pantum"]),
+    ("Lexmark", ["lexmark"]),
+    ("Epson", ["epson"]),
+    ("Ricoh", ["ricoh"]),
+    ("OKI", ["oki"]),
+    ("HP", ["hewlett-packard", "hewlett packard", "hp"]),
 ]
 
 BRAND_LOOKUP = []
@@ -315,7 +326,12 @@ def detect_brand(title, hint_brand=""):
     if hint_brand:
         hb = hint_brand.strip().lower()
         for alias, canon in BRAND_LOOKUP:
-            if hb == alias or alias in hb:
+            if hb == alias:
+                return canon
+            if len(alias) <= 3:
+                if re.search(r"(?:^|[\s\-/,(])" + re.escape(alias) + r"(?:$|[\s\-/,)])", " " + hb + " "):
+                    return canon
+            elif alias in hb:
                 return canon
     low = " " + title.lower() + " "
     for alias, canon in BRAND_LOOKUP:
@@ -327,7 +343,7 @@ def detect_brand(title, hint_brand=""):
 def strip_promo_noise(title):
     # Remove "+ kupóny...", "+ ajándék...", "+ darček..."
     t = re.sub(r"\+\s*(?:kupón|kupon|ajándék|ajandek|darček|darcek|doprava|extra|cashback|garancia).*$", "", title, flags=re.I)
-    t = re.sub(r"\s*-\s*(?:Automatická práčka|Spredu plnená práčka|Práčka|Sušička|Chladnička|Umývačka|Vstavaná rúra|Mikrovlnná rúra|Vysávač|Robotický vysávač|Kávovar|Espresso|Fritéza).*$", "", t, flags=re.I)
+    t = re.sub(r"\s*-\s*(?:Automatická práčka|Spredu plnená práčka|Práčka|Sušička|Chladnička|Umývačka|Vstavaná rúra|Mikrovlnná rúra|Vysávač|Robotický vysávač|Kávovar|Espresso|Fritéza|Laserová multifunkčná tlačiareň|Laserová tlačiareň|Multifunkčná tlačiareň|Tlačiareň).*$", "", t, flags=re.I)
     return clean_text(t)
 
 
@@ -347,12 +363,28 @@ STOP_TOKENS = {
     "6KG", "7KG", "8KG", "9KG", "10KG", "11KG", "12KG", "45CM", "50CM", "55CM", "60CM", "70CM", "80CM", "90CM",
     "15BAR", "19BAR", "20BAR", "18V", "21V", "25V", "60L", "65L", "70L", "71L", "72L", "77L",
     "0W", "1400RPM", "1200RPM", "1000RPM", "5G", "20L", "25L", "30L", "230V", "50HZ",
-    "6000", "7000", "8000", "9000", "3000", "5000", "2000", "4000"
+    "6000", "7000", "8000", "9000", "3000", "5000", "2000", "4000",
+    "A3", "A4", "A5", "USB", "USB2", "USB3", "LAN", "ADF", "MFP", "SFP", "PCL", "PCL6", "PS3",
+    "RAM", "DPI", "PPM", "1GB", "2GB", "4GB", "64MB", "128MB", "256MB", "512MB", "1024MB",
+    "DUPLEX", "MONO", "COLOR", "COLOUR", "LASER", "LASERJET", "ISENSYS", "ECOSYS",
+    "VERSALINK", "WORKCENTRE", "PHASER", "BIZHUB", "XPRESS", "AIRPRINT", "ALLINONE",
 }
 
 
 def extract_mpn(title, brand="", sku_hint=""):
     """Extract normalized manufacturer model code (MPN) for accurate cross-store matching."""
+    import sys
+    _here = str(Path(__file__).resolve().parent)
+    if _here not in sys.path:
+        sys.path.insert(0, _here)
+    import product_matcher as pm
+    if brand in pm.PRINTER_BRANDS or (
+        brand == "Samsung" and re.search(r"laser|lézer|lezer|xpress|nyomtat|tlač", title or "", re.I)
+    ):
+        pm_code = pm._extract_printer_model(title, brand)
+        if pm_code:
+            return canonicalize_mpn(pm_code, brand)
+
     if sku_hint:
         s = re.sub(r"[^A-Za-z0-9]", "", sku_hint).upper()
         if len(s) >= 5 and re.search(r"[A-Z]", s) and re.search(r"\d", s):
@@ -407,7 +439,7 @@ def extract_mpn(title, brand="", sku_hint=""):
             continue
         if not (re.search(r"[A-Z]", norm) and re.search(r"\d", norm)):
             continue
-        if re.match(r"^\d+(?:KG|CM|MM|DB|RPM|KW|KWH|W|L|ML|BAR|V|HZ|MIN|PA|AW|TER|DB)$", norm):
+        if re.match(r"^\d+(?:KG|CM|MM|DB|RPM|KW|KWH|W|L|ML|BAR|V|HZ|MIN|PA|AW|TER|DB|PPM|DPI|MB|GB|STR)$", norm):
             continue
         if re.match(r"^(?:SERIE|SERIES|CLASS|OSZTALY|MODEL|GEN|TYPE|VER)\d+$", norm):
             continue
@@ -443,7 +475,66 @@ def canonicalize_mpn(mpn, brand=""):
     return norm.upper() if norm else str(mpn or "").upper()
 
 
+PRINTER_HARD_EXCLUDE = [
+    "tintasugaras", "atrament", "inkjet", "inkoust", "pixma", "deskjet", "officejet",
+    "envy", "smart tank", "smarttank", "ecotank", "megatank", "maxify", "workforce",
+    "expression", "tankov", "tartályos", "tartalyos", "fotónyomtató", "fotonyomtato",
+    "photo printer", "selphy", "zoemini", "sprocket", "címkenyomtató", "cimkenyomtato",
+    "štítk", "stitk", "hőnyomtató", "honyomtato", "termotlač", "termotlac", "mátrix",
+    "ihličk", "ihlick", "3d nyomtató", "3d tlačiareň", "3d tisk", "ploter", "plotter",
+    "dobegység", "dobegyseg", "festékkazetta", "tintapatron", "fotópapír", "nyomtatópapír",
+    "fuser", "beégető", "beegeto", "átviteli", "hulladéktartály", "zberná nádob",
+    "care pack", "carepack", "servisné krytie", "rozšírenie záruk", "garancia kiterjeszt",
+    "papírtálca", "papirtalca", "podávač papiera", "podavac papiera", "zásobník papiera",
+    "állvány", "stojan", "görgő", "válec", "valec", "náplň", "napln", "cartridge",
+    "utántöltő", "szalag", "kábel", "kabel", "nyomtatókábel", "bubon", "fotovalec",
+]
+
+LASER_POSITIVE_RE = re.compile(
+    r"lézer|lezer|laser|laserjet|lasejet|i-sensys|isensys|ecosys|taskalfa|versalink|"
+    r"workcentre|phaser|bizhub|pantum|xpress|proxpress|"
+    r"\b(?:hl|dcp|mfc|fax)[\s-]*(?:l|b|1|2|5|6|8|9)\d{2,3}|\blbp[\s-]*\d{3,4}|"
+    r"\bmf[\s-]*\d{3,4}|\bxerox\s+[bc]\d{3}|\blexmark\s+(?:b|mb|c|mc|ms|mx|cs|cx)\d{3,4}|"
+    r"\boki\s+(?:b|mb|c|mc|es)\d{3,4}|\bricoh\s+(?:sp|im|p|m)",
+    re.I,
+)
+
+
+def is_valid_laser_printer(title, price_huf, from_mixed_cat=False):
+    """Strict laser/LED printer filter rejecting inkjets, photo/3D/label printers, toners, and parts."""
+    if not title or price_huf < MIN_PRICE_HUF["lezernyomtato"] or price_huf > 3500000:
+        return False
+    low = " " + title.lower() + " "
+    for kw in PRINTER_HARD_EXCLUDE:
+        if kw in low:
+            return False
+    # Reject Brother inkjet lines (DCP-T, MFC-T, DCP-J, MFC-J) & Epson EcoTank / dot-matrix lines
+    if re.search(r"\b(?:dcp|mfc)[\s-]*[tj]\d", low):
+        return False
+    if "epson" in low and re.search(r"\b(?:l|et|fx|lq|lx|plq|tm)[\s-]*\d{2,4}", low):
+        return False
+    # Reject incomplete copier chassis kits
+    if any(k in low for k in ("nutné doplnit", "inicializační kit", "inicializacni kit")):
+        return False
+    # Reject standalone toner / drum / ribbon listings, while allowing printer descriptions noting starter toner
+    if re.search(r"\b(?:toner|tonery|drum|kazetta|patron|tinta)\b", low):
+        is_starter_mention = bool(re.search(r"start\.?\s*toner|kezdő\s*toner|tonerrel|vč\.\s*toner|s\s*toner", low))
+        if not is_starter_mention:
+            return False
+    # Reject standalone scanners or accessories
+    if re.search(r"\b(?:szkenner|skener|scanner)\b", low) and not re.search(r"multifunkc|mfp|nyomtató|tlačiareň|tiskárna|dcp|mfc", low):
+        return False
+    # Reject Olcsóbbat banner cards if any slip through
+    if re.match(r"^\s*(?:legnépszerűbb|legolcsóbb|legújabb|legjobbra értékelt)\b", low):
+        return False
+    if from_mixed_cat and not LASER_POSITIVE_RE.search(title):
+        return False
+    return True
+
+
 def is_accessory_or_junk(title, category, price_huf):
+    if category == "lezernyomtato":
+        return not is_valid_laser_printer(title, price_huf, from_mixed_cat=False)
     low = " " + title.lower() + " "
     for kw in EXCLUDE_KEYWORDS:
         if kw in low:
@@ -471,6 +562,48 @@ def extract_specs_snippet(text, category):
     if not text:
         return []
     chips = []
+    if category == "lezernyomtato":
+        # Strip negated attribute phrases like "Wi-Fi: nincs", "Kétoldalas nyomtatás: nincs/kézi", "bez Wi-Fi"
+        low = re.sub(
+            r"(?:wi[\s-]*fi|duplex|kétoldalas(?:\s+nyomtatás)?|lan|ethernet)\s*[:=-]?\s*(?:nincs|nem|kézi|kezi|nie|no)\b|"
+            r"\b(?:nincs|nélkül|bez)\s+(?:wi[\s-]*fi|duplex|lan)\b",
+            " ",
+            text.lower(),
+        )
+        is_color = bool(re.search(
+            r"színes|szines|color|colour|farebn|barevn|\b[a-z0-9-]*\d{3,4}cd[wn]|\b[a-z0-9-]*\d{3,4}cw\b|\bc\d{3,4}\b|\b(?:cp|cm|cs|cx)\d{3,4}\b|"
+            r"color\s+laserjet|laserjet\s+(?:150|178|179|3202|3302|4202|4302|2302)",
+            low,
+        ))
+        chips.append("Színes" if is_color else "Mono")
+        if re.search(
+            r"multifunkc|all[\s-]*in[\s-]*one|3\s*in\s*1|4\s*in\s*1|\bmfp\b|\bdcp[\s-]*[lb\d]|\bmfc[\s-]*[lb\d]|"
+            r"\bmf\d{3,4}|\b(?:mb|mc|mx|cx|cm|bm)\d{3,4}|\bma\d{4}|\bworkcentre\b|laserjet\s+(?:135|137|178|179|m140|m227|m234|m428|3102|3302|4102|4302|2302)",
+            low,
+        ):
+            chips.append("Multifunkciós")
+        if re.search(
+            r"\bduplex\b|kétoldalas|ketoldalas|obojstran|oboustran|\b(?:hl|dcp|mfc|lbp|mf|m|p|b|c|ms|mx|cs|cx|pa|ma|sp)?[\s-]*[lb]?\d{3,4}(?:d|dn|dw|dwe|cdw|cdn|fdw|fdn|sdw|adw|adwe|dnw|dx)\b",
+            low,
+        ):
+            chips.append("Duplex")
+        if re.search(
+            r"wi[\s-]*fi|wireless|vezeték nélküli|\b(?:hl|dcp|mfc|lbp|mf|m|p|b|c|ms|mx|cs|cx|pa|ma|sp)?[\s-]*[lb]?\d{3,4}(?:w|we|cw|dw|dwe|nw|fnw|cdw|fdw|sdw|adw|adwe|dnw)\b",
+            low,
+        ):
+            chips.append("Wi-Fi")
+        if re.search(
+            r"\blan\b|ethernet|hálózati|\b(?:hl|dcp|mfc|lbp|mf|m|p|b|c|ms|mx|cs|cx|pa|ma|sp)?[\s-]*[lb]?\d{3,4}(?:n|dn|nw|fnw|cdn|fdn|dnw)\b",
+            low,
+        ):
+            chips.append("LAN")
+        m_ppm = re.search(r"\b([1-9]\d)\s*(?:ppm|lap/perc|oldal/perc|str\.?\s*/\s*min)\b", low)
+        if m_ppm:
+            chips.append(f"{m_ppm.group(1)} lap/perc")
+        if re.search(r"\ba3\b", low):
+            chips.append("A3")
+        return chips[:5]
+
     # Capacity kg
     m = re.search(r"\b(\d{1,2}(?:[.,]\d)?)\s*kg\b", text, re.I)
     if m and category in {"mosogep", "szaritogep"}:
@@ -563,10 +696,13 @@ def collect_euronics():
         ("porszivo", "https://euronics.hu/haztartasi-kisgepek/porszivo-goztisztito/porzsakos-porszivo-c1594061", 3),
         ("kavefozo", "https://euronics.hu/haztartasi-kisgepek/kavezas/kavefozogepek-c1594056", 5),
         ("airfryer", "https://euronics.hu/haztartasi-kisgepek/sutes-fozes/airfryer-es-olajsuto-c1594255", 4),
+        ("lezernyomtato", "https://euronics.hu/szamitastechnika-gamer/nyomtato-szkenner/lezernyomtato-c1594473", 4),
+        ("lezernyomtato", "https://euronics.hu/szamitastechnika-gamer/nyomtato-szkenner/multifunkcios-nyomtato-c1594468", 5),
     ]
     items = []
     seen_urls = set()
     for cat, base_url, max_pages in cats:
+        is_mixed_mfp = "multifunkcios-nyomtato" in base_url
         for page in range(1, max_pages + 1):
             url = base_url if page == 1 else f"{base_url}?page={page}"
             html = safe_get(s, url)
@@ -594,6 +730,8 @@ def collect_euronics():
                 pr_el = c.select_one('[itemprop="price"]')
                 price = parse_price((pr_el.get("content") if pr_el else "") or (pr_el.get_text(" ", strip=True) if pr_el else ""), "HUF")
                 if not price:
+                    continue
+                if cat == "lezernyomtato" and not is_valid_laser_printer(name, price, from_mixed_cat=is_mixed_mfp):
                     continue
 
                 br_el = c.select_one('[itemprop="brand"] meta[itemprop="name"]')
@@ -809,6 +947,8 @@ def collect_digitalko():
         ("paraelszivo", "https://www.digitalko.hu/konyhai-termekek/paraelszivo-osszes/?nr=1&ossz_alkat", 4),
         ("kavefozo", "https://www.digitalko.hu/konyhai-termekek/kavefozo-kaveorlo-kiegeszito-osszes/?nr=1&ossz_alkat", 6),
         ("porszivo", "https://www.digitalko.hu/haztartas-otthon-kulter/porszivo-takaritogep-osszes/?nr=1&ossz_alkat", 6),
+        ("lezernyomtato", "https://www.digitalko.hu/iroda-es-szamitastechnika-nyomtato-osszes/lezer-nyomtato/?nr=1", 6),
+        ("lezernyomtato", "https://www.digitalko.hu/iroda-es-szamitastechnika-nyomtato-osszes/multifunkcios-lezer-nyomtato/?nr=1", 6),
     ]
     items = []
     seen = set()
@@ -986,6 +1126,8 @@ def collect_andreashop():
         ("kavefozo", "https://www.andreashop.sk/automaticke-kavovary-c20768", 6),
         ("kavefozo", "https://www.andreashop.sk/pakove-kavovary-c20769", 4),
         ("airfryer", "https://www.andreashop.sk/fritezy-c2885", 5),
+        ("lezernyomtato", "https://www.andreashop.sk/laserove-ciernobiele-tlaciarne-c19265", 4),
+        ("lezernyomtato", "https://www.andreashop.sk/laserove-farebne-tlaciarne-c19264", 4),
     ]
     items = []
     seen = set()
@@ -1137,6 +1279,10 @@ def collect_tekra():
         ("porszivo", "https://www.tekra.sk/vysavace/", 5),
         ("kavefozo", "https://www.tekra.sk/kavovary/", 4),
         ("airfryer", "https://www.tekra.sk/fritezy/", 3),
+        ("lezernyomtato", "https://www.tekra.sk/laserove-tlaciarne/", 6),
+        ("lezernyomtato", "https://www.tekra.sk/farebne-laserove-tlaciarne/", 5),
+        ("lezernyomtato", "https://www.tekra.sk/laserove-multifunkcie/", 6),
+        ("lezernyomtato", "https://www.tekra.sk/farebne-laserove-multifunkcie/", 5),
     ]
     items = []
     seen = set()
@@ -1201,6 +1347,9 @@ def collect_datacomp():
         ("paraelszivo", "https://www.datacomp.sk/elektro-a-tv-velke-spotrebice-odsavace-par-digestory_c5984.html", 4),
         ("mikro", "https://www.datacomp.sk/elektro-a-tv-velke-spotrebice-mikrovlnne-rury_c3915.html", 4),
         ("porszivo", "https://www.datacomp.sk/elektro-a-tv-male-spotrebice-vysavace_c1511.html", 6),
+        ("lezernyomtato", "https://www.datacomp.sk/tlaciarne-a-tonery-laserove-tlaciarne-ciernobiele_c326.html", 6),
+        ("lezernyomtato", "https://www.datacomp.sk/tlaciarne-a-tonery-laserove-tlaciarne-farebne_c327.html", 5),
+        ("lezernyomtato", "https://www.datacomp.sk/tlaciarne-a-tonery-multifunkcne-tlaciarne-laserove-multifunkcne_c325.html", 6),
     ]
     items = []
     seen = set()

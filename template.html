@@ -7,10 +7,10 @@
   <meta name="mobile-web-app-capable" content="yes" />
   <meta name="apple-mobile-web-app-capable" content="yes" />
   <meta name="apple-mobile-web-app-status-bar-style" content="default" />
-  <title>GépRadar — Magyar &amp; Szlovák Háztartási Gép Ár-Érték Figyelő</title>
+  <title>GépRadar — Magyar &amp; Szlovák Háztartási Gép &amp; Lézernyomtató Ár-Érték Figyelő</title>
   <link rel="manifest" href="./manifest.json" />
   <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%23183A2C'/%3E%3Ccircle cx='16' cy='16' r='8.2' fill='none' stroke='%23F4EFE6' stroke-width='2'/%3E%3Ccircle cx='16' cy='16' r='2.8' fill='%23D2643A'/%3E%3C/svg%3E" />
-  <meta name="description" content="Letisztult, skandináv színvilágú magyar és szlovák háztartási gép ár-érték, szállítás, garancia és kupon összehasonlító." />
+  <meta name="description" content="Letisztult, skandináv színvilágú magyar és szlovák háztartási gép és lézernyomtató ár-érték, szállítás, garancia és kupon összehasonlító." />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,500;9..144,600&family=IBM+Plex+Mono:wght@400;500;600&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
@@ -417,7 +417,7 @@
             <circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5" stroke-linecap="round"/>
           </svg>
           <input id="search-input" type="search"
-            placeholder="Keress márka vagy típusszám alapján (pl. EOF3H50BK, Bosch, Electrolux)…"
+            placeholder="Keress márka vagy típusszám alapján (pl. Bosch, Brother HL-L2442DW, HP M110w)…"
             oninput="handleSearch(this.value)"
             class="flex-1 min-w-0 bg-transparent text-[15px] text-[#17231D] placeholder-[#8A928B] focus:outline-none py-3" />
           <button type="button" onclick="openFilterSheet()" id="btn-open-filters"
@@ -688,7 +688,8 @@ __GEPRADAR_MATCHER_JS__
     const BUNDLE = __GEPRADAR_DATA_JSON__;
 
     const CATEGORY_META = [
-      { id: 'ALL', label: 'Mind', full: 'Háztartási gépek' },
+      { id: 'ALL', label: 'Mind', full: 'Háztartási gépek & nyomtatók' },
+      { id: 'lezernyomtato', label: 'Lézernyomtató', full: 'Lézernyomtatók' },
       { id: 'mosogep', label: 'Mosógép', full: 'Mosógépek' },
       { id: 'szaritogep', label: 'Szárítógép', full: 'Szárítógépek' },
       { id: 'huto', label: 'Hűtő', full: 'Hűtőszekrények' },
@@ -705,11 +706,13 @@ __GEPRADAR_MATCHER_JS__
       { id: 'airfryer', label: 'Air Fryer', full: 'Air Fryer / Sütők' }
     ];
     const CAT_LABEL = Object.fromEntries(CATEGORY_META.map(c => [c.id, c.full]));
-    const SMALL_CATS = new Set(['mikro', 'robotporszivo', 'porszivo', 'kavefozo', 'airfryer']);
+    const SMALL_CATS = new Set(['mikro', 'robotporszivo', 'porszivo', 'kavefozo', 'airfryer', 'lezernyomtato']);
 
     function catIconSvg(cat) {
       const s = 'class="w-6 h-6 text-[#183A2C]/50" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"';
       switch (cat) {
+        case 'lezernyomtato':
+          return `<svg ${s}><path d="M7 9V4h10v5"/><rect x="3.5" y="9" width="17" height="8" rx="2.5"/><path d="M7 14.5h10V20H7z"/><circle cx="17" cy="12" r="0.8" fill="currentColor"/></svg>`;
         case 'mosogep':
         case 'szaritogep':
           return `<svg ${s}><rect x="4" y="3" width="16" height="18" rx="3"/><circle cx="12" cy="13.5" r="4.2"/><path d="M8 6.5h1M12 6.5h4"/></svg>`;
@@ -763,7 +766,12 @@ __GEPRADAR_MATCHER_JS__
       box.innerHTML = `<div class="gr-thumb-fallback">${catIconSvg(cat)}</div>`;
     }
 
-    const EU_SERVICE_BRANDS = new Set(['Bosch', 'Siemens', 'AEG', 'Electrolux', 'LG', 'Samsung', 'Miele', 'Liebherr', "De'Longhi", 'Philips', 'Dyson', 'Whirlpool', 'Gorenje', 'Beko', 'Krups', 'Tefal', 'Rowenta', 'Jura', 'Braun', 'Kärcher']);
+    const EU_SERVICE_BRANDS = new Set([
+      'Bosch', 'Siemens', 'AEG', 'Electrolux', 'LG', 'Samsung', 'Miele', 'Liebherr', "De'Longhi",
+      'Philips', 'Dyson', 'Whirlpool', 'Gorenje', 'Beko', 'Krups', 'Tefal', 'Rowenta', 'Jura',
+      'Braun', 'Kärcher', 'HP', 'Brother', 'Canon', 'Xerox', 'Kyocera', 'Pantum', 'Lexmark',
+      'Epson', 'OKI', 'Ricoh', 'Konica Minolta'
+    ]);
 
     const DEFAULT_MID_FX = Number(BUNDLE.meta.fxEurHuf || 365.58);
     const FX_PROFILES = {
@@ -1171,7 +1179,13 @@ __GEPRADAR_MATCHER_JS__
         const avg = catAvg[m.p.c] || m.best.finalHuf;
         const ratio = avg / Math.max(1, m.best.finalHuf);
         const priceScore = Math.max(48, Math.min(99, Math.round(76 * Math.pow(ratio, 0.55))));
-        const energyScore = ENERGY_POINTS[m.p.e] || 74;
+        const energyScore = m.p.c === 'lezernyomtato'
+          ? Math.min(96, 70
+              + ((m.p.sp || []).includes('Duplex') ? 10 : 0)
+              + ((m.p.sp || []).includes('Wi-Fi') ? 8 : 0)
+              + ((m.p.sp || []).includes('Multifunkciós') ? 8 : 0)
+              + ((m.p.sp || []).includes('LAN') ? 4 : 0))
+          : (ENERGY_POINTS[m.p.e] || 74);
         const trustScore = Math.min(99, m.best.store.trust);
         const dealBonus = Math.min(99, Math.round(
           68 +

@@ -104,6 +104,17 @@ KNOWN_BRANDS: List[Tuple[str, List[str]]] = [
     ("Zelmer", ["zelmer"]),
     ("Gaggia", ["gaggia"]),
     ("Narwal", ["narwal"]),
+    ("Konica Minolta", ["konica minolta", "konica-minolta"]),
+    ("Brother", ["brother"]),
+    ("Canon", ["canon"]),
+    ("Xerox", ["xerox"]),
+    ("Kyocera", ["kyocera"]),
+    ("Pantum", ["pantum"]),
+    ("Lexmark", ["lexmark"]),
+    ("Epson", ["epson"]),
+    ("Ricoh", ["ricoh"]),
+    ("OKI", ["oki"]),
+    ("HP", ["hewlett-packard", "hewlett packard", "hp"]),
 ]
 
 _BRAND_LOOKUP: List[Tuple[str, str]] = sorted(
@@ -128,9 +139,21 @@ STOP_TOKENS = {
     "15BAR", "19BAR", "20BAR", "18V", "21V", "25V", "60L", "65L", "70L", "71L", "72L", "77L",
     "0W", "1400RPM", "1200RPM", "1000RPM", "5G", "20L", "25L", "30L", "230V", "50HZ",
     "6000", "7000", "8000", "9000", "3000", "5000", "2000", "4000",
+    # Printer specs / non-model tokens
+    "A3", "A4", "A5", "USB", "USB2", "USB3", "LAN", "ADF", "MFP", "SFP", "PCL", "PCL6", "PS3",
+    "RAM", "DPI", "PPM", "1GB", "2GB", "4GB", "64MB", "128MB", "256MB", "512MB", "1024MB",
+    "600DPI", "1200DPI", "2400DPI", "1200X1200", "600X600", "2400X600",
+    "DUPLEX", "MONO", "COLOR", "COLOUR", "LASER", "LASERJET", "ISENSYS", "ECOSYS",
+    "VERSALINK", "WORKCENTRE", "PHASER", "BIZHUB", "XPRESS", "AIRPRINT", "ALLINONE",
+    "1000STR", "1500STR", "2000STR", "3000STR", "5000STR",
 }
 
-SMALL_CATS = {"mikro", "robotporszivo", "porszivo", "kavefozo", "airfryer"}
+SMALL_CATS = {"mikro", "robotporszivo", "porszivo", "kavefozo", "airfryer", "lezernyomtato"}
+
+PRINTER_BRANDS = {
+    "HP", "Brother", "Canon", "Xerox", "Kyocera", "Pantum",
+    "Lexmark", "Epson", "OKI", "Ricoh", "Konica Minolta",
+}
 
 
 def is_valid_gtin_checksum(digits: str) -> bool:
@@ -168,11 +191,16 @@ def normalize_ean(raw: Any) -> str:
 
 
 def detect_brand(title: str, hint_brand: str = "") -> str:
-    """Detect canonical appliance brand from hint or product title."""
+    """Detect canonical appliance or laser printer brand from hint or product title."""
     if hint_brand:
         hb = hint_brand.strip().lower()
         for alias, canon in _BRAND_LOOKUP:
-            if hb == alias or alias in hb:
+            if hb == alias:
+                return canon
+            if len(alias) <= 3:
+                if re.search(r"(?:^|[\s\-/,(])" + re.escape(alias) + r"(?:$|[\s\-/,)])", " " + hb + " "):
+                    return canon
+            elif alias in hb:
                 return canon
     low = " " + (title or "").lower() + " "
     for alias, canon in _BRAND_LOOKUP:
@@ -186,12 +214,23 @@ def detect_category(title: str, hint_cat: str = "") -> str:
     known = {
         "mosogep", "szaritogep", "huto", "fagyaszto", "mosogatogep", "suto",
         "fozolap", "tuzhely", "paraelszivo", "mikro", "robotporszivo",
-        "porszivo", "kavefozo", "airfryer",
+        "porszivo", "kavefozo", "airfryer", "lezernyomtato",
     }
     hc = (hint_cat or "").strip().lower()
     if hc in known:
         return hc
     low = f"{hc} {(title or '').lower()}"
+    if any(k in low for k in (
+        "lézernyomtató", "lezernyomtato", "lézer nyomtató", "lezer nyomtato",
+        "laserová tlačiareň", "laserova tlaciaren", "laserové tlačiarne", "laserove tlaciarne",
+        "laserová tiskárna", "laserova tiskarna", "laserová multifunk", "laserova multifunk",
+        "laserové multifunk", "laserove multifunk", "laserjet", "i-sensys", "isensys",
+        "ecosys", "versalink", "bizhub", "pantum",
+    )) or (
+        any(k in low for k in ("nyomtató", "nyomtato", "tlačiareň", "tlaciaren", "tiskárna", "tiskarna", "printer"))
+        and any(k in low for k in ("lézer", "lezer", "laser", "hl-l", "dcp-l", "mfc-l", "hl-1", "dcp-1", "lbp"))
+    ):
+        return "lezernyomtato"
     if any(k in low for k in ("robotporszív", "robotporsziv", "robotický vysávač", "roboticky vysavac", "roborock", "roomba", "deebot")):
         return "robotporszivo"
     if any(k in low for k in ("porszív", "porsziv", "vysávač", "vysavac", "tyčový", "állóporszívó")):
@@ -256,16 +295,19 @@ def normalize_model(raw_model: str, brand: str = "") -> str:
     elif b in ("whirlpool", "indesit", "hotpoint"):
         # Strip trailing "/N", " EU/N", " EU" etc.
         raw_clean = re.sub(r"\s*/\s*(?:n|1|2|eu|ee|cs|hu|sk)$", "", raw_clean, flags=re.I)
+    elif b == "hp":
+        # Strip HP region/localization hash code like #B19, #B13, #629, #670, #ABT
+        raw_clean = re.sub(r"#[a-z0-9]{2,5}$", "", raw_clean, flags=re.I)
 
     # Generic explicit slash-region tag (e.g. "/HU", "/SK", "/EU", "/CS", "/EE")
     raw_clean = re.sub(r"/(?:eu|hu|sk|cz|cs|ee|pl|de)$", "", raw_clean, flags=re.I)
 
     # Strip all separators (spaces, hyphens, slashes, dots, underscores) and lowercase
     m = re.sub(r"[\s\-/_.,()]+", "", raw_clean).lower()
-    if len(m) < 5:
+    if len(m) < 4:
         return m
 
-    # Brand-specific regional suffix normalization (preserving color/capacity codes)
+    # Brand-specific regional suffix normalization (preserving color/capacity/feature codes)
     if b in ("bosch", "siemens"):
         # BSH 2-letter country/market suffix on >=9 char codes (e.g. WGG244Z2BY vs WGG244Z2CS -> wgg244z2)
         if len(m) >= 9:
@@ -318,7 +360,145 @@ def normalize_model(raw_model: str, brand: str = "") -> str:
         if len(m) >= 7 and m.endswith("00") and re.match(r"^(?:na|hd|fc|xc|ri|ep)", m):
             m = m[:-2]
 
+    elif b == "brother":
+        # Strip Brother regional/pack suffix (YJ1, RF1, CE1, RE1, EU1, ZZ1, U1)
+        # while strictly preserving hardware codes (DW, DN, DWE, CDW, FDW, E, W)
+        if re.match(r"^(?:hl|dcp|mfc|fax)", m) and len(m) >= 8:
+            m2 = re.sub(r"(?:yj1|rf1|ce1|re1|eu1|zz1|u1)$", "", m)
+            if len(m2) >= 5:
+                m = m2
+
+    elif b == "xerox":
+        # Normalize Xerox V_ order infix/suffix (e.g. 3025V_BI -> 3025bi, B225V_DNI / B230dw -> b225 / b230)
+        if re.match(r"^[bc](?:225|230|235|305|310|315)", m):
+            m2 = re.sub(r"(?:vdni|vdnw|vdn|vdw|dni|dnw|dw|dn|v)$", "", m)
+            if len(m2) >= 4:
+                m = m2
+        elif re.match(r"^(?:[bc]\d{3}|\d{4})", m):
+            m = re.sub(r"v(?=(?:bi|ni|dni|dn|dw)$)", "", m)
+            m = re.sub(r"(?:vdni|vdn|v)$", "", m)
+
+    elif b == "canon":
+        # Strip trailing regional 'eur' only on Canon laser codes (keep B/DW/CDW/II)
+        if re.match(r"^(?:lbp|mf)\d", m) and m.endswith("eur") and len(m) >= 9:
+            m = m[:-3]
+
     return m
+
+
+def _extract_printer_model(title: str, brand: str = "") -> str:
+    """Extract canonical marketing model code for laser printers across HU & SK titles."""
+    t = re.sub(
+        r"\+\s*(?:kupón|kupon|ajándék|ajandek|darček|darcek|doprava|extra|cashback|garancia).*$",
+        "",
+        title or "",
+        flags=re.I,
+    )
+    b = (brand or "").strip().lower()
+
+    if b == "brother":
+        mb = re.search(r"\b(HL|DCP|MFC|FAX)[\s-]*([LB]?\d{3,4}[A-Z0-9]{0,7})\b", t, re.I)
+        if mb:
+            code = f"{mb.group(1).upper()}-{mb.group(2).upper()}"
+            # Strip pure Brother packaging suffix for clean display too (e.g. DCP-L1632WYJ1 -> DCP-L1632W)
+            code = re.sub(r"(?:YJ1|RF1|CE1|RE1|EU1|ZZ1|U1)$", "", code)
+            return code
+
+    elif b == "hp":
+        # Prefer LaserJet marketing model over parenthetical HP part number like (7MD66F)
+        m_lj = re.search(
+            r"\b(?:Color\s+)?LaserJet(?:\s+(?:Pro|Enterprise|Managed|Tank|Ultra))?(?:\s+MFP)?\s+(M?\d{3,4}[A-Za-z]{0,4})\b",
+            t,
+            re.I,
+        )
+        if m_lj:
+            return m_lj.group(1).upper()
+        # Handle typo "LaseJet 150nw" or direct "HP MFP 4102fdw" / "HP M110w"
+        m_alt = re.search(
+            r"\b(?:LaseJet|MFP|HP)\s+(?:Pro\s+)?(?:MFP\s+)?(M?\d{3,4}[A-Za-z]{1,4})\b",
+            t,
+            re.I,
+        )
+        if m_alt:
+            cand = m_alt.group(1).upper()
+            if cand not in STOP_TOKENS:
+                return cand
+
+    elif b == "canon":
+        mc = re.search(
+            r"\b(LBP|MF)[\s-]*(\d{3,4}[A-Za-z]{0,4})(?:\s*/\s*([A-Za-z]))?(?:\s+(II|III))?\b",
+            t,
+            re.I,
+        )
+        if mc:
+            base = f"{mc.group(1).upper()}{mc.group(2).upper()}"
+            if mc.group(3):
+                base += mc.group(3).upper()
+            if mc.group(4):
+                base += mc.group(4).upper()
+            return base
+
+    elif b == "xerox":
+        mx_series = re.search(
+            r"\b(?:VersaLink|WorkCentre|Phaser)\s*([BC]?\d{3,4}(?:V_?[A-Z]{1,3}|[A-Z]{0,4})?)\b",
+            t,
+            re.I,
+        )
+        if mx_series:
+            cand = mx_series.group(1).upper()
+            cand = re.sub(r"V_?(?=(?:BI|NI|DNI|DN|DW)$)", "", cand)
+            cand = re.sub(r"V$", "", cand)
+            return cand
+        mx = re.search(
+            r"\b([BC]\d{3,4}(?:V_?DNI|V_?DN|V|DNI|DNW|DN|DW|N|W)?)\b",
+            t,
+            re.I,
+        )
+        if mx:
+            cand = mx.group(1).upper()
+            if cand not in STOP_TOKENS:
+                return re.sub(r"(?:V_?DNI|V_?DN|V)$", "", cand)
+
+    elif b == "kyocera":
+        mk = re.search(
+            r"\b((?:PA|MA|FS|TASKalfa|P|M)[\s-]?\d{4}[A-Za-z]{0,5})\b",
+            t,
+            re.I,
+        )
+        if mk:
+            return re.sub(r"[\s-]+", "", mk.group(1).upper())
+
+    elif b == "pantum":
+        mp = re.search(r"\b((?:BP|BM|CP|CM|P|M)\d{4}[A-Za-z]{0,4})\b", t, re.I)
+        if mp:
+            return mp.group(1).upper()
+
+    elif b == "lexmark":
+        ml = re.search(r"\b((?:MB|MC|MS|MX|CS|CX|B|C)\d{3,4}[A-Za-z]{0,5})\b", t, re.I)
+        if ml:
+            return ml.group(1).upper()
+
+    elif b == "oki":
+        mo = re.search(r"\b((?:MB|MC|ES|B|C)\d{3,4}[A-Za-z]{0,4})\b", t, re.I)
+        if mo:
+            return mo.group(1).upper()
+
+    elif b == "ricoh":
+        mr = re.search(r"\b((?:SP|MP|IM|P|M)[\s-]?C?\d{3,4}[A-Za-z]{0,4})\b", t, re.I)
+        if mr:
+            return re.sub(r"[\s-]+", "", mr.group(1).upper())
+
+    elif b == "konica minolta":
+        mkm = re.search(r"\bbizhub\s*([C]?\d{3,4}[A-Za-z]{0,3})\b", t, re.I)
+        if mkm:
+            return "BIZHUB" + mkm.group(1).upper()
+
+    elif b == "samsung" and re.search(r"laser|lézer|lezer|xpress|proxpress|nyomtat|tlač", t, re.I):
+        ms = re.search(r"\b(?:SL-)?([MC]\d{4}[A-Za-z]{0,3})\b", t, re.I)
+        if ms:
+            return ms.group(1).upper()
+
+    return ""
 
 
 def extract_model_code(title: str, brand: str = "", sku_hint: str = "") -> str:
@@ -326,6 +506,15 @@ def extract_model_code(title: str, brand: str = "", sku_hint: str = "") -> str:
     Extract a displayable uppercase model code (MPN) from sku_hint or title.
     Use normalize_model() on the result to obtain the canonical cross-border match key.
     """
+    # For laser printers, prefer the canonical marketing model code from the title
+    # (e.g. HP M110W over regional SKU 7MD66F, Canon LBP6030B over 8468B006, Brother HL-L2442DW over YJ1 SKU)
+    if brand in PRINTER_BRANDS or (
+        brand == "Samsung" and re.search(r"laser|lézer|lezer|xpress|nyomtat|tlač", title or "", re.I)
+    ):
+        pm_code = _extract_printer_model(title, brand)
+        if pm_code:
+            return pm_code
+
     if sku_hint:
         cleaned = re.sub(r"[^A-Za-z0-9/.\-]", "", str(sku_hint).strip()).upper()
         alnum = re.sub(r"[^A-Z0-9]", "", cleaned)
@@ -358,7 +547,7 @@ def extract_model_code(title: str, brand: str = "", sku_hint: str = "") -> str:
             continue
         if not (re.search(r"[A-Z]", norm) and re.search(r"\d", norm)):
             continue
-        if re.match(r"^\d+(?:KG|CM|MM|DB|RPM|KW|KWH|W|L|ML|BAR|V|HZ|MIN|PA|AW|TER)$", norm):
+        if re.match(r"^\d+(?:KG|CM|MM|DB|RPM|KW|KWH|W|L|ML|BAR|V|HZ|MIN|PA|AW|TER|PPM|DPI|MB|GB|STR)$", norm):
             continue
         if re.match(r"^(?:SERIE|SERIES|CLASS|OSZTALY|MODEL|GEN|TYPE|VER)\d+$", norm):
             continue
